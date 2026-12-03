@@ -1,9 +1,1 @@
-{
-  "version": "0.10.1",
-  "changelog": [
-    "Login Google",
-    "Cloud save per akun",
-    "Cadangan lokal dan deteksi konflik",
-    "Notifikasi update"
-  ]
-}
+{"version": "0.12", "changelog": ["Kontrol HP dan zoom gestur", "Tanjung Seduh pesisir dan lampu malam", "Bonus renovasi, kripto, dan laporan 30 hari"]}
