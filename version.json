@@ -1,0 +1,9 @@
+{
+  "version": "0.10.1",
+  "changelog": [
+    "Login Google",
+    "Cloud save per akun",
+    "Cadangan lokal dan deteksi konflik",
+    "Notifikasi update"
+  ]
+}
