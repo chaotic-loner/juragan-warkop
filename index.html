@@ -1846,7 +1846,7 @@ function writeCheckpoint(){forceSave13=true;try{save()}finally{forceSave13=false
 function idleFrame(now){
  try{
   if(document.hidden){last=now;return}
-  if(awayMode){if(speed===0)return;runAwayChunk();if(!awayMode)draw();return}
+  if(awayMode){if(speed===0){awayMode=false;S.wall13=Date.now();S.awayPending=false}else{runAwayChunk();if(!awayMode)draw();return}}
   const delta=Math.max(0,(now-last)/1000);last=now;
   if(delta>20&&speed>0){startAway(Date.now(),false);return}
   if(S.phase==='summary'&&!['summary','statement','crisis'].includes(panel)){try{handleClose13()}catch(e){S.phase='open'}}
@@ -1901,7 +1901,7 @@ function setup13(){
  installStories();TYPES.push({name:'Pelari Pagi',budget:14500,pat:15,dwell:7,kind:'classic',say:['Jam tangannya bilang sudah finis. Perutnya belum.','Es tehnya satu, jarak tempuh jangan dibulatkan.']},{name:'Penjahit Katalog',budget:19000,pat:19,dwell:12,kind:'kalcer',say:['Meja dekat jendela kosong, Kak? Buat foto kain.','Warna aslinya lebih cantik kalau mataharinya keluar.']});
  const suggest=document.createElement('button');suggest.className='dockbtn';suggest.id='suggest13';suggest.innerHTML='💌<span>Kasih Saran</span>';suggest.onclick=()=>openPanel('suggest');$('sideright').append(suggest);
  const badge=document.createElement('b');badge.id='saudagar13';badge.textContent='✦ Saudagar';document.querySelector('.brand .eyebrow').after(badge);
- document.addEventListener('click',e=>{if(awayMode){e.stopImmediatePropagation();e.preventDefault();return}if(e.target.closest('#pause,[data-speed]'))queueMicrotask(()=>{S.playerPaused=!speed;save()})},true)
+ document.addEventListener('click',e=>{if(awayMode){awayMode=false;S.wall13=Date.now()}if(e.target.closest('#pause,[data-speed]'))queueMicrotask(()=>{S.playerPaused=!speed;save()})},true)
 }
 const prior13=renderPanel;renderPanel=function(){
  if(awayMode)return;if(S.cash<0||S.gameOver)panel='crisis';
