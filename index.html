@@ -49,7 +49,7 @@ header{padding:8px 16px;border-bottom-width:2px}.money{display:grid;grid-templat
 #ownerFeedbackRows{max-height:36vh;overflow:auto}#ownerFeedbackRows p{border-bottom:1px solid #c5cdb9;padding:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}#ownerDialog{max-height:86dvh;overflow:auto}
 @media(max-width:760px){#app>.toolbar .clock{flex-wrap:wrap;max-width:40%}.clock #day{font-size:9px}.scene #suggest13 span{font-size:8px}#jw-patch{font-size:9px;padding:2px}}
 .postcard14{width:min(100%,320px);display:block;margin:0 auto 12px;border-radius:8px}.nav10 a.primary{text-decoration:none;display:inline-flex;align-items:center;padding:10px;border-radius:9px}.work14{padding:14px;border:1px solid #c99144;background:#fff1cf;color:#473c28;border-radius:12px}.work14 div{display:flex;gap:12px;align-items:center;justify-content:space-between}.work14 h3{margin:5px 0}.ladder14 summary{cursor:pointer;padding:10px 3px;font-weight:700}.ladder14 details{border-top:1px solid #d2cebb}.ladder14 .row{font-size:.9em}.tabs60{display:flex;gap:6px;overflow-x:auto;align-items:center;padding:4px 0 9px}.tabs60 button{white-space:nowrap;flex:none}.hero60{display:flex;gap:12px;align-items:center;background:#20483d;color:#fff5d4;padding:16px;border-radius:12px;margin:8px 0}.hero60>span{font-size:2rem}.hero60 h3{margin:0 0 4px;color:inherit}.hero60 small{color:#e5dfc5}.paper10 progress{display:block;width:100%;accent-color:#387966}.paper10 select{max-width:100%;padding:8px;border:1px solid #c5c4b0;border-radius:6px;background:#fffaf1;color:#26483b}.paper10 label{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.paper10 button,.work14 button{margin:3px}.paper10 summary{cursor:pointer}.tabs60 button,.paper10 button,.work14 button{min-height:42px}#app>.extras,#app>.nav{display:none!important}.dock [hidden],#app .scene [hidden]{display:none!important}#panelbody [hidden]{display:none!important}.shopcats{display:flex;gap:5px;margin:8px 0}.shopcats button{flex:1;border-radius:9px;padding:9px;background:#ece8d8}.shopcats button[aria-pressed=true]{background:#285a49;color:white}.tutorialStep{border-left:4px solid #cb9146;background:#fff1ca;padding:10px;border-radius:5px}.tutorialStep button{margin:5px}@media(min-width:761px){#app .scene .dock{justify-content:center;gap:5px}.scene #world{height:clamp(230px,52dvh,700px)}#app .scene .dockbtn{min-height:32px;padding:3px}} .quick12{display:flex;justify-content:center;gap:4px;flex:none;padding:3px;background:#e8e5ce}.quick12 button{border-radius:8px;padding:5px 8px;background:#fffaf0;color:#204537;font-weight:700;font-size:12px}.quick12 button:last-child{background:#296551;color:white}.urgent12,.notes12{border:1px solid #d09963;border-radius:14px;padding:12px;background:#fff1db}.urgentDock{outline:3px solid #ae4437}.profit12{padding:14px;background:#d9eddd;color:#18553b;border-radius:12px;margin-bottom:10px}.profit12 strong,.profit12 small{display:block}.profit12 strong{font-size:24px}.profit12.loss{color:#932d30;background:#f9dfd8}.notes12{max-width:min(390px,90vw);max-height:85dvh;color:#23483c}.notes12 li{margin:8px 0}.notes12::backdrop{background:#203c36aa}@media(max-width:760px){.quick12 button{padding:5px 3px;flex:auto;font-size:11px}}
-.asset13{font-size:10px;color:#f8daa2}.notice13{border:0;border-radius:15px;padding:20px;max-width:min(370px,85vw);color:#294c40;background:#fff8e8}.notice13::backdrop{background:#112d2899}.notice13 button{margin:4px;padding:9px;border-radius:8px}.notice13 p{white-space:pre-line}</style><meta name="jw-release" content="2.1"><style id="jw-v14-css">
+.asset13{font-size:10px;color:#f8daa2}.notice13{border:0;border-radius:15px;padding:20px;max-width:min(370px,85vw);color:#294c40;background:#fff8e8}.notice13::backdrop{background:#112d2899}.notice13 button{margin:4px;padding:9px;border-radius:8px}.notice13 p{white-space:pre-line}</style><meta name="jw-release" content="2.2"><style id="jw-v14-css">
 /* === v1.4 HUD FIX (ZERO OVERLAP) === */
 #app>header{align-items:center!important;gap:10px!important;flex-wrap:nowrap!important}
 #app>header .money{display:flex!important;flex-direction:column!important;align-items:flex-end!important;gap:4px!important;min-width:0;flex:0 1 auto}
@@ -638,7 +638,7 @@ button:active,.dockbtn:active,.quick12 button:active{transform:scale(0.95)!impor
 </head><body><script>window.presentJW=(heading,message,choices)=>new Promise(resolve=>{const d=document.createElement('dialog');d.className='notice13';const hero=document.createElement('div');hero.className='notice14-hero';const h=document.createElement('h3');h.textContent=heading;hero.append(h);const body=document.createElement('div');body.className='notice14-body';const p=document.createElement('p');p.textContent=message;const acts=document.createElement('div');acts.className='notice14-actions';let answer=false;choices.forEach(([label,value],idx)=>{const b=document.createElement('button');b.className=(idx===choices.length-1&&choices.length>1)||choices.length===1?'primary14':'secondary14';b.textContent=label;b.onclick=()=>{answer=value;d.close()};acts.append(b)});body.append(p,acts);d.append(hero,body);d.onclose=()=>{d.remove();resolve(answer)};document.body.append(d);d.showModal()});
 window.askJW=msg=>window.presentJW('Konfirmasi kedai',msg,[['Batal',false],['Lanjutkan',true]]);
 window.messageJW=msg=>window.presentJW('Pemberitahuan',msg,[['Mengerti',true]]);
-</script><div id="jw-gate"><div class="jw-card"><div style="font-size:52px">☕</div><small>CHAOTIC LONER STUDIO · EDISI NUSANTARA</small><h1>Juragan Warkop</h1><p id="jw-message" role="status">Memuat akun…</p><button id="jw-login" hidden>Masuk dengan Google</button><button id="jw-retry" hidden>Coba lagi</button><button id="jw-switch" hidden>Ganti akun</button><small>v2.1 · Diamond simulasi</small></div></div><div id="jw-account" hidden><b id="jw-user"></b><span id="jw-status" role="status">Cloud…</span><button id="jw-save">Simpan</button><button id="jw-backup">Cadangan</button><button id="ownerAccess" hidden>🛠 Admin Diamond</button><button id="jw-logout">Keluar</button><small>v2.1</small></div><aside id="jw-update" hidden><b id="jw-update-title"></b><p id="jw-update-notes"></p><button id="jw-update-now">↻ Simpan &amp; perbarui</button><button id="jw-update-later">Nanti</button></aside><aside id="jw-conflict" hidden><b>🔄 Sesi aktif di perangkat lain</b><p>Progres baru terdeteksi dari perangkat lain. Muat progres terbaru dari cloud, atau ambil alih sesi di perangkat ini.</p><button id="jw-conflict-reload">↻ Lanjutkan dari Cloud</button><button id="jw-conflict-takeover" style="background:#b45309">⚡ Ambil Alih di Sini</button><button id="jw-conflict-backup" style="background:#52665f">⤓ Cadangan</button></aside><dialog id="ownerDialog" aria-labelledby="ownerTitle"><small>AKUN PENGUJI</small><h2 id="ownerTitle">💎 Diamond tes</h2><p id="ownerBalance"></p><div class="moregrid"><button data-grant="1000">+1.000</button><button data-grant="10000">+10.000</button><button data-grant="100000">+100.000</button></div><p role="status" id="ownerResult"></p><button id="ownerFeedback">💌 Baca saran pemain</button><div id="ownerFeedbackRows" aria-live="polite"></div><button id="ownerClose">Kembali ke kedai</button></dialog><main id="app"><header><div class="brand"><div class="brandmark"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 13h16v9q0 5-8 5t-8-5zM22 15h3q5 0 3 5-1 2-6 2M4 28h23M11 9q-3-3 0-6M17 9q-3-3 0-6"/></svg></div><div><div class="eyebrow">Management · v2.1</div><strong>Juragan Warkop</strong></div></div><div class="money"><div class="money-top"><div class="money-cash"><small>KAS USAHA</small><b id="cash">Rp450.000</b></div><button id="gem" class="headgem" aria-label="Toko Diamond">💎 30</button></div><div class="money-sub"><span id="valuation13" class="asset13">🏦 Total aset Rp450.000</span><button class="budget" id="budget" aria-label="Buka rincian pengeluaran"></button></div></div></header><div class="toolbar"><div class="clock"><span id="day">Hari 1</span><b id="clock">08:00</b><small id="status">● BUKA</small></div><div class="speeds"><button id="pause" aria-label="Jeda">Ⅱ</button><button data-speed="1" class="active">1×</button><button data-speed="2">2×</button><button data-speed="4">4×</button><button id="sound" aria-label="Suara">♪</button></div></div><div class="levelline" id="levelline"><div class="lvlleft"><b id="lvlnamehud">Lv. 1 · Warkop Gang Kopi</b><small id="lvldesc">Progres ke level berikutnya</small></div><div class="lvlright"><span id="lvlpct">0%</span></div><div class="xpbar"><i id="xpfill" style="width:0%"></i></div><small id="xplabel">0 / 0 syarat</small></div><div class="scene"><canvas id="world" width="480" height="300" aria-label="Simulasi warkop dengan pelanggan berjalan dan duduk"></canvas><div class="tag"><span id="leveltag">LV. 1</span><b id="shopname">Warkop Gang Kopi</b></div><div class="tag tagright"><span>REPUTASI</span><b id="rating">★ 3,5</b><span id="popularity">Pop. 12</span></div><div id="sideleft" class="dock sideleft"><button class="dockbtn gold" data-quick="goal">🎯<span>Misi</span></button><button class="dockbtn" data-quick="build">🏗️<span>Bangun</span></button><button class="dockbtn" data-quick="menu">☕<span>Menu</span></button><button class="dockbtn" data-quick="staff">🧑‍🍳<span>Tim</span></button><button class="dockbtn" data-quick="settings">☰<span>Lainnya</span></button></div><div id="sideright" class="dock sideright"><button class="dockbtn" data-quick="reviews">⭐<span>Ulasan</span><em id="badgeReviews" class="badge hidden">0</em></button><button class="dockbtn" data-quick="inbox">📰<span>Kabar</span><em id="badgeInbox" class="badge hidden">0</em></button><button class="dockbtn" data-quick="social">📱<span>Sosmed</span></button><button class="dockbtn" data-quick="business">💰<span>Keuangan</span></button><button class="dockbtn blue" data-quick="city">🌍<span>Jaringan</span></button></div><div id="daynote" role="status" hidden></div><div id="toast" class="toast"></div></div><div class="metrics"><div class="metric"><span>PELANGGAN</span><b id="customers">0 / 4</b></div><div class="metric"><span>TERJUAL</span><b id="sold">0</b></div><div class="metric"><span>LABA HARI INI</span><b id="profit" class="positive">Rp0</b></div><div class="metric"><span>ANTREAN</span><b id="queue">0</b></div></div><div class="goal" id="goalclick" role="button" tabindex="0"><div class="star">★</div><div class="goaltext"><b id="goalname">Layani 8 pelanggan</b><div class="bar"><i id="goalbar" style="width:0%"></i></div><small id="goalprogress">0 / 8</small></div><div class="goalreward" id="reward">+Rp35.000</div></div><nav class="nav" id="nav"></nav><div class="extras" id="extras"><button data-extra="lab">⚗ Racik</button><button data-extra="social">☏ WarkopNet</button><button data-extra="city">▦ Kota</button></div><div class="footerline"><div class="tip" id="tip">Pelanggan datang otomatis. Atur menu, tambah kursi, dan kembangkan warkop.</div><button id="settings">☷ Opsi</button></div></main><div class="shade" id="shade"><section class="panel" role="dialog" aria-modal="true" aria-label="Menu permainan"><div class="panelhead"><h2 id="paneltitle"></h2><button id="close" class="close" aria-label="Tutup">×</button></div><div id="panelbody"></div></section></div><input id="importfile" type="file" accept="application/json,.json" hidden>
+</script><div id="jw-gate"><div class="jw-card"><div style="font-size:52px">☕</div><small>CHAOTIC LONER STUDIO · EDISI NUSANTARA</small><h1>Juragan Warkop</h1><p id="jw-message" role="status">Memuat akun…</p><button id="jw-login" hidden>Masuk dengan Google</button><button id="jw-retry" hidden>Coba lagi</button><button id="jw-switch" hidden>Ganti akun</button><small>v2.2 · Diamond simulasi</small></div></div><div id="jw-account" hidden><b id="jw-user"></b><span id="jw-status" role="status">Cloud…</span><button id="jw-save">Simpan</button><button id="jw-backup">Cadangan</button><button id="ownerAccess" hidden>🛠 Admin Diamond</button><button id="jw-logout">Keluar</button><small>v2.2</small></div><aside id="jw-update" hidden><b id="jw-update-title"></b><p id="jw-update-notes"></p><button id="jw-update-now">↻ Simpan &amp; perbarui</button><button id="jw-update-later">Nanti</button></aside><aside id="jw-conflict" hidden><b>🔄 Sesi aktif di perangkat lain</b><p>Progres baru terdeteksi dari perangkat lain. Muat progres terbaru dari cloud, atau ambil alih sesi di perangkat ini.</p><button id="jw-conflict-reload">↻ Lanjutkan dari Cloud</button><button id="jw-conflict-takeover" style="background:#b45309">⚡ Ambil Alih di Sini</button><button id="jw-conflict-backup" style="background:#52665f">⤓ Cadangan</button></aside><dialog id="ownerDialog" aria-labelledby="ownerTitle"><small>AKUN PENGUJI</small><h2 id="ownerTitle">💎 Diamond tes</h2><p id="ownerBalance"></p><div class="moregrid"><button data-grant="1000">+1.000</button><button data-grant="10000">+10.000</button><button data-grant="100000">+100.000</button></div><p role="status" id="ownerResult"></p><button id="ownerFeedback">💌 Baca saran pemain</button><div id="ownerFeedbackRows" aria-live="polite"></div><button id="ownerClose">Kembali ke kedai</button></dialog><main id="app"><header><div class="brand"><div class="brandmark"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 13h16v9q0 5-8 5t-8-5zM22 15h3q5 0 3 5-1 2-6 2M4 28h23M11 9q-3-3 0-6M17 9q-3-3 0-6"/></svg></div><div><div class="eyebrow">Management · v2.2</div><strong>Juragan Warkop</strong></div></div><div class="money"><div class="money-top"><div class="money-cash"><small>KAS USAHA</small><b id="cash">Rp450.000</b></div><button id="gem" class="headgem" aria-label="Toko Diamond">💎 30</button></div><div class="money-sub"><span id="valuation13" class="asset13">🏦 Total aset Rp450.000</span><button class="budget" id="budget" aria-label="Buka rincian pengeluaran"></button></div></div></header><div class="toolbar"><div class="clock"><span id="day">Hari 1</span><b id="clock">08:00</b><small id="status">● BUKA</small></div><div class="speeds"><button id="pause" aria-label="Jeda">Ⅱ</button><button data-speed="1" class="active">1×</button><button data-speed="2">2×</button><button data-speed="4">4×</button><button id="sound" aria-label="Suara">♪</button></div></div><div class="levelline" id="levelline"><div class="lvlleft"><b id="lvlnamehud">Lv. 1 · Warkop Gang Kopi</b><small id="lvldesc">Progres ke level berikutnya</small></div><div class="lvlright"><span id="lvlpct">0%</span></div><div class="xpbar"><i id="xpfill" style="width:0%"></i></div><small id="xplabel">0 / 0 syarat</small></div><div class="scene"><canvas id="world" width="480" height="300" aria-label="Simulasi warkop dengan pelanggan berjalan dan duduk"></canvas><div class="tag"><span id="leveltag">LV. 1</span><b id="shopname">Warkop Gang Kopi</b></div><div class="tag tagright"><span>REPUTASI</span><b id="rating">★ 3,5</b><span id="popularity">Pop. 12</span></div><div id="sideleft" class="dock sideleft"><button class="dockbtn gold" data-quick="goal">🎯<span>Misi</span></button><button class="dockbtn" data-quick="build">🏗️<span>Bangun</span></button><button class="dockbtn" data-quick="menu">☕<span>Menu</span></button><button class="dockbtn" data-quick="staff">🧑‍🍳<span>Tim</span></button><button class="dockbtn" data-quick="settings">☰<span>Lainnya</span></button></div><div id="sideright" class="dock sideright"><button class="dockbtn" data-quick="reviews">⭐<span>Ulasan</span><em id="badgeReviews" class="badge hidden">0</em></button><button class="dockbtn" data-quick="inbox">📰<span>Kabar</span><em id="badgeInbox" class="badge hidden">0</em></button><button class="dockbtn" data-quick="social">📱<span>Sosmed</span></button><button class="dockbtn" data-quick="business">💰<span>Keuangan</span></button><button class="dockbtn blue" data-quick="city">🌍<span>Jaringan</span></button></div><div id="daynote" role="status" hidden></div><div id="toast" class="toast"></div></div><div class="metrics"><div class="metric"><span>PELANGGAN</span><b id="customers">0 / 4</b></div><div class="metric"><span>TERJUAL</span><b id="sold">0</b></div><div class="metric"><span>LABA HARI INI</span><b id="profit" class="positive">Rp0</b></div><div class="metric"><span>ANTREAN</span><b id="queue">0</b></div></div><div class="goal" id="goalclick" role="button" tabindex="0"><div class="star">★</div><div class="goaltext"><b id="goalname">Layani 8 pelanggan</b><div class="bar"><i id="goalbar" style="width:0%"></i></div><small id="goalprogress">0 / 8</small></div><div class="goalreward" id="reward">+Rp35.000</div></div><nav class="nav" id="nav"></nav><div class="extras" id="extras"><button data-extra="lab">⚗ Racik</button><button data-extra="social">☏ WarkopNet</button><button data-extra="city">▦ Kota</button></div><div class="footerline"><div class="tip" id="tip">Pelanggan datang otomatis. Atur menu, tambah kursi, dan kembangkan warkop.</div><button id="settings">☷ Opsi</button></div></main><div class="shade" id="shade"><section class="panel" role="dialog" aria-modal="true" aria-label="Menu permainan"><div class="panelhead"><h2 id="paneltitle"></h2><button id="close" class="close" aria-label="Tutup">×</button></div><div id="panelbody"></div></section></div><input id="importfile" type="file" accept="application/json,.json" hidden>
 <script>
 'use strict';
 window.startJuragan=function(initial,onSave){
@@ -1397,7 +1397,7 @@ function socialDesk(){
    '<h3>🔔 Mention terbaru</h3>'+(S.mentions||[]).slice(0,5).map(m=>'<div class="paper10"><b>'+esc(m.name)+'</b><p>'+esc(m.text)+'</p><small>Hari '+m.day+' · '+count(m.reach)+' terjangkau · +'+count(m.follows)+' pengikut</small></div>').join('')+(!(S.mentions||[]).length?'<p class="quiet">Mention warga akan muncul saat kedai buka.</p>':'');
 }
 function mention(name,text,reach){
- const follows=Math.round(reach*rnd(.012,.048));S.followers+=follows+Math.min(200,built('gang')*10);S.reach+=reach;pop(Math.min(8,reach/250));S.promo=Math.max(S.promo,16);
+ const follows=S.socialAccount?Math.round(reach*rnd(.012,.048)):0;if(S.socialAccount)S.followers+=follows+Math.min(200,built('gang')*10);S.reach+=reach;pop(Math.min(8,reach/250));S.promo=Math.max(S.promo,16);
  S.mentions=[{name,text,reach,follows,day:S.day},...(S.mentions||[])].slice(0,12);toast(name+' menyebut kedaimu · +'+count(follows)+' pengikut');return follows;
 }
 function ambientMention(){
@@ -2286,7 +2286,7 @@ function visitorIdentity(n){
 function chapter(name,choice){
  const line=neighborhoodStories.find(v=>v[0]===name),c=cs(),step=c.chapters[name]||0;
  if(!line||step>=3||!Number.isInteger(choice)||choice<0||choice>1||(c.discover[name]||0)<[1,4,9][step])return;
- c.chapters[name]=step+1;if(choice){S.followers+=15*(step+1);pop(1)}else adjustRating(.025);
+ c.chapters[name]=step+1;if(choice){if(S.socialAccount)S.followers+=15*(step+1);pop(1)}else adjustRating(.025);
  note(line[0]+' kini '+line[5+step]);recordMetric('chapters');toast('📖 '+line[5+step])
 }
 function storyDesk(){
@@ -2713,7 +2713,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-brea
  if(b.hasAttribute('data-hours12')){const open=+$('open12').value,close=+$('close12').value;if(close-open<4){toast('Pilih minimal 4 jam buka.');return}S.nextHours={open,close};save();toast('Mulai besok · '+open+'.00–'+close+'.00');return}
  const due=S.investments.filter(i=>i.id===b.dataset.break12&&!isPledged(i)&&S.day<i.maturity);if(!due.length)return;const cash=due.reduce((s,i)=>s+i.value,0),fee=due.reduce((s,i)=>s+Math.ceil(i.amount*.02),0);if(!await window.askJW('Cairkan seluruh deposito yang belum jatuh tempo pada tenor ini? Denda '+rup(fee)+'. Kas diterima '+rup(cash-fee)+'.'))return;if(due.some(i=>!S.investments.includes(i)||isPledged(i)||S.day>=i.maturity)||due.reduce((n,i)=>n+i.value,0)!==cash){toast('Posisi berubah. Periksa nilai terbaru.');return}cashEntry(cash,'Pencairan modal');cashEntry(-fee,'Denda pencairan deposito');trackYield(due[0].name,-fee);S.investToday-=fee;S.investLifetime-=fee;S.financeNet+=cash-fee;S.investments=S.investments.filter(i=>!due.includes(i));save();renderPanel();updateHUD()
 });
-function releaseNotes(force=false){const k=key+':notes2.1';try{if(!force&&localStorage.getItem(k))return}catch{}const d=document.createElement('dialog');d.className='notes12';d.innerHTML='<small>JURAGAN WARKOP · V2.1</small><h2>Apa yang baru di v2.1?</h2><ul><li>✨ <b>HUD Atas Rapi</b> — Kas, Total Aset, Biaya Harian &amp; ikon Diamond SVG tidak lagi tumpang tindih.</li><li>👥 <b>14 Komunitas &amp; 25 Pelanggan Berkostum</b> — Daya beli bertingkat (hingga 4–5 item/kunjungan), syarat iklan/followers, notifikasi komunitas baru, &amp; kostum unik (termasuk Influencer nyentrik!).</li><li>⚡ <b>Menu Manajemen Cepat</b> — Toko, Promosi, Pinjaman, Stok &amp; Tenant langsung di luar menu Lainnya.</li><li>🏆 <b>Popup Visual Baru</b> — Trofi emas besar &amp; lencana Diamond yang lebih meriah.</li><li>🧑‍🍳 <b>Target Tim Seimbang</b> — Target kru naik hingga 11+ staf agar semua jabatan berperan penting.</li><li>🏛 <b>Arsitektur Kafe Nyata</b> — 7 gaya arsitektur langsung mengubah seluruh bangunan kafe di peta.</li><li>🛍 <b>Teras Tenant Nyambung</b> — 6 kios tenant menempel di sayap kafe; pelanggan mampir jajan &amp; memberi komisi!</li></ul><button class="primary full">Mantap, lanjut kelola kedai!</button>';d.querySelector('button').onclick=()=>{try{localStorage.setItem(k,'1')}catch{}d.close()};d.onclose=()=>d.remove();document.body.append(d);d.showModal()}
+function releaseNotes(force=false){const k=key+':notes2.2';try{if(!force&&localStorage.getItem(k))return}catch{}const d=document.createElement('dialog');d.className='notes12';d.innerHTML='<small>JURAGAN WARKOP · V2.2</small><h2>Apa yang baru di v2.2?</h2><ul><li>✨ <b>HUD Atas Rapi</b> — Kas, Total Aset, Biaya Harian &amp; ikon Diamond SVG tidak lagi tumpang tindih.</li><li>👥 <b>14 Komunitas &amp; 25 Pelanggan Berkostum</b> — Daya beli bertingkat (hingga 4–5 item/kunjungan), syarat iklan/followers, notifikasi komunitas baru, &amp; kostum unik (termasuk Influencer nyentrik!).</li><li>⚡ <b>Menu Manajemen Cepat</b> — Toko, Promosi, Pinjaman, Stok &amp; Tenant langsung di luar menu Lainnya.</li><li>🏆 <b>Popup Visual Baru</b> — Trofi emas besar &amp; lencana Diamond yang lebih meriah.</li><li>🧑‍🍳 <b>Target Tim Seimbang</b> — Target kru naik hingga 11+ staf agar semua jabatan berperan penting.</li><li>🏛 <b>Arsitektur Kafe Nyata</b> — 7 gaya arsitektur langsung mengubah seluruh bangunan kafe di peta.</li><li>🛍 <b>Teras Tenant Nyambung</b> — 6 kios tenant menempel di sayap kafe; pelanggan mampir jajan &amp; memberi komisi!</li></ul><button class="primary full">Mantap, lanjut kelola kedai!</button>';d.querySelector('button').onclick=()=>{try{localStorage.setItem(k,'1')}catch{}d.close()};d.onclose=()=>d.remove();document.body.append(d);d.showModal()}
 const baseHUD12=updateHUD;updateHUD=function(){baseHUD12();const b=document.querySelector('[data-quick="inbox"]');b?.classList.toggle('urgentDock',S.inbox.some(n=>!n.responded&&EVENTS[n.eventIndex]?.ownerOnly))};
 function watchLocalBuild(){
  if(!/^https?:$/.test(location.protocol))return;
@@ -3679,7 +3679,7 @@ draw = function() {
   const costume = circles[k]?.costume || 'warga';
   human(pose.x, pose.y, pose.z, p, n.step, n.state === 'eat', costume, (n.id || 0) + (n.variant || 0));
  });
- solids.filter(o => inView(o)).sort((a, b) => a.z - b.z || (a.x + a.y) - (b.x + b.y)).forEach(renderBox);
+ solids.filter(o => inView(o)).sort(isoCompare22).forEach(renderBox);
  finishIsland();
 };
 
@@ -4360,7 +4360,7 @@ function triggerViralEvent15(customTitle, customDesc, days = 2) {
  const pickEv = customTitle ? { title: customTitle, desc: customDesc } : pick(VIRAL_EVENTS_15);
  S.viral15 = { title: pickEv.title, desc: pickEv.desc, endDay: S.day + days };
  S.viralCount15 = (S.viralCount15 || 0) + 1;
- S.followers += Math.round(rnd(180, 420));
+ if (S.socialAccount) S.followers += Math.round(rnd(180, 420));
  pop(10);
  feed('🔥 VIRAL!', pickEv.title + ' — ' + pickEv.desc);
  note('🔥 Kafe Viral! ' + pickEv.title + ' (aktif ' + days + ' hari)');
@@ -6200,6 +6200,225 @@ lateChecks = function(r) {
  return tests;
 };
 
+
+// ============================================================================
+// JURAGAN WARKOP v2.2 — TRUE ISOMETRIC DEPTH SORTING, CORRIDOR PATHING,
+// SMART INTERIOR NIGHT LIGHTING, FOLLOWER ACCOUNT GUARD & REAL LV 5-60 CHECKS!
+// ============================================================================
+
+// --- 2 & 3. TRUE 3-LAYER ISOMETRIC DEPTH COMPARATOR ---
+// Layer 0: floor slabs, tiles, carpets (z < 0.72 or flat decals)
+// Layer 1: standing walls, counters, tables, chairs, equipment, people (sorted strictly back-to-front by x+y!)
+// Layer 2: roofs, awnings, overhead beams, signs (z >= 4.0 or roof/label)
+function isoLayer22(o) {
+ if (o.label || o.roof || o.z >= 4.0) return 2;
+ if (o.actor || o.foliage) return 1;
+ if (o.z < 0.72 || ((o.h || 0) <= 0.16 && o.z <= 0.85)) return 0;
+ return 1;
+}
+function isoDepth22(o) {
+ if (o.actor) return o.x + o.y + 0.15;
+ const cx = o.x + (o.w || 0) * 0.5;
+ const cy = o.y + (o.d || 0) * 0.5;
+ // For long thin back/left walls, push slightly back so interior actors stand cleanly in front
+ if (!o.actor && ((o.d || 0) <= 0.6 && (o.w || 0) >= 4)) return o.x + o.y - 0.5;
+ if (!o.actor && ((o.w || 0) <= 0.6 && (o.d || 0) >= 4)) return o.x + o.y - 0.5;
+ return cx + cy;
+}
+function isoCompare22(a, b) {
+ const la = isoLayer22(a), lb = isoLayer22(b);
+ if (la !== lb) return la - lb;
+ if (la === 0) return a.z - b.z || (a.x + a.y) - (b.x + b.y);
+ if (la === 2) return a.z - b.z || isoDepth22(a) - isoDepth22(b);
+ // Layer 1 (standing objects & people): true isometric back-to-front depth!
+ const da = isoDepth22(a), db = isoDepth22(b);
+ if (Math.abs(da - db) > 0.05) return da - db;
+ return a.z - b.z;
+}
+
+// Keep kitchen staff cleanly in front of kitchen counter (y=1..2.7) and Kasir cleanly behind front counter (y=2..4)!
+staffPaths.barista = [[-6.5, 4.0], [-3.0, 4.0], [1.6, 1.35], [3.2, 1.35]];
+staffPaths.head    = [[-7.6, 4.2], [-4.5, 4.2], [-2.5, 4.2]];
+staffPaths.stock   = [[-7.5, 6.8], [-4.5, 6.8], [-4.5, 4.4]];
+staffPaths.kasir   = [[2.2, 1.35], [4.0, 1.35], [5.2, 1.35]];
+staffPaths.runner  = [[4.4, 7.6], [4.4, 14.0], [11.0, 14.0], [11.0, 7.6]];
+staffPaths.cleaner = [[4.4, 14.0], [11.0, 14.0], [16.5, 7.6], [4.4, 7.6]];
+
+// Corridor-based guest walking (never cuts diagonally through tables or counters!)
+walkScreen = function(n) {
+ const aisleX = 4.6, doorY = shopDepth();
+ if ((n.state === 'toSeat' || n.state === 'exit') && n.walkOrigin && n.walkDist > 0) {
+  let end = [aisleX, 27];
+  let seatRowY = 7.8;
+  if (n.state === 'toSeat' && n.seat != null) {
+   const [tx, ty] = tableSpot(S.tables.indexOf(Math.floor(n.seat / 2)));
+   end = [tx, ty + (n.seat % 2 ? 1.5 : -1.5)];
+   seatRowY = ty + 3.1; // Walk along the open aisle between table rows!
+  }
+  const [ox, oy] = n.walkOrigin;
+  let pts;
+  if (n.state === 'exit' && n.visitWC) {
+   const rowY = Math.min(doorY - 1.2, Math.max(7.6, oy + 1.6));
+   pts = [[ox, oy], [ox, rowY], [aisleX, rowY], [aisleX, 12.2], [1.2, 12.2], [-2.6, 12.2], [1.2, 12.2], [aisleX, 12.2], [aisleX, doorY + 2.5], end];
+  } else if (n.state === 'exit') {
+   const rowY = Math.min(doorY - 1.2, Math.max(7.6, oy + 1.6));
+   pts = [[ox, oy], [ox, rowY], [aisleX, rowY], [aisleX, doorY + 2.5], end];
+  } else {
+   // toSeat: walk down main aisle -> turn into open row corridor -> step cleanly into seat!
+   pts = [[ox, oy], [aisleX, Math.max(oy, 7.6)], [aisleX, seatRowY], [end[0], seatRowY], end];
+  }
+  const segs = pts.slice(1).map((v, i) => Math.hypot(v[0] - pts[i][0], v[1] - pts[i][1]));
+  const total = segs.reduce((s, v) => s + v, 0);
+  let travel = (1 - clamp(routeDistance(n) / n.walkDist, 0, 1)) * total;
+  for (let i = 0; i < segs.length; i++) {
+   if (travel <= segs[i] && segs[i] > 0) {
+    const f = travel / segs[i];
+    return [pts[i][0] + f * (pts[i + 1][0] - pts[i][0]), pts[i][1] + f * (pts[i + 1][1] - pts[i][1])];
+   }
+   travel -= segs[i];
+  }
+  return end;
+ }
+ if (n.state === 'toQueue') {
+  const f = clamp(1 - routeDistance(n) / 160, 0, 1);
+  return [aisleX, 26 - f * (26 - 8.4)];
+ }
+ if (n.state === 'queue' || n.state === 'order') {
+  const line = S.npcs.filter(p => p.state === n.state).sort((a, b) => a.id - b.id), i = line.indexOf(n);
+  if (n.state === 'order') return [2.0 + (i % 3) * 1.4, 5.1 + Math.floor(i / 3) * 1.0];
+  return [3.8 + (i % 2) * 1.2, 6.7 + Math.floor(i / 2) * 1.5];
+ }
+ return walkingSpot(n);
+};
+
+// --- 4. SMART NIGHT LIGHTING: DARK OUTSIDE, BRIGHT & WARM INSIDE WHILE OPEN; DARK INSIDE ONLY AFTER CLOSING! ---
+nightLights = function() {
+ const darkness = S.minute < 360 ? 1 : clamp((S.minute - 1120) / 40, 0, 1);
+ if (!darkness) return;
+ const w = shopWidth(), d = shopDepth();
+ const cafeLit = (S.phase === 'open' && S.minute >= (hours().open - 1) * 60) || (S.phase === 'closing' && S.npcs.length > 0);
+
+ // Compute screen polygon covering the cafe + kitchen interior
+ const interiorPoly = [
+  screenAt(-10, 0, 0.7),
+  screenAt(w, 0, 0.7),
+  screenAt(w, d, 0.7),
+  screenAt(0, d, 0.7),
+  screenAt(0, 15, 0.7),
+  screenAt(-10, 15, 0.7)
+ ];
+
+ ctx.save();
+ ctx.setTransform(cam.dpr, 0, 0, cam.dpr, 0, 0);
+
+ if (cafeLit) {
+  // Clip OUT the cafe & kitchen interior so ONLY the outside world goes dark!
+  ctx.beginPath();
+  ctx.rect(0, 0, cam.w, cam.h);
+  interiorPoly.forEach(([px, py], i) => i ? ctx.lineTo(px, py) : ctx.moveTo(px, py));
+  ctx.closePath();
+  ctx.clip('evenodd');
+  ctx.fillStyle = 'rgba(16, 28, 62, ' + (0.52 * darkness) + ')';
+  ctx.fillRect(0, 0, cam.w, cam.h);
+  ctx.restore();
+
+  // Add cozy warm golden interior lighting inside the open cafe!
+  ctx.save();
+  ctx.setTransform(cam.dpr, 0, 0, cam.dpr, 0, 0);
+  ctx.beginPath();
+  interiorPoly.forEach(([px, py], i) => i ? ctx.lineTo(px, py) : ctx.moveTo(px, py));
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(255, 224, 145, ' + (0.14 * darkness) + ')';
+  ctx.fill();
+  ctx.restore();
+ } else {
+  // Cafe is closed and everyone has left — interior goes dark too!
+  ctx.fillStyle = 'rgba(16, 28, 62, ' + (0.56 * darkness) + ')';
+  ctx.fillRect(0, 0, cam.w, cam.h);
+  ctx.restore();
+ }
+
+ // Warm outdoor street & lot lamps
+ ctx.save();
+ ctx.setTransform(cam.dpr, 0, 0, cam.dpr, 0, 0);
+ const lamps = [[-19, 24, 4, 10], [71, 39, 2, 9], ...lots().flatMap((l, i) => l.type ? [[parcels[i].pos[0] + 4, parcels[i].pos[1] + 6, 3, 10]] : [])];
+ if (cafeLit) lamps.push([4, 3, 4, 16], [Math.max(12, w - 5), 4, 4, 15], [w / 2, d - 2, 4, 14]);
+ for (const [x, y, z, r] of lamps) {
+  const [a, b] = screenAt(x, y, z), radius = r * cam.scale;
+  if (a < -radius || a > cam.w + radius || b < -radius || b > cam.h + radius) continue;
+  const glow = ctx.createRadialGradient(a, b, 0, a, b, radius);
+  glow.addColorStop(0, 'rgba(255,226,138,' + (0.34 * darkness) + ')');
+  glow.addColorStop(1, 'rgba(255,226,138,0)');
+  ctx.fillStyle = glow;
+  ctx.beginPath(); ctx.arc(a, b, radius, 0, Math.PI * 2); ctx.fill();
+ }
+ ctx.restore();
+};
+
+// --- 5B. ENFORCE ZERO FOLLOWERS UNTIL SOCIAL ACCOUNT IS CREATED ---
+if (!S.socialAccount) S.followers = 0;
+const hudBefore22 = updateHUD;
+updateHUD = function() {
+ if (!S.socialAccount && S.followers > 0) S.followers = 0;
+ hudBefore22();
+};
+
+// --- 6. OVERRIDE empireChecks DIRECTLY SO LV. 5–60 ACTUALLY REQUIRE BUILDING & UPGRADING! ---
+empireChecks = function(u) {
+ const next = S.level + 1;
+ const base = enteredRank();
+ const recent = S.totalSold - base.sold;
+ const r = rankByLevel.get(next);
+ const cost = u?.cost || (r ? r[1] : rankPrice(next));
+ const reserve = costPlan().day * (next >= 12 ? 3 : 2) + (S.monthDue || 0);
+ const out = [];
+
+ if (next <= 20) {
+  const txTarget = r ? r[2] : (40 + (next - 5) * 18);
+  out.push([recent >= txTarget, 'Transaksi baru', recent + ' / ' + txTarget]);
+
+  // Concrete, active build & upgrade targets for EVERY level 5..20!
+  const targetTables = Math.min(12, next <= 6 ? 8 : next <= 10 ? 10 : 12);
+  const targetTier   = Math.min(5, next <= 6 ? 2 : next <= 10 ? 3 : next <= 15 ? 4 : 5);
+  const targetCrew   = Math.min(12, 4 + Math.floor((next - 3) / 2));
+  const targetVenues = Math.min(6, Math.floor((next - 4) / 3));
+  const targetTenants= Math.min(6, Math.floor((next - 4) / 3));
+  const targetMenus  = Math.min(20, 6 + Math.floor((next - 4) * 0.8));
+  const targetFix    = Math.min(12, Math.floor((next - 4) * 0.7));
+  const installedFix = Object.values(improvements()).filter(v => v > 0).length;
+
+  out.push([S.tables.length >= targetTables, 'Meja terpasang', S.tables.length + ' / ' + targetTables]);
+  out.push([itemTier('tables') >= targetTier, 'Upgrade tier meja & kursi', 'Tier ' + itemTier('tables') + ' / ' + targetTier]);
+  if (next % 2 === 1) {
+   out.push([S.crew.length >= targetCrew, 'Anggota tim aktif', S.crew.length + ' / ' + targetCrew]);
+  } else {
+   const activeMenus = Object.values(S.menu).filter(m => m.on).length;
+   out.push([activeMenus >= targetMenus, 'Menu kafe aktif', activeMenus + ' / ' + targetMenus]);
+  }
+  if (targetVenues >= 1) {
+   const vCount = lots().filter(l => l.type).length;
+   out.push([vCount >= targetVenues, 'Bangun gedung kavling', vCount + ' / ' + targetVenues]);
+  }
+  if (targetTenants >= 1 && next >= 7) {
+   out.push([(S.tenants13 || []).length >= targetTenants, 'Buka kios tenant di teras', (S.tenants13 || []).length + ' / ' + targetTenants]);
+  }
+  if (targetFix >= 2) {
+   out.push([installedFix >= targetFix, 'Pasang peralatan kedai', installedFix + ' / ' + targetFix]);
+  }
+  out.push([S.cash >= cost, 'Biaya renovasi', rup(cost)]);
+  out.push([S.cash - cost >= reserve, 'Sisa kas aman ≥ ' + rup(reserve), rup(S.cash - cost)]);
+ } else {
+  // Lv. 21–60: use our enriched lateChecks (building, upgrading, fixtures, tenants, crew, contracts!)
+  const late = lateChecks(r);
+  out.push(...late);
+ }
+
+ if (trials[next]) {
+  out.push([!!cs().diplomas[next], 'Trofi · ' + trials[next].name, cs().diplomas[next] ? '✓ Lulus' : 'Ikuti ujian']);
+ }
+ return out;
+};
+
 // Sanitize any saved NPCs from older/newer versions before bootIdle runs
 if (Array.isArray(S.npcs)) { S.npcs.forEach(n => { if (!TYPES[n.type]) n.type = 0; }); }
 // Boot island, idle catchup, HUD & release notes now that all v1.4 types/assets are registered!
@@ -6210,7 +6429,7 @@ return {snapshot:()=>JSON.parse(JSON.stringify(S)),save:()=>writeCheckpoint(),pa
 </script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2"></script><script>
 (()=>{
 'use strict';
-const VERSION='2.1', SCHEMA=8, URL='https://tcfmkmuocxhhcsipvmmx.supabase.co', KEY='sb_publishable_0EmIBuVcxIW26DvfItGbVQ_-IaP_tmg';
+const VERSION='2.2', SCHEMA=8, URL='https://tcfmkmuocxhhcsipvmmx.supabase.co', KEY='sb_publishable_0EmIBuVcxIW26DvfItGbVQ_-IaP_tmg';
 const by=id=>document.getElementById(id), gate=by('jw-gate'), msg=by('jw-message'), login=by('jw-login'), retry=by('jw-retry'), switchBtn=by('jw-switch'), bar=by('jw-account');
 let client,user,revision=null,serverJson=null,latest=null,localKey='',game=null,pending=null,conflict=false,signingOut=false,updateInfo=null;
 const valid=x=>x&&[1,2,3,4,5,6,7].includes(x.v)&&Number.isFinite(x.cash)&&Number.isFinite(x.minute)&&Number.isInteger(x.level)&&x.level>=1&&x.level<=(x.v===7?60:20)&&Array.isArray(x.tables)&&Array.isArray(x.npcs)&&x.menu&&x.tables.every(i=>Number.isInteger(i)&&i>=0&&i<(x.v===7?32:12));

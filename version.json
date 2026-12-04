@@ -1,11 +1,10 @@
 {
-  "version": "2.1",
+  "version": "2.2",
   "changelog": [
-    "Tanggal & bulan + lencana ✦ Saudagar dikembalikan tampil di HUD HP & desktop",
-    "Layout kafe diperbaiki: Kasir di belakang meja kasir, pintu WC Tamu menghadap ke dalam kafe, jalur jalan tamu & kru tidak lagi menembus tembok",
-    "Daftar Menu Unggulan aktif kini tampil langsung di bagian atas panel Menu (1 klik ✕ untuk melepas)",
-    "Tombol Peta/Jenjang diperbaiki agar membuka Jenjang/Peta Kawasan (tidak lagi salah ke Tenant)",
-    "Syarat naik level Lv. 5–60 diperbarui: wajib bangun/upgrade fasilitas, meja, peralatan, tim & tenant (tidak cuma transaksi & hari berlaba)",
-    "Indikator status jaringan lemah/offline di layar + timeout sync 6,5 detik agar sinyal buruk tidak pernah bikin game freeze"
+    "Perbaikan total urutan layer isometrik (counter dapur, meja kasir, meja tamu, dinding & karakter tidak lagi saling tembus/salah layer)",
+    "Jalur jalan pelanggan mengikuti lorong terbuka antar baris meja (tidak lagi menabrak meja/counter)",
+    "Pencahayaan malam realistis: luar kafe gelap, dalam kafe tetap hangat & terang selama masih buka/ada tamu, baru gelap setelah semua pulang",
+    "Logika followers diperbaiki: tidak bisa punya followers sebelum membuat akun Sosmed",
+    "Syarat naik level Lv. 5–60 dirombak langsung di empireChecks: setiap level wajib bangun/upgrade meja, tier kursi, kavling, peralatan, tenant & tim"
   ]
 }
