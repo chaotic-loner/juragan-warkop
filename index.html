@@ -463,6 +463,41 @@ dialog.notice13,dialog.notes12,dialog#ownerDialog{z-index:200!important}
   #app .scene .dockbtn span{font-size:7.5px!important;max-width:42px!important}
 }
 </style>
+<style id="jw-v19-mobile-diet">
+/* === v1.9.1 ULTRA-CLEAN SLIM MOBILE HUD (ZERO CLUTTER, DESKTOP UNTOUCHED) === */
+@media(max-width:760px){
+  /* Slim compact top header */
+  #app>header{padding:4px 8px!important;border-radius:11px!important}
+  #app>header .brandmark{width:24px!important;height:24px!important}
+  #app>header .brand strong{font-size:12.5px!important;max-width:105px!important}
+  #app>header #saudagar13{display:none!important}
+  #app>header .money-cash small{display:none!important}
+  #app>header .money-cash b{font-size:14.5px!important;line-height:1.1!important}
+  #app>header .money #gem{padding:2px 6px!important;font-size:10.5px!important;border-radius:7px!important}
+  #app>header .money #gem svg{width:13px!important;height:13px!important}
+  #app>header .money-sub{gap:4px!important;flex-wrap:nowrap!important}
+  #app>header .money .asset13,#app>header .money .budget{font-size:8.5px!important;padding:1px 5px!important}
+
+  /* Slim 2-row toolbar (never 3 rows!) */
+  #app>.toolbar{padding:3px 6px!important;gap:3px 5px!important;border-radius:10px!important}
+  #app>.toolbar .clock #day{display:none!important}
+  #app>.toolbar .clock #clock{font-size:11.5px!important}
+  #app>.toolbar .ratingchip,.hudchip17{padding:2px 6px!important;font-size:10px!important;line-height:1.2!important}
+  #app>.toolbar button,#app>.toolbar .speeds button{padding:2px 5.5px!important;min-height:22px!important;font-size:10px!important;border-radius:6px!important}
+
+  /* Ultra-slim 1-line Viral Banner on mobile (never a giant 5-line blob!) */
+  #jw-viral-banner{
+    padding:3px 10px!important;
+    font-size:10.5px!important;
+    gap:6px!important;
+    border-radius:999px!important;
+    max-width:calc(100vw - 110px)!important;
+    white-space:nowrap!important;
+  }
+  #jw-viral-banner span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #jw-viral-banner button{width:18px!important;height:18px!important;font-size:11px!important}
+}
+</style>
 </head><body><script>window.presentJW=(heading,message,choices)=>new Promise(resolve=>{const d=document.createElement('dialog');d.className='notice13';const h=document.createElement('h3'),p=document.createElement('p');h.textContent=heading;p.textContent=message;d.append(h,p);let answer=false;for(const [label,value] of choices){const b=document.createElement('button');b.textContent=label;b.onclick=()=>{answer=value;d.close()};d.append(b)}d.onclose=()=>{d.remove();resolve(answer)};document.body.append(d);d.showModal()});
 window.askJW=msg=>window.presentJW('Konfirmasi kedai',msg,[['Batal',false],['Lanjutkan',true]]);
 window.messageJW=msg=>window.presentJW('Pemberitahuan',msg,[['Mengerti',true]]);
@@ -1678,14 +1713,17 @@ function startAway(now,returning=false){
  catchTarget=now;showWelcome=returning;awayMode=true;
 }
 function runAwayChunk(){
- const stop=performance.now()+20;
- while(S.wall13<catchTarget&&performance.now()<stop&&S.cash>=0&&!S.gameOver){
-  const ms=Math.min(500/packMultiplier(),catchTarget-S.wall13);S.wall13+=ms;finishProjects(S.wall13);
-  if(S.phase==='summary')handleClose13();
-  tick(ms*.001*packMultiplier());
+ const maxCatch=120*60*1000;
+ if(catchTarget-S.wall13>maxCatch)S.wall13=catchTarget-maxCatch;
+ const stop=performance.now()+28;
+ let guard=0;
+ while(S.wall13<catchTarget&&performance.now()<stop&&S.cash>=0&&!S.gameOver&&guard<120){
+  guard++;
+  const ms=Math.min(2000/packMultiplier(),catchTarget-S.wall13);S.wall13+=ms;
+  try{finishProjects(S.wall13);if(S.phase==='summary')handleClose13();tick(Math.min(1.5,ms*.001*packMultiplier()));}catch(e){console.error('[away guard]',e)}
  }
  if(S.wall13>=catchTarget||S.gameOver||S.cash<0){
-  S.wall13=Date.now();expireReal();awayMode=false;S.awayPending=false;effects=[];payments=[];acc=0;last=performance.now();
+  S.wall13=Date.now();try{expireReal()}catch{}awayMode=false;S.awayPending=false;effects=[];payments=[];acc=0;last=performance.now();
   if(S.cash<0||S.gameOver){S.awayCrisis13=showWelcome;enforceBalance();if(panel==='crisis')renderPanel()}else if(showWelcome)openPanel('welcome');else if(['build','land'].includes(panel)||(panel==='portfolio'&&!fundChoice))renderPanel();
   updateHUD();save();return
  }
@@ -1697,7 +1735,8 @@ function idleFrame(now){
   if(document.hidden){last=now;return}
   if(awayMode){if(speed===0)return;runAwayChunk();if(!awayMode)draw();return}
   const delta=Math.max(0,(now-last)/1000);last=now;
-  if(delta>3&&speed>0){startAway(Date.now(),false);return}
+  if(delta>20&&speed>0){startAway(Date.now(),false);return}
+  if(S.phase==='summary'&&!['summary','statement','crisis'].includes(panel)){try{handleClose13()}catch(e){S.phase='open'}}
   finishProjects(Date.now());
   if(!S.gameOver&&S.cash>=0&&speed>0){
    acc+=Math.min(delta,0.5)*speed*packMultiplier();
@@ -1719,7 +1758,7 @@ function bootIdle(){
  if(S.phase==='summary')handleClose13();
  if(returning&&S.cash>=0&&!S.gameOver){startAway(now,true);if(awayMode)runAwayChunk()}else{expireReal();autoNews();serviceReviews()}
  document.addEventListener('visibilitychange',()=>{if(document.hidden){writeCheckpoint();return}
-  if(!awayMode&&Date.now()-S.wall13>1000&&speed>0){startAway(Date.now(),false)}else if(awayMode)catchTarget=Date.now();
+  if(!awayMode&&Date.now()-S.wall13>20000&&speed>0){startAway(Date.now(),false)}else if(awayMode)catchTarget=Date.now();
   last=performance.now()
  });
  window.addEventListener('pagehide',writeCheckpoint);
@@ -4708,6 +4747,7 @@ if (speedsBar16) {
    speed = sp;
   }
   S.playerPaused = speed === 0;
+  if (speed > 0) { awayMode = false; last = performance.now(); }
   speedUI();
  });
 }
@@ -5509,6 +5549,32 @@ setTimeout(layoutHud18, 600);
  lastThemeApplied15 = '';
  syncThemeOverhaul15();
  window.addEventListener('resize', () => { lastThemeApplied15 = ''; syncThemeOverhaul15(); layoutHud18(); });
+})();
+
+
+// === v1.9.1: CONCISE MOBILE LABELS (ZERO VERBOSE TEXT CLUTTER ON PHONE) ===
+(function conciseMobileLabels191() {
+ const hudBefore191 = updateHUD;
+ updateHUD = function() {
+  hudBefore191();
+  if (awayMode) return;
+  if (window.innerWidth <= 760) {
+   const rc = $('ratingchip');
+   if (rc) rc.textContent = '★ ' + S.rating.toFixed(1).replace('.', ',');
+   const qEl = $('mutuchip17');
+   if (qEl) qEl.textContent = '✨ ' + quality() + '%';
+   const cEl = $('cleanchip17');
+   if (cEl) cEl.textContent = '🧹 ' + Math.round(ensureClean17()) + '%';
+   const socLbl = document.querySelector('[data-quick="social"] span');
+   if (socLbl) socLbl.textContent = 'Sosmed';
+   const vb = $('jw-viral-banner');
+   if (vb && !vb.hidden && isViral15()) {
+    const left = Math.max(1, S.viral15.endDay - S.day + 1);
+    const sp = vb.querySelector('span');
+    if (sp) sp.innerHTML = '🔥 <b>Kafe Viral!</b> (' + left + ' hr lagi)';
+   }
+  }
+ };
 })();
 
 // Sanitize any saved NPCs from older/newer versions before bootIdle runs
