@@ -49,7 +49,7 @@ header{padding:8px 16px;border-bottom-width:2px}.money{display:grid;grid-templat
 #ownerFeedbackRows{max-height:36vh;overflow:auto}#ownerFeedbackRows p{border-bottom:1px solid #c5cdb9;padding:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}#ownerDialog{max-height:86dvh;overflow:auto}
 @media(max-width:760px){#app>.toolbar .clock{flex-wrap:wrap;max-width:40%}.clock #day{font-size:9px}.scene #suggest13 span{font-size:8px}#jw-patch{font-size:9px;padding:2px}}
 .postcard14{width:min(100%,320px);display:block;margin:0 auto 12px;border-radius:8px}.nav10 a.primary{text-decoration:none;display:inline-flex;align-items:center;padding:10px;border-radius:9px}.work14{padding:14px;border:1px solid #c99144;background:#fff1cf;color:#473c28;border-radius:12px}.work14 div{display:flex;gap:12px;align-items:center;justify-content:space-between}.work14 h3{margin:5px 0}.ladder14 summary{cursor:pointer;padding:10px 3px;font-weight:700}.ladder14 details{border-top:1px solid #d2cebb}.ladder14 .row{font-size:.9em}.tabs60{display:flex;gap:6px;overflow-x:auto;align-items:center;padding:4px 0 9px}.tabs60 button{white-space:nowrap;flex:none}.hero60{display:flex;gap:12px;align-items:center;background:#20483d;color:#fff5d4;padding:16px;border-radius:12px;margin:8px 0}.hero60>span{font-size:2rem}.hero60 h3{margin:0 0 4px;color:inherit}.hero60 small{color:#e5dfc5}.paper10 progress{display:block;width:100%;accent-color:#387966}.paper10 select{max-width:100%;padding:8px;border:1px solid #c5c4b0;border-radius:6px;background:#fffaf1;color:#26483b}.paper10 label{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.paper10 button,.work14 button{margin:3px}.paper10 summary{cursor:pointer}.tabs60 button,.paper10 button,.work14 button{min-height:42px}#app>.extras,#app>.nav{display:none!important}.dock [hidden],#app .scene [hidden]{display:none!important}#panelbody [hidden]{display:none!important}.shopcats{display:flex;gap:5px;margin:8px 0}.shopcats button{flex:1;border-radius:9px;padding:9px;background:#ece8d8}.shopcats button[aria-pressed=true]{background:#285a49;color:white}.tutorialStep{border-left:4px solid #cb9146;background:#fff1ca;padding:10px;border-radius:5px}.tutorialStep button{margin:5px}@media(min-width:761px){#app .scene .dock{justify-content:center;gap:5px}.scene #world{height:clamp(230px,52dvh,700px)}#app .scene .dockbtn{min-height:32px;padding:3px}} .quick12{display:flex;justify-content:center;gap:4px;flex:none;padding:3px;background:#e8e5ce}.quick12 button{border-radius:8px;padding:5px 8px;background:#fffaf0;color:#204537;font-weight:700;font-size:12px}.quick12 button:last-child{background:#296551;color:white}.urgent12,.notes12{border:1px solid #d09963;border-radius:14px;padding:12px;background:#fff1db}.urgentDock{outline:3px solid #ae4437}.profit12{padding:14px;background:#d9eddd;color:#18553b;border-radius:12px;margin-bottom:10px}.profit12 strong,.profit12 small{display:block}.profit12 strong{font-size:24px}.profit12.loss{color:#932d30;background:#f9dfd8}.notes12{max-width:min(390px,90vw);max-height:85dvh;color:#23483c}.notes12 li{margin:8px 0}.notes12::backdrop{background:#203c36aa}@media(max-width:760px){.quick12 button{padding:5px 3px;flex:auto;font-size:11px}}
-.asset13{font-size:10px;color:#f8daa2}.notice13{border:0;border-radius:15px;padding:20px;max-width:min(370px,85vw);color:#294c40;background:#fff8e8}.notice13::backdrop{background:#112d2899}.notice13 button{margin:4px;padding:9px;border-radius:8px}.notice13 p{white-space:pre-line}</style><meta name="jw-release" content="1.4"><style id="jw-v14-css">
+.asset13{font-size:10px;color:#f8daa2}.notice13{border:0;border-radius:15px;padding:20px;max-width:min(370px,85vw);color:#294c40;background:#fff8e8}.notice13::backdrop{background:#112d2899}.notice13 button{margin:4px;padding:9px;border-radius:8px}.notice13 p{white-space:pre-line}</style><meta name="jw-release" content="1.5"><style id="jw-v14-css">
 /* === v1.4 HUD FIX (ZERO OVERLAP) === */
 #app>header{align-items:center!important;gap:10px!important;flex-wrap:nowrap!important}
 #app>header .money{display:flex!important;flex-direction:column!important;align-items:flex-end!important;gap:4px!important;min-width:0;flex:0 1 auto}
@@ -151,16 +151,108 @@ header{padding:8px 16px;border-bottom-width:2px}.money{display:grid;grid-templat
 .tenant-card14 small{font-size:11px;color:#576c63;line-height:1.35}
 .tenant-card14 button{margin:4px 0 0!important;width:100%;min-height:36px!important}
 </style>
+<style id="jw-v15-css">
+/* === v1.5 FULL-SCREEN IMMERSIVE VIEWPORT (FLOATING HUD OVER 100VW x 100DVH CANVAS) === */
+html,body{margin:0!important;padding:0!important;width:100%!important;height:100dvh!important;overflow:hidden!important;background:#1c3d35!important}
+#app{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;display:block!important;overflow:hidden!important;background:#1c3d35!important}
+#app>.scene{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;z-index:1!important;overflow:hidden!important}
+#app>.scene #world{position:absolute!important;inset:0!important;width:100vw!important;height:100dvh!important;max-height:none!important;display:block!important}
+
+/* Floating Top HUD Cluster */
+#app>header{position:fixed!important;top:8px!important;left:50%!important;transform:translateX(-50%)!important;z-index:30!important;width:min(960px,calc(100vw - 16px))!important;border-radius:16px!important;padding:7px 14px!important;background:rgba(24,57,49,.88)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1.5px solid rgba(235,193,106,.55)!important;box-shadow:0 8px 28px rgba(8,24,20,.36)!important}
+#app>.toolbar{position:fixed!important;top:72px!important;left:50%!important;transform:translateX(-50%)!important;z-index:29!important;width:auto!important;max-width:calc(100vw - 20px)!important;border-radius:999px!important;padding:4px 12px!important;background:rgba(255,250,236,.90)!important;backdrop-filter:blur(8px);border:1px solid rgba(208,187,138,.75)!important;box-shadow:0 4px 14px rgba(10,30,25,.22)!important;gap:10px!important}
+#app>.levelline{position:fixed!important;top:110px!important;left:12px!important;z-index:25!important;width:min(220px,42vw)!important;border-radius:12px!important;padding:6px 10px!important;background:rgba(24,57,49,.82)!important;backdrop-filter:blur(8px);color:#fff7e2!important;border:1px solid rgba(235,193,106,.4)!important;box-shadow:0 4px 14px rgba(0,0,0,.22)!important}
+#app>.levelline small,#app>.levelline span{color:#e6dfb8!important}
+#app>.hudStrip{display:none!important}
+#app>.mapbar{position:fixed!important;top:110px!important;right:12px!important;z-index:25!important;width:auto!important;border-radius:999px!important;padding:3px 6px!important;background:rgba(255,250,236,.88)!important;backdrop-filter:blur(8px);border:1px solid rgba(208,187,138,.7)!important;box-shadow:0 4px 14px rgba(0,0,0,.18)!important}
+#app>.metrics,#app>.footerline,#app>.guestlog{display:none!important}
+
+/* Floating Left & Right Vertical Docks */
+#app .scene .dock.sideleft{position:fixed!important;left:10px!important;top:54%!important;transform:translateY(-50%)!important;bottom:auto!important;z-index:26!important;flex-direction:column!important;gap:6px!important;background:transparent!important;padding:0!important}
+#app .scene .dock.sideright{position:fixed!important;right:10px!important;top:54%!important;transform:translateY(-50%)!important;bottom:auto!important;z-index:26!important;flex-direction:column!important;gap:6px!important;background:transparent!important;padding:0!important}
+#app .scene .dockbtn{width:54px!important;min-height:50px!important;border-radius:14px!important;background:rgba(255,250,238,.92)!important;backdrop-filter:blur(8px);border:1.5px solid rgba(206,184,132,.85)!important;box-shadow:0 4px 12px rgba(10,30,25,.24)!important;color:#1e4436!important;font-size:17px!important;padding:4px 2px!important}
+#app .scene .dockbtn span{font-size:9.5px!important;font-weight:800!important}
+#app .scene .dockbtn.gold{background:linear-gradient(180deg,#fff3c4,#f3cc6b)!important;border-color:#d49d35!important;color:#4a3007!important}
+
+/* Floating Bottom Management Dock + Mission Pill */
+#app>.goal{position:fixed!important;bottom:62px!important;left:50%!important;transform:translateX(-50%)!important;z-index:26!important;width:min(420px,calc(100vw - 140px))!important;padding:6px 12px!important;border-radius:999px!important;background:rgba(24,57,49,.86)!important;backdrop-filter:blur(8px);color:#fff8e6!important;border:1.5px solid rgba(235,193,106,.55)!important;box-shadow:0 6px 18px rgba(0,0,0,.28)!important;margin:0!important}
+#app>.goal .goaltext b{color:#fff7e2!important;font-size:12px!important}
+#app>.goal .goaltext small{color:#dce9d5!important;font-size:10px!important}
+#app>.goal .goalreward{color:#ffe082!important;font-size:11.5px!important;font-weight:800!important}
+#app>.quick12{position:fixed!important;bottom:10px!important;left:50%!important;transform:translateX(-50%)!important;z-index:28!important;width:auto!important;max-width:calc(100vw - 20px)!important;border-radius:16px!important;padding:6px 8px!important;background:rgba(255,250,236,.92)!important;backdrop-filter:blur(10px);border:1.5px solid rgba(208,187,138,.8)!important;box-shadow:0 8px 26px rgba(10,30,25,.3)!important}
+
+/* Floating Viral Banner & Night Skip Pill */
+#jw-viral-banner{position:fixed;top:112px;left:50%;transform:translateX(-50%);z-index:31;display:flex;align-items:center;gap:10px;padding:7px 16px;border-radius:999px;background:linear-gradient(90deg,#9a3412,#c2410c,#b45309);color:#fff8e6;border:1.5px solid #fde047;box-shadow:0 8px 24px rgba(154,52,18,.45);font-size:12.5px;font-weight:700;max-width:min(560px,calc(100vw - 24px));animation:jwViralGlow 2s ease-in-out infinite}
+#jw-viral-banner[hidden]{display:none!important}
+#jw-viral-banner button{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:999px;width:22px;height:22px;cursor:pointer;font-weight:900;flex:none;line-height:1}
+@keyframes jwViralGlow{0%,100%{box-shadow:0 6px 20px rgba(234,88,12,.45)}50%{box-shadow:0 6px 28px rgba(250,204,21,.65)}}
+
+#jw-night-pill{position:fixed;top:112px;left:50%;transform:translateX(-50%);z-index:30;padding:6px 14px;border-radius:999px;background:rgba(15,23,42,.88);color:#e0f2fe;border:1.5px solid #38bdf8;font-size:12px;font-weight:800;box-shadow:0 6px 20px rgba(0,0,0,.35);pointer-events:none}
+#jw-night-pill.alert{background:rgba(127,29,29,.94);color:#fef2f2;border-color:#f87171;animation:jwPulse14 1s infinite}
+#jw-night-pill[hidden]{display:none!important}
+
+/* === v1.5 PS5-STYLE TOP TROPHY NOTIFICATION (NON-BLOCKING, CLICK TO EXPAND!) === */
+#jw-ps5-trophy{position:fixed;top:14px;left:50%;transform:translate(-50%,-130%);z-index:9999;display:flex;align-items:center;gap:12px;padding:10px 16px 10px 12px;border-radius:16px;background:linear-gradient(135deg,rgba(17,24,39,.96),rgba(30,41,59,.96));color:#fff;border:1.5px solid rgba(251,191,36,.75);box-shadow:0 14px 40px rgba(0,0,0,.55),0 0 24px rgba(251,191,36,.22);cursor:pointer;max-width:min(420px,calc(100vw - 24px));transition:transform .42s cubic-bezier(.22,1,.36,1),opacity .3s;opacity:0;pointer-events:none}
+#jw-ps5-trophy.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+#jw-ps5-trophy:hover{border-color:#fde047;filter:brightness(1.06)}
+.ps5-icon{width:46px;height:46px;border-radius:12px;background:radial-gradient(circle,#78350f,#291506);border:1.5px solid #fbbf24;display:flex;align-items:center;justify-content:center;flex:none}
+.ps5-text{min-width:0;text-align:left;flex:1}
+.ps5-text small{display:block;font-size:9.5px;font-weight:900;letter-spacing:.12em;color:#fbbf24;text-transform:uppercase}
+.ps5-text b{display:block;font-size:14px;color:#fff8e6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ps5-text span{display:block;font-size:11px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ps5-gem{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;background:rgba(56,189,248,.18);border:1px solid #38bdf8;color:#bae6fd;font-size:12px;font-weight:900;flex:none}
+.ps5-gem svg{width:14px;height:14px}
+
+/* === v1.5 LIVE FOMO INVESTMENT TICKER === */
+.ticker15{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;font-size:11.5px;font-weight:900;font-variant-numeric:tabular-nums}
+.ticker15.up{background:#dcfce7;color:#15803d;border:1px solid #86efac}
+.ticker15.down{background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5}
+.ticker15.flat{background:#f1f5f9;color:#475569;border:1px solid #cbd5e1}
+.fomo-card15{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.spark15{width:72px;height:22px;vertical-align:middle}
+
+/* === v1.5 TOTAL THEME OVERHAULS (RETRO, NEON, GOLD) === */
+#app[data-theme=retro]>header{background:linear-gradient(135deg,rgba(116,52,40,.93),rgba(78,36,28,.94))!important;border-color:#f4c85c!important;font-family:Georgia,serif}
+#app[data-theme=retro]>.toolbar,#app[data-theme=retro]>.quick12,#app[data-theme=retro] .dockbtn{background:rgba(252,237,207,.94)!important;border-color:#c97e4a!important;color:#5c2b1e!important}
+#app[data-theme=retro]>.goal,#app[data-theme=retro]>.levelline{background:rgba(102,46,35,.9)!important;border-color:#f4c85c!important}
+#app[data-theme=retro] .panelhead{background:#7d3a2c!important;color:#fff2cc!important}
+
+#app[data-theme=neon]>header{background:linear-gradient(135deg,rgba(22,18,52,.94),rgba(42,20,76,.94))!important;border:1.5px solid #22d3ee!important;box-shadow:0 0 24px rgba(34,211,238,.4),0 0 12px rgba(236,72,153,.3)!important}
+#app[data-theme=neon]>.toolbar,#app[data-theme=neon]>.quick12,#app[data-theme=neon] .dockbtn{background:rgba(24,20,54,.92)!important;border-color:#e879f9!important;color:#e0f2fe!important;box-shadow:0 0 14px rgba(232,121,249,.28)!important}
+#app[data-theme=neon] .quick12 button{background:rgba(38,31,82,.95)!important;color:#67e8f9!important;border-color:#38bdf8!important}
+#app[data-theme=neon]>.goal,#app[data-theme=neon]>.levelline{background:rgba(26,18,60,.92)!important;border-color:#22d3ee!important;box-shadow:0 0 16px rgba(34,211,238,.3)!important}
+#app[data-theme=neon] .panel{background:#181433!important;color:#e2e8f0!important;border:1.5px solid #22d3ee!important}
+#app[data-theme=neon] .panelhead{background:linear-gradient(90deg,#311b63,#6b1b63)!important;color:#67e8f9!important}
+#app[data-theme=neon] .paper10,#app[data-theme=neon] .stage{background:#231d47!important;color:#e2e8f0!important;border-color:#4f46e5!important}
+
+#app[data-theme=gold]>header{background:linear-gradient(135deg,rgba(28,25,20,.95),rgba(56,46,24,.95))!important;border:2px solid #facc15!important;box-shadow:0 8px 30px rgba(234,179,8,.35)!important}
+#app[data-theme=gold]>.toolbar,#app[data-theme=gold]>.quick12,#app[data-theme=gold] .dockbtn{background:linear-gradient(180deg,rgba(44,38,24,.94),rgba(28,24,16,.94))!important;border-color:#eab308!important;color:#fef08a!important}
+#app[data-theme=gold] .quick12 button{background:linear-gradient(180deg,#3d331d,#292112)!important;color:#fde68a!important;border-color:#ca8a04!important}
+#app[data-theme=gold]>.goal,#app[data-theme=gold]>.levelline{background:rgba(32,27,18,.93)!important;border-color:#facc15!important}
+#app[data-theme=gold] .panelhead{background:linear-gradient(90deg,#292214,#5c4618)!important;color:#fde047!important}
+
+@media(max-width:760px){
+  #app>header{top:5px!important;width:calc(100vw - 10px)!important;padding:5px 8px!important;border-radius:12px!important}
+  #app>.toolbar{top:62px!important;padding:3px 8px!important}
+  #app>.levelline{display:none!important}
+  #app>.mapbar{top:98px!important;right:6px!important}
+  #app .scene .dockbtn{width:44px!important;min-height:42px!important;font-size:15px!important;border-radius:11px!important}
+  #app .scene .dockbtn span{font-size:8.5px!important}
+  #app>.goal{bottom:54px!important;width:calc(100vw - 110px)!important;padding:4px 10px!important}
+  #app>.quick12{bottom:6px!important;max-width:calc(100vw - 12px)!important;padding:4px 5px!important}
+  #jw-viral-banner{top:100px;font-size:11px;padding:5px 11px}
+}
+</style>
 </head><body><script>window.presentJW=(heading,message,choices)=>new Promise(resolve=>{const d=document.createElement('dialog');d.className='notice13';const h=document.createElement('h3'),p=document.createElement('p');h.textContent=heading;p.textContent=message;d.append(h,p);let answer=false;for(const [label,value] of choices){const b=document.createElement('button');b.textContent=label;b.onclick=()=>{answer=value;d.close()};d.append(b)}d.onclose=()=>{d.remove();resolve(answer)};document.body.append(d);d.showModal()});
 window.askJW=msg=>window.presentJW('Konfirmasi kedai',msg,[['Batal',false],['Lanjutkan',true]]);
 window.messageJW=msg=>window.presentJW('Pemberitahuan',msg,[['Mengerti',true]]);
-</script><div id="jw-gate"><div class="jw-card"><div style="font-size:52px">☕</div><small>CHAOTIC LONER STUDIO · EDISI NUSANTARA</small><h1>Juragan Warkop</h1><p id="jw-message" role="status">Memuat akun…</p><button id="jw-login" hidden>Masuk dengan Google</button><button id="jw-retry" hidden>Coba lagi</button><button id="jw-switch" hidden>Ganti akun</button><small>v1.4 · Diamond simulasi</small></div></div><div id="jw-account" hidden><b id="jw-user"></b><span id="jw-status" role="status">Cloud…</span><button id="jw-save">Simpan</button><button id="jw-backup">Cadangan</button><button id="ownerAccess" hidden>🛠 Admin Diamond</button><button id="jw-logout">Keluar</button><small>v1.4</small></div><aside id="jw-update" hidden><b id="jw-update-title"></b><p id="jw-update-notes"></p><button id="jw-update-now">↻ Simpan &amp; perbarui</button><button id="jw-update-later">Nanti</button></aside><aside id="jw-conflict" hidden><b>Progres berubah di perangkat lain</b><p>Game dijeda agar save tidak saling menimpa. Unduh cadangan sebelum membuka save terbaru.</p><button id="jw-conflict-backup">Unduh cadangan</button><button id="jw-conflict-reload">Muat cloud terbaru</button></aside><dialog id="ownerDialog" aria-labelledby="ownerTitle"><small>AKUN PENGUJI</small><h2 id="ownerTitle">💎 Diamond tes</h2><p id="ownerBalance"></p><div class="moregrid"><button data-grant="1000">+1.000</button><button data-grant="10000">+10.000</button><button data-grant="100000">+100.000</button></div><p role="status" id="ownerResult"></p><button id="ownerFeedback">💌 Baca saran pemain</button><div id="ownerFeedbackRows" aria-live="polite"></div><button id="ownerClose">Kembali ke kedai</button></dialog><main id="app"><header><div class="brand"><div class="brandmark"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 13h16v9q0 5-8 5t-8-5zM22 15h3q5 0 3 5-1 2-6 2M4 28h23M11 9q-3-3 0-6M17 9q-3-3 0-6"/></svg></div><div><div class="eyebrow">Management · v1.4</div><strong>Juragan Warkop</strong></div></div><div class="money"><div class="money-top"><div class="money-cash"><small>KAS USAHA</small><b id="cash">Rp450.000</b></div><button id="gem" class="headgem" aria-label="Toko Diamond">💎 30</button></div><div class="money-sub"><span id="valuation13" class="asset13">🏦 Total aset Rp450.000</span><button class="budget" id="budget" aria-label="Buka rincian pengeluaran"></button></div></div></header><div class="toolbar"><div class="clock"><span id="day">Hari 1</span><b id="clock">08:00</b><small id="status">● BUKA</small></div><div class="speeds"><button id="pause" aria-label="Jeda">Ⅱ</button><button data-speed="1" class="active">1×</button><button data-speed="2">2×</button><button data-speed="4">4×</button><button id="sound" aria-label="Suara">♪</button></div></div><div class="levelline" id="levelline"><div class="lvlleft"><b id="lvlnamehud">Lv. 1 · Warkop Gang Kopi</b><small id="lvldesc">Progres ke level berikutnya</small></div><div class="lvlright"><span id="lvlpct">0%</span></div><div class="xpbar"><i id="xpfill" style="width:0%"></i></div><small id="xplabel">0 / 0 syarat</small></div><div class="scene"><canvas id="world" width="480" height="300" aria-label="Simulasi warkop dengan pelanggan berjalan dan duduk"></canvas><div class="tag"><span id="leveltag">LV. 1</span><b id="shopname">Warkop Gang Kopi</b></div><div class="tag tagright"><span>REPUTASI</span><b id="rating">★ 3,5</b><span id="popularity">Pop. 12</span></div><div id="sideleft" class="dock sideleft"><button class="dockbtn gold" data-quick="goal">🎯<span>Misi</span></button><button class="dockbtn" data-quick="build">🏗️<span>Bangun</span></button><button class="dockbtn" data-quick="menu">☕<span>Menu</span></button><button class="dockbtn" data-quick="staff">🧑‍🍳<span>Tim</span></button><button class="dockbtn" data-quick="settings">☰<span>Lainnya</span></button></div><div id="sideright" class="dock sideright"><button class="dockbtn" data-quick="reviews">⭐<span>Ulasan</span><em id="badgeReviews" class="badge hidden">0</em></button><button class="dockbtn" data-quick="inbox">📰<span>Kabar</span><em id="badgeInbox" class="badge hidden">0</em></button><button class="dockbtn" data-quick="social">📱<span>Sosmed</span></button><button class="dockbtn" data-quick="business">💰<span>Keuangan</span></button><button class="dockbtn blue" data-quick="city">🌍<span>Jaringan</span></button></div><div id="daynote" role="status" hidden></div><div id="toast" class="toast"></div></div><div class="metrics"><div class="metric"><span>PELANGGAN</span><b id="customers">0 / 4</b></div><div class="metric"><span>TERJUAL</span><b id="sold">0</b></div><div class="metric"><span>LABA HARI INI</span><b id="profit" class="positive">Rp0</b></div><div class="metric"><span>ANTREAN</span><b id="queue">0</b></div></div><div class="goal" id="goalclick" role="button" tabindex="0"><div class="star">★</div><div class="goaltext"><b id="goalname">Layani 8 pelanggan</b><div class="bar"><i id="goalbar" style="width:0%"></i></div><small id="goalprogress">0 / 8</small></div><div class="goalreward" id="reward">+Rp35.000</div></div><nav class="nav" id="nav"></nav><div class="extras" id="extras"><button data-extra="lab">⚗ Racik</button><button data-extra="social">☏ WarkopNet</button><button data-extra="city">▦ Kota</button></div><div class="footerline"><div class="tip" id="tip">Pelanggan datang otomatis. Atur menu, tambah kursi, dan kembangkan warkop.</div><button id="settings">☷ Opsi</button></div></main><div class="shade" id="shade"><section class="panel" role="dialog" aria-modal="true" aria-label="Menu permainan"><div class="panelhead"><h2 id="paneltitle"></h2><button id="close" class="close" aria-label="Tutup">×</button></div><div id="panelbody"></div></section></div><input id="importfile" type="file" accept="application/json,.json" hidden>
+</script><div id="jw-gate"><div class="jw-card"><div style="font-size:52px">☕</div><small>CHAOTIC LONER STUDIO · EDISI NUSANTARA</small><h1>Juragan Warkop</h1><p id="jw-message" role="status">Memuat akun…</p><button id="jw-login" hidden>Masuk dengan Google</button><button id="jw-retry" hidden>Coba lagi</button><button id="jw-switch" hidden>Ganti akun</button><small>v1.5 · Diamond simulasi</small></div></div><div id="jw-account" hidden><b id="jw-user"></b><span id="jw-status" role="status">Cloud…</span><button id="jw-save">Simpan</button><button id="jw-backup">Cadangan</button><button id="ownerAccess" hidden>🛠 Admin Diamond</button><button id="jw-logout">Keluar</button><small>v1.5</small></div><aside id="jw-update" hidden><b id="jw-update-title"></b><p id="jw-update-notes"></p><button id="jw-update-now">↻ Simpan &amp; perbarui</button><button id="jw-update-later">Nanti</button></aside><aside id="jw-conflict" hidden><b>Progres berubah di perangkat lain</b><p>Game dijeda agar save tidak saling menimpa. Unduh cadangan sebelum membuka save terbaru.</p><button id="jw-conflict-backup">Unduh cadangan</button><button id="jw-conflict-reload">Muat cloud terbaru</button></aside><dialog id="ownerDialog" aria-labelledby="ownerTitle"><small>AKUN PENGUJI</small><h2 id="ownerTitle">💎 Diamond tes</h2><p id="ownerBalance"></p><div class="moregrid"><button data-grant="1000">+1.000</button><button data-grant="10000">+10.000</button><button data-grant="100000">+100.000</button></div><p role="status" id="ownerResult"></p><button id="ownerFeedback">💌 Baca saran pemain</button><div id="ownerFeedbackRows" aria-live="polite"></div><button id="ownerClose">Kembali ke kedai</button></dialog><main id="app"><header><div class="brand"><div class="brandmark"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 13h16v9q0 5-8 5t-8-5zM22 15h3q5 0 3 5-1 2-6 2M4 28h23M11 9q-3-3 0-6M17 9q-3-3 0-6"/></svg></div><div><div class="eyebrow">Management · v1.5</div><strong>Juragan Warkop</strong></div></div><div class="money"><div class="money-top"><div class="money-cash"><small>KAS USAHA</small><b id="cash">Rp450.000</b></div><button id="gem" class="headgem" aria-label="Toko Diamond">💎 30</button></div><div class="money-sub"><span id="valuation13" class="asset13">🏦 Total aset Rp450.000</span><button class="budget" id="budget" aria-label="Buka rincian pengeluaran"></button></div></div></header><div class="toolbar"><div class="clock"><span id="day">Hari 1</span><b id="clock">08:00</b><small id="status">● BUKA</small></div><div class="speeds"><button id="pause" aria-label="Jeda">Ⅱ</button><button data-speed="1" class="active">1×</button><button data-speed="2">2×</button><button data-speed="4">4×</button><button id="sound" aria-label="Suara">♪</button></div></div><div class="levelline" id="levelline"><div class="lvlleft"><b id="lvlnamehud">Lv. 1 · Warkop Gang Kopi</b><small id="lvldesc">Progres ke level berikutnya</small></div><div class="lvlright"><span id="lvlpct">0%</span></div><div class="xpbar"><i id="xpfill" style="width:0%"></i></div><small id="xplabel">0 / 0 syarat</small></div><div class="scene"><canvas id="world" width="480" height="300" aria-label="Simulasi warkop dengan pelanggan berjalan dan duduk"></canvas><div class="tag"><span id="leveltag">LV. 1</span><b id="shopname">Warkop Gang Kopi</b></div><div class="tag tagright"><span>REPUTASI</span><b id="rating">★ 3,5</b><span id="popularity">Pop. 12</span></div><div id="sideleft" class="dock sideleft"><button class="dockbtn gold" data-quick="goal">🎯<span>Misi</span></button><button class="dockbtn" data-quick="build">🏗️<span>Bangun</span></button><button class="dockbtn" data-quick="menu">☕<span>Menu</span></button><button class="dockbtn" data-quick="staff">🧑‍🍳<span>Tim</span></button><button class="dockbtn" data-quick="settings">☰<span>Lainnya</span></button></div><div id="sideright" class="dock sideright"><button class="dockbtn" data-quick="reviews">⭐<span>Ulasan</span><em id="badgeReviews" class="badge hidden">0</em></button><button class="dockbtn" data-quick="inbox">📰<span>Kabar</span><em id="badgeInbox" class="badge hidden">0</em></button><button class="dockbtn" data-quick="social">📱<span>Sosmed</span></button><button class="dockbtn" data-quick="business">💰<span>Keuangan</span></button><button class="dockbtn blue" data-quick="city">🌍<span>Jaringan</span></button></div><div id="daynote" role="status" hidden></div><div id="toast" class="toast"></div></div><div class="metrics"><div class="metric"><span>PELANGGAN</span><b id="customers">0 / 4</b></div><div class="metric"><span>TERJUAL</span><b id="sold">0</b></div><div class="metric"><span>LABA HARI INI</span><b id="profit" class="positive">Rp0</b></div><div class="metric"><span>ANTREAN</span><b id="queue">0</b></div></div><div class="goal" id="goalclick" role="button" tabindex="0"><div class="star">★</div><div class="goaltext"><b id="goalname">Layani 8 pelanggan</b><div class="bar"><i id="goalbar" style="width:0%"></i></div><small id="goalprogress">0 / 8</small></div><div class="goalreward" id="reward">+Rp35.000</div></div><nav class="nav" id="nav"></nav><div class="extras" id="extras"><button data-extra="lab">⚗ Racik</button><button data-extra="social">☏ WarkopNet</button><button data-extra="city">▦ Kota</button></div><div class="footerline"><div class="tip" id="tip">Pelanggan datang otomatis. Atur menu, tambah kursi, dan kembangkan warkop.</div><button id="settings">☷ Opsi</button></div></main><div class="shade" id="shade"><section class="panel" role="dialog" aria-modal="true" aria-label="Menu permainan"><div class="panelhead"><h2 id="paneltitle"></h2><button id="close" class="close" aria-label="Tutup">×</button></div><div id="panelbody"></div></section></div><input id="importfile" type="file" accept="application/json,.json" hidden>
 <script>
 'use strict';
 window.startJuragan=function(initial,onSave){
 const $=id=>document.getElementById(id), C=$('world'), ctx=C.getContext('2d');C.width=960;C.height=600;ctx.scale(2,2);ctx.imageSmoothingEnabled=true;
 const rup=n=>(n<0?'-':'')+'Rp'+Math.abs(Math.round(n)).toLocaleString('id-ID'), clamp=(x,a,b)=>Math.max(a,Math.min(b,x)), rnd=(a,b)=>a+Math.random()*(b-a), pick=a=>a[Math.floor(Math.random()*a.length)], esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const MENUS=[{id:'kopi',name:'Kopi Hitam',cost:1400,price:5500,unlock:0,kind:'classic'},{id:'teh',name:'Es Teh',cost:900,price:4000,unlock:0,kind:'classic'},{id:'mie',name:'Mi Rebus',cost:3800,price:8000,unlock:0,kind:'food'},{id:'goreng',name:'Gorengan',cost:1000,price:2500,unlock:30000,kind:'food'},{id:'susu',name:'Kopi Susu',cost:2700,price:7000,unlock:55000,kind:'classic'},{id:'aren',name:'Kopi Susu Aren',cost:4200,price:12000,unlock:90000,kind:'kalcer',level:2},{id:'v60',name:'V60 Sok Serius',cost:5000,price:15000,unlock:115000,kind:'kalcer',level:2},{id:'roti',name:'Roti Bakar',cost:4300,price:10000,unlock:60000,kind:'food'},{id:'matcha',name:'Matcha Kalcer',cost:6500,price:18000,unlock:150000,kind:'kalcer',level:3}];
+const MENUS=[{id:'kopi',name:'Kopi Hitam',cost:1400,price:5500,unlock:0,kind:'classic'},{id:'teh',name:'Es Teh',cost:900,price:4000,unlock:0,kind:'classic'},{id:'mie',name:'Mi Rebus',cost:3800,price:8000,unlock:0,kind:'food'},{id:'goreng',name:'Gorengan',cost:1000,price:2500,unlock:30000,kind:'food'},{id:'pisang_keju',name:'Pisang Bakar Keju Coklat',cost:4500,price:12000,unlock:45000,kind:'food'},{id:'susu',name:'Kopi Susu',cost:2700,price:7000,unlock:55000,kind:'classic'},{id:'roti',name:'Roti Bakar',cost:4300,price:10000,unlock:60000,kind:'food'},{id:'toast_kaya',name:'Toast Kaya Butter',cost:5200,price:14000,unlock:65000,kind:'food'},{id:'tahu_garam',name:'Tahu Cabe Garam',cost:4800,price:13500,unlock:70000,kind:'food'},{id:'nasgor',name:'Nasi Goreng Kampung',cost:7500,price:18500,unlock:80000,kind:'food'},{id:'mie_nyemek',name:'Mie Nyemek Warkop',cost:6200,price:15500,unlock:75000,kind:'food'},{id:'aren',name:'Kopi Susu Aren',cost:4200,price:12000,unlock:90000,kind:'kalcer',level:2},{id:'lychee_tea',name:'Lychee Tea Segar',cost:4000,price:12500,unlock:85000,kind:'classic',level:2},{id:'kentang_truffle',name:'Kentang Goreng Truffle',cost:6500,price:17500,unlock:95000,kind:'food',level:2},{id:'dimsum_mentai',name:'Dimsum Mentai Bakar',cost:7800,price:21000,unlock:110000,kind:'food',level:2},{id:'v60',name:'V60 Sok Serius',cost:5000,price:15000,unlock:115000,kind:'kalcer',level:2},{id:'croissant',name:'Croissant Butter',cost:7200,price:19500,unlock:125000,kind:'kalcer',level:2},{id:'ricebowl_teri',name:'Rice Bowl Chicken Teriyaki',cost:10500,price:26000,unlock:135000,kind:'food',level:2},{id:'matcha',name:'Matcha Kalcer',cost:6500,price:18000,unlock:150000,kind:'kalcer',level:3},{id:'cinnamon',name:'Cinnamon Roll Glaze',cost:7500,price:21000,unlock:155000,kind:'kalcer',level:3},{id:'banana_bread',name:'Banana Bread Walnut',cost:6800,price:19000,unlock:145000,kind:'food',level:3},{id:'churros',name:'Churros Saus Coklat',cost:6400,price:18500,unlock:140000,kind:'food',level:3},{id:'aglio_olio',name:'Spaghetti Aglio Olio',cost:11200,price:29000,unlock:175000,kind:'food',level:3},{id:'caramel_mac',name:'Caramel Macchiato',cost:7400,price:22000,unlock:180000,kind:'kalcer',level:3},{id:'red_velvet',name:'Red Velvet Latte',cost:7000,price:21000,unlock:170000,kind:'kalcer',level:3},{id:'katsu_curry',name:'Chicken Katsu Curry',cost:13500,price:34000,unlock:220000,kind:'premium',level:4},{id:'cold_brew',name:'Cold Brew Citrus',cost:8500,price:26000,unlock:210000,kind:'premium',level:4},{id:'hojicha',name:'Hojicha Roasted Latte',cost:8200,price:25000,unlock:205000,kind:'premium',level:4}];
 let awayMode=false,forceSave13=false,catchTarget=0,showWelcome=false,awaySaveAt=0;
 const TYPES=[{name:'Anak kos',budget:8500,pat:18,dwell:8,kind:'classic',color:'#5687a8',hair:'#43352e',say:['Es teh satu, password Wi-Fi?','Tanggal tua, Bang.']},{name:'Ojol',budget:11000,pat:10,dwell:5,kind:'classic',color:'#37864e',hair:'#263e34',say:['Kopi dulu, order nanti.','Yang cepat ya, Bos!']},{name:'Pak Ronda',budget:12500,pat:22,dwell:13,kind:'food',color:'#a67945',hair:'#85867c',say:['Dulu harga kopi seribu.','Nanti saya ceritakan sejarahnya.']},{name:'Mbak Shift',budget:18000,pat:14,dwell:6,kind:'food',color:'#a66a88',hair:'#46333a',say:['Meeting lagi, ampun.','Bungkus satu buat kantor.']},{name:'Mas Kuota',budget:6500,pat:25,dwell:22,kind:'classic',color:'#7963a0',hair:'#332d3e',wifi:true,say:['Satu es teh, enam jam ya.','Colokan di mana, Bang?']},{name:'Kak Filter',budget:23000,pat:17,dwell:12,kind:'kalcer',color:'#d3a15e',hair:'#523d36',say:['Tunggu, foto dulu.','Ini vibes-nya hidden gem.']},{name:'Cak Nanggung',budget:14000,pat:16,dwell:10,kind:'food',color:'#c36a50',hair:'#3f3930',say:['Nanggung, tambah gorengan.','Utang? Bercanda, Bos.']},{name:'Bang Review',budget:26000,pat:20,dwell:12,kind:'kalcer',color:'#568f91',hair:'#453e38',say:['Guys, ini kopinya berkarakter.','Ada aftertaste tanggal tua.']}];
 const SLOTS=[{x:218,y:102},{x:282,y:102},{x:346,y:102},{x:218,y:159},{x:282,y:159},{x:346,y:159},{x:410,y:102},{x:410,y:159},{x:218,y:216},{x:282,y:216},{x:346,y:216},{x:410,y:216}];
@@ -311,7 +403,7 @@ function autoNews(){
 function shopWidth(){return Math.max(11+6.15*(Math.ceil(S.tables.length/4)-1),22+.06*S.level+21*(1-Math.exp(-(S.level-1)*.205))+Math.min(7,Math.max(0,S.level-15)*.21))}
 function shopDepth(){return Math.max(15+10*(1-Math.exp(-(S.level-1)*.23)),tableSpot(Math.max(0,S.tables.length-1))[1]+4)}
 function tableSpot(i){const cols=Math.max(2,1+Math.floor((shopWidth()-11)/6.15));return [8+(i%cols)*6.15,4.8+Math.floor(i/cols)*6.45]}
-const districts=[{name:'Kampung Kerekan',pos:[-55,-67],level:3},{name:'Pelabuhan Sebelah',pos:[94,-68],level:45}];
+const districts=[{name:'Kampung Kerekan',pos:[-55,-67],level:3},{name:'Pelabuhan Sebelah',pos:[24,-108],level:45}];
 function drawDistricts(){
  ground(-250,30,530,7,'#758187');ground(-250,37,530,1.5,'#ddd1ac');for(let x=-195;x<210;x+=7)ground(x,33.5,3,.2,'#f1dfaf');
  for(const zone of districts){const [x,y]=zone.pos,dark=S.level<zone.level;ground(x-21,y-23,42,35,dark?'#51626b':'#afca91');ground(x-21,y+7,42,3,dark?'#3d4c57':'#758187');for(let i=0;i<6;i++){const a=x-16+i%3*11,b=y-9+Math.floor(i/3)*8;box(a,b,-.8,6,4,3+i%3,dark?'#586972':'#efd5ad');box(a-.3,b-.4,2.2+i%3,6.7,4.8,.7,dark?'#43545e':'#b27a61');for(let j=0;j<3;j++)box(a+.6+j*1.65,b+4,.6,.9,.15,1.1,dark?'#6b7c85':'#74a3a6')}if(dark)for(let i=0;i<8;i++){box(x-16+i*4,y+10,0,.3,.35,1.5,'#6c6255');box(x-16+i*4,y+10,1.2,4,.3,.4,i%2?'#d7b86e':'#5f5c53')}}
@@ -438,16 +530,16 @@ function activeMenu(t){let a=MENUS.filter(m=>S.menu[m.id].on&&!S.hiddenMenu?.[m.
 function path(n,pts,state){if(state==='toSeat')n.walkOrigin=walkingSpot(n);n.path=pts.map(p=>({x:p[0],y:p[1]}));n.state=state;if(state==='exit'||state==='toSeat')n.walkDist=routeDistance(n)}function exit(n,reason){if(n.seat!=null&&n.state==='eat'){const [x,y]=tableSpot(S.tables.indexOf(Math.floor(n.seat/2)));n.walkOrigin=[x,y+(n.seat%2?1.5:-1.5)]}else n.walkOrigin=walkingSpot(n);n.visitWC=!reason&&n.seat!=null&&n.id%6===0;rememberMood(n,reason);rememberDeparture(n,reason);let p=[];if(n.seat!=null){let sp=seatPos(n.seat), t=SLOTS[Math.floor(n.seat/2)], cy=t.y+25;p.push([sp.x,cy],[188,cy],[188,250]);}else if(n.y<250){p.push([188,Math.max(140,n.y)],[188,250]);}p.push([89,250],[78,274],[10,274]);n.seat=null;path(n,p,'exit');if(reason){S.lost++;pop(-.10);adjustRating(-.035);n.bubble=reason;n.bubbleTime=6;}}
 function addNPC(){let pool=TYPES.filter(t=>(t.min||1)<=S.level).filter(t=>!t.wifi||S.wifi||Math.random()<.2).filter(t=>t.kind!=='kalcer'||S.level>=2||S.rating>3.9||Math.random()<.17);let type=TYPES.indexOf(chooseGuest(pool)),t=TYPES[type],m=activeMenu(t), n={id:S.serial++,type,x:10,y:274,state:'toQueue',path:[],seat:null,wait:0,timer:0,menu:m?.id||null,bubble:'',bubbleTime:0,variant:Math.floor(rnd(0,4)),step:0};n.who=({1:'Bang Ojan',2:'Pak Rudi',3:'Mbak Tika',4:'Mas Vino',6:'Yayan',7:'Bang Ojan',8:'Mbak Tika',9:'Mas Vino',10:'Bu Ratna',11:'Pak Rudi',12:'Yayan'})[type]||pick(['Agnes','Cindy','Elia','Widuri','Kak Anin','Febiola']);if(type===11)n.who='Pak Rudi';visitorIdentity(n);S.npcs.push(n);S.visitors++;if(!S.seen.includes(type))S.seen.push(type);path(n,[[78,274],[89,250],[126,250],[126,185]],'toQueue');if(Math.random()<.25){n.bubble=pick(t.say);n.bubbleTime=4;}}
 function walk(n,dt){let budget=48*dt;while(n.path.length&&budget>0){let p=n.path[0],dx=p.x-n.x,dy=p.y-n.y,d=Math.hypot(dx,dy);if(d<=budget){n.x=p.x;n.y=p.y;n.path.shift();budget-=d;}else{n.x+=dx/d*budget;n.y+=dy/d*budget;budget=0;}}n.step+=dt*4.8;return n.path.length===0}
-function order(n){let t=TYPES[n.type],m=MENUS.find(m=>m.id===n.menu);if(!m||!S.menu[m.id].on||S.menu[m.id].price*(S.discount>0?.85:1)>t.budget){exit(n,'Kemahalan, Bos!');return;}if(S.menu[m.id].price*(S.discount>0?.85:1)>m.price*1.3&&Math.random()<Math.min(.72,(S.menu[m.id].price*(S.discount>0?.85:1)/m.price-1.3)*.65)){exit(n,'Harga sultan, Bos!');return;}let takeout=(built('ojol')>0&&Math.random()<.18)||(S.day<=3&&Math.random()<.35)||(S.delivery>0&&Math.random()<.42)||(S.route==='keliling'&&S.level>=3&&Math.random()<.55),seat=takeout?null:freeSeat();if(seat==null&&!takeout){exit(n,'Penuh, nanti lagi.');return;}if(S.stocks<=0){S.stockout++;exit(n,'Stok habis, Bos!');return;}n.seat=seat;S.stocks--;n.stockUnit=S.stocks?Math.round(S.stockCost/(S.stocks+1)):S.stockCost;S.stockCost=Math.max(0,S.stockCost-n.stockUnit);n.price=Math.round(S.menu[m.id].price*(S.discount>0?.85:1));n.cost=ingredientCost(m);if(takeout){n.seat=null;n.cost+=Math.round(n.price*(S.delivery>0?.18:.08));n.bubble="Bungkus ojol";}n.timer=Math.max(.85,3.8-countRole('barista')*.45-countRole('head')*.65-countRole('kasir')*.35-(S.espresso?.6*itemTier('espresso'):0)-S.training*.18+(100-S.repair)*.016+(100-S.staffMood)*.01);n.timer*=1-shiftBonus();n.timer*=1-Math.min(.35,gearPower('seduh')*.01+(mastery(m.id)-1)*.017+career()*.004);n.state='order';n.bubble=m.name;n.bubbleTime=2.5;}
+function order(n){let t=TYPES[n.type]||TYPES[0],m=MENUS.find(m=>m.id===n.menu);if(!m||!S.menu[m.id].on||S.menu[m.id].price*(S.discount>0?.85:1)>t.budget){exit(n,'Kemahalan, Bos!');return;}if(S.menu[m.id].price*(S.discount>0?.85:1)>m.price*1.3&&Math.random()<Math.min(.72,(S.menu[m.id].price*(S.discount>0?.85:1)/m.price-1.3)*.65)){exit(n,'Harga sultan, Bos!');return;}let takeout=(built('ojol')>0&&Math.random()<.18)||(S.day<=3&&Math.random()<.35)||(S.delivery>0&&Math.random()<.42)||(S.route==='keliling'&&S.level>=3&&Math.random()<.55),seat=takeout?null:freeSeat();if(seat==null&&!takeout){exit(n,'Penuh, nanti lagi.');return;}if(S.stocks<=0){S.stockout++;exit(n,'Stok habis, Bos!');return;}n.seat=seat;S.stocks--;n.stockUnit=S.stocks?Math.round(S.stockCost/(S.stocks+1)):S.stockCost;S.stockCost=Math.max(0,S.stockCost-n.stockUnit);n.price=Math.round(S.menu[m.id].price*(S.discount>0?.85:1));n.cost=ingredientCost(m);if(takeout){n.seat=null;n.cost+=Math.round(n.price*(S.delivery>0?.18:.08));n.bubble="Bungkus ojol";}n.timer=Math.max(.85,3.8-countRole('barista')*.45-countRole('head')*.65-countRole('kasir')*.35-(S.espresso?.6*itemTier('espresso'):0)-S.training*.18+(100-S.repair)*.016+(100-S.staffMood)*.01);n.timer*=1-shiftBonus();n.timer*=1-Math.min(.35,gearPower('seduh')*.01+(mastery(m.id)-1)*.017+career()*.004);n.state='order';n.bubble=m.name;n.bubbleTime=2.5;}
 function paid(n){countSale(n);receipt(n);cashEntry(n.price,'Penjualan menu');cashEntry(-n.cost,'Bahan pesanan');S.revenue+=n.price;S.cogs+=n.cost+(n.stockUnit||0);recordVisit(n);S.sold++;S.totalSold++;pop(.15+Math.max(0,itemTier('wifi')-1)*.035+Math.max(0,itemTier('tv')-1)*.025+(S.decor?.04:0));adjustRating((.014*ratingFactor()+countRole('head')*.006+countRole('runner')*.004+(S.ac?.009*itemTier('ac'):0)+(S.qris?.003:0)+(S.fan?.005*itemTier('fan'):0)+(S.decor?.005*itemTier('decor'):0)+Math.max(0,itemTier('tables')-1)*.002)*Math.max(.20,(5.15-S.rating)/1.65)-(n.price>MENUS.find(m=>m.id===n.menu).price*1.3?.015:0));effects.push({x:n.x,y:n.y-20,t:'+'+rup(n.price-n.cost),life:1.9,color:'#fff6af'});if(S.sold%4===0)beep(630);exit(n,null);}
-function updateNPC(dt){let q=S.npcs.filter(n=>n.state==='queue'||n.state==='order');for(let i=0;i<q.length;i++){let n=q[i];if(n.state==='queue'){let ty=145+Math.min(i,4)*10,tx=126+(i>4?12:0);let d=Math.hypot(tx-n.x,ty-n.y);if(d>1){let f=Math.min(1,dt*45/d);n.x+=(tx-n.x)*f;n.y+=(ty-n.y)*f;n.step+=dt*7;}n.wait+=dt;if(n.wait>TYPES[n.type].pat){exit(n,'Kelamaan…');}}}let serving=S.npcs.filter(n=>n.state==='order').length;for(let n of S.npcs.filter(n=>n.state==='queue')){if(serving>=serviceSlots())break;if(n.y<172&&n.state==='queue'){order(n);if(n.state==='order')serving++;}}
- for(let n of S.npcs){n.bubbleTime=Math.max(0,n.bubbleTime-dt);if(n.state==='toQueue'&&walk(n,dt)){n.state='queue';n.wait=0;}else if(n.state==='order'){n.timer-=dt;if(n.timer<=0){if(n.seat==null){paid(n);continue;}let sp=seatPos(n.seat),t=SLOTS[Math.floor(n.seat/2)],cy=t.y+25;path(n,[[188,n.y],[188,cy],[sp.x,cy],[sp.x,sp.y]],'toSeat');}}else if(n.state==='toSeat'&&walk(n,dt)){n.state='eat';n.timer=TYPES[n.type].dwell*(S.fast?.72:1)*(S.wifi&&TYPES[n.type].wifi?1.35:1)*(S.slow?1.35:1)*(countRole('runner')?.85:1);if(itemTier('tables')>=4)n.timer*=1.1;if(S.level>=5&&S.sold%7===4&&coverage()[0][1]<65){n.bubble='Gerah, kursi dekat kipas masih ada?';n.bubbleTime=4;adjustRating(-.008)}else if(Math.random()<.3){n.bubble=pick(TYPES[n.type].say);n.bubbleTime=3.3;}}else if(n.state==='eat'){n.timer-=dt;if(n.timer<=0)paid(n);}else if(n.state==='exit'&&walk(n,dt)){n.remove=true;}}
+function updateNPC(dt){let q=S.npcs.filter(n=>n.state==='queue'||n.state==='order');for(let i=0;i<q.length;i++){let n=q[i];if(n.state==='queue'){let ty=145+Math.min(i,4)*10,tx=126+(i>4?12:0);let d=Math.hypot(tx-n.x,ty-n.y);if(d>1){let f=Math.min(1,dt*45/d);n.x+=(tx-n.x)*f;n.y+=(ty-n.y)*f;n.step+=dt*7;}n.wait+=dt;if(n.wait>(TYPES[n.type]||TYPES[0]).pat){exit(n,'Kelamaan…');}}}let serving=S.npcs.filter(n=>n.state==='order').length;for(let n of S.npcs.filter(n=>n.state==='queue')){if(serving>=serviceSlots())break;if(n.y<172&&n.state==='queue'){order(n);if(n.state==='order')serving++;}}
+ for(let n of S.npcs){n.bubbleTime=Math.max(0,n.bubbleTime-dt);if(n.state==='toQueue'&&walk(n,dt)){n.state='queue';n.wait=0;}else if(n.state==='order'){n.timer-=dt;if(n.timer<=0){if(n.seat==null){paid(n);continue;}let sp=seatPos(n.seat),t=SLOTS[Math.floor(n.seat/2)],cy=t.y+25;path(n,[[188,n.y],[188,cy],[sp.x,cy],[sp.x,sp.y]],'toSeat');}}else if(n.state==='toSeat'&&walk(n,dt)){n.state='eat';n.timer=(TYPES[n.type]||TYPES[0]).dwell*(S.fast?.72:1)*(S.wifi&&(TYPES[n.type]||TYPES[0]).wifi?1.35:1)*(S.slow?1.35:1)*(countRole('runner')?.85:1);if(itemTier('tables')>=4)n.timer*=1.1;if(S.level>=5&&S.sold%7===4&&coverage()[0][1]<65){n.bubble='Gerah, kursi dekat kipas masih ada?';n.bubbleTime=4;adjustRating(-.008)}else if(Math.random()<.3){n.bubble=pick((TYPES[n.type]||TYPES[0]).say);n.bubbleTime=3.3;}}else if(n.state==='eat'){n.timer-=dt;if(n.timer<=0)paid(n);}else if(n.state==='exit'&&walk(n,dt)){n.remove=true;}}
  S.npcs=S.npcs.filter(n=>!n.remove);}
 function eventEligible(e){if(e.month!=null&&e.month!==calendar().month)return false;if(e.empire&&S.level<5)return false;let req={'Latte art bawang':'barista','Kasir hafal utang':'kasir','Kang parkir naik kelas':'parkir','Admin konten salah akun':'content'}[e.title];if(req&&!countRole(req))return false;if(e.title==='Shift tukar shift'&&S.staff<2)return false;if(e.title==='Mitra ekspansi dadakan'&&S.level<3)return false;if(['Vendor Wi-Fi','Internet mati pas meeting','Paket internet tetangga'].includes(e.title)&&!S.wifi)return false;return e.category!=='staff'||S.staff>0;}
 function triggerEvent(){S.eventDone=true;S.eventCount++;S.eventNext=S.minute+300;let pool=EVENTS.map((_,i)=>i).filter(i=>!S.eventHistory.includes(i)&&eventEligible(EVENTS[i]));if(!pool.length){S.eventHistory=[];pool=EVENTS.map((_,i)=>i).filter(i=>eventEligible(EVENTS[i]))}S.pendingEvent=pick(pool);S.eventHistory.push(S.pendingEvent);openPanel('event')}
 function settleFinance(){for(let l of S.loans){let due=Math.min(l.balance,l.installment+l.arrears);if(S.cash>=due){let fee=due===l.balance?l.feeLeft:Math.min(l.feeLeft,Math.round(due*l.feeRatio)+(l.arrears?Math.min(l.penalties,Math.round(l.arrears*.10)):0));cashEntry(-fee,'Bunga pinjaman');cashEntry(-(due-fee),'Cicilan pokok');l.feeLeft-=fee;S.interestToday+=fee;S.extra+=fee;S.principalToday+=due-fee;S.financeNet-=due;l.balance-=due;l.arrears=0;l.late=0;S.credit=clamp(S.credit+2,0,100);note(l.name+' dibayar '+rup(due));}else{let penalty=Math.min(l.penaltyCap-l.penalties,Math.round(l.principal*.015));penalty=Math.max(0,penalty);l.penalties+=penalty;l.balance+=penalty;l.feeLeft+=penalty;l.arrears=Math.min(l.balance,due+penalty);collectLate(l);S.credit=clamp(S.credit-10,0,100);note(l.name+' telat! Denda '+rup(penalty));} } S.loans=S.loans.filter(l=>l.balance>0);releaseLiens();for(let i of S.investments){if(i.legacy&&i.id==='deposit'){if(S.day>=i.maturity){let profit=Math.round(i.amount*i.rate);cashEntry(i.amount,'Pencairan modal');cashEntry(profit,'Hasil investasi · '+i.name);trackYield(i.name,profit);S.financeNet+=i.amount+profit;S.investToday+=profit;S.investLifetime+=profit;i.done=true;note('Deposito lama cair '+rup(i.amount+profit));}continue;}if(i.id.startsWith('timefund')&&S.day>i.maturity){i.last=0;i.quoteDay=S.day;i.quoteBase=i.value;continue}let f=FUNDS.find(f=>f.id===i.id)||{lo:i.id==='fund'?-.022:-.085,hi:i.id==='fund'?.026:.09};const quotes=S.marketQuotes?.day===S.day?S.marketQuotes:(S.marketQuotes={day:S.day,rates:{}});const rate=quotes.rates[i.id]??(quotes.rates[i.id]=rnd(f.lo,f.hi));let change=Math.round(i.value*rate);i.quoteBase=i.value;i.quoteDay=S.day;i.lastPct=i.value?100*change/i.value:0;i.last=change;trackYield(i.name,change);i.yield=(i.yield||0)+change;S.investToday+=change;S.investLifetime+=change;i.value=Math.max(0,i.value+change);}S.investLog.unshift({day:S.day,value:S.investToday});S.investLog=S.investLog.slice(0,30); S.investments=S.investments.filter(i=>!i.done);}
 function closeDay(){if(S.phase!=='closing')return;S.phase='summary';dailyExpansion();bookOverhead();settleFinance();settleLeague();pop(-1.2);S.days.push({billAccrued:S.billAccrued||0,day:S.day,sold:S.sold,revenue:S.revenue,cogs:S.cogs,extra:S.extra,lost:S.lost,profit:S.revenue-S.cogs-S.extra,principal:S.principalToday,interest:S.interestToday,capex:S.capex,finance:S.financeNet,invest:S.investToday,cash:S.cash,networkSold:S.networkToday,networkProfit:S.networkProfit||0});if(S.revenue-S.cogs-S.extra>0&&S.day>enteredRank().day)enteredRank().wins++;S.days=S.days.slice(-120);note('Hari '+S.day+' tutup · '+rup(S.revenue-S.cogs-S.extra));if(S.day===7&&!S.challenge){S.challenge=true;if(S.totalSold>=155&&S.cash-debt()>=650000&&S.level>=2){S.challengeWon=true;cashEntry(150000,'Hadiah tantangan');note('Tantangan minggu pertama berhasil!');toast('TANTANGAN MINGGUAN +Rp150.000')}else{note('Tantangan minggu pertama belum tercapai. Kedai tetap berjalan.')}}save();rollover();}
-function tick(dt){if(S.cash<0||S.gameOver||speed===0||S.phase==='summary')return;if(S.phase==='night'){S.minute+=dt*4.6;if(S.minute>=1440){S.phase='closing';nightAudit();closeDay()}return}if(S.phase==='open'&&S.stocks<=Math.min(100,20+Math.max(0,S.level-4)*5)&&canStock()&&S.autoCrewStock){let n=Math.min(100,effectiveStockCap()-S.stocks),c=Math.round(n*500*S.market);if(S.cash-c>=S.stockReserve)restock(n);}S.promo=Math.max(0,S.promo-dt);if(!S.promo)S.slow=0;S.discount=Math.max(0,S.discount-dt);S.delivery=Math.max(0,S.delivery-dt);if(S.phase==='open'){S.minute+=dt*4.6;if(S.minute>=hours().close*60){S.minute=hours().close*60;S.phase='closing';S.goHome13=0;toast('Tutup pesanan. Menunggu pelanggan pulang.')}else if(S.minute>=hours().open*60){S.spawn-=dt;if(S.spawn<=0&&S.npcs.length<36){addNPC();let rush=(S.minute>660&&S.minute<810)||(S.minute>1020&&S.minute<1200);S.spawn=(S.day<=3?rnd(1.7,2.8):rnd(3.1,5.1))*(rush?.72:1)*(S.promo>0?.66:1)/(S.collab?.until>=S.day?1+S.collab.lift:1)/(LEVELS[S.level].rate*(ROUTES[S.route]?.rate||1)*(1+S.pop/100)*(.75+S.rating/10)*(1-S.rival/160)*(countRole('parkir')?1.07:1)*(S.weather==='Hujan'&&S.route==='keliling'?.72:1)*(season()==='Festival 17-an'?1.25:season()==='Ramadan (simulasi)'?(S.minute<1080?.65:1.35):season()==='Musim wisuda'?1.12:1));}}if(S.minute>=hours().open*60&&S.eventCount<(S.day===1?1:2)&&S.minute>=S.eventNext){triggerEvent();return;}}updateNPC(dt);if(S.phase==='closing'&&!S.npcs.length){S.minute=Math.min(1439.9,S.minute+dt*4.6);S.goHome13=(S.goHome13||0)+dt;if(S.goHome13>=7.5){S.phase='night';S.minute=Math.max(S.minute,hours().close*60)}}goals();}
+function tick(dt){if(S.cash<0||S.gameOver||speed===0||S.phase==='summary')return;if(S.phase==='night'){const nightAlert=S.nightAlert15>0;if(nightAlert)S.nightAlert15=Math.max(0,S.nightAlert15-dt);S.minute+=dt*(nightAlert?5.5:38);if(S.minute>=1440){S.phase='closing';nightAudit();closeDay();return;}}if(S.phase==='open'&&S.stocks<=Math.min(100,20+Math.max(0,S.level-4)*5)&&canStock()&&S.autoCrewStock){let n=Math.min(100,effectiveStockCap()-S.stocks),c=Math.round(n*500*S.market);if(S.cash-c>=S.stockReserve)restock(n);}S.promo=Math.max(0,S.promo-dt);if(!S.promo)S.slow=0;S.discount=Math.max(0,S.discount-dt);S.delivery=Math.max(0,S.delivery-dt);if(S.phase==='open'){S.minute+=dt*4.6;if(S.minute>=hours().close*60){S.minute=hours().close*60;S.phase='closing';S.goHome13=0;toast('Tutup pesanan. Menunggu pelanggan pulang.')}else if(S.minute>=hours().open*60){S.spawn-=dt;if(S.spawn<=0&&S.npcs.length<36){addNPC();let rush=(S.minute>660&&S.minute<810)||(S.minute>1020&&S.minute<1200);S.spawn=(S.day<=3?rnd(1.7,2.8):rnd(3.1,5.1))*(rush?.72:1)*(S.promo>0?.66:1)/(S.collab?.until>=S.day?1+S.collab.lift:1)/(LEVELS[S.level].rate*(ROUTES[S.route]?.rate||1)*(1+S.pop/100)*(.75+S.rating/10)*(1-S.rival/160)*(countRole('parkir')?1.07:1)*(S.weather==='Hujan'&&S.route==='keliling'?.72:1)*(season()==='Festival 17-an'?1.25:season()==='Ramadan (simulasi)'?(S.minute<1080?.65:1.35):season()==='Musim wisuda'?1.12:1));}}if(S.minute>=hours().open*60&&S.eventCount<(S.day===1?1:2)&&S.minute>=S.eventNext){triggerEvent();return;}}updateNPC(dt);if(S.phase==='closing'&&!S.npcs.length){S.minute=Math.min(1439.9,S.minute+dt*4.6);S.goHome13=(S.goHome13||0)+dt;if(S.goHome13>=7.5){S.phase='night';S.minute=Math.max(S.minute,hours().close*60)}}goals();}
 function nextDay(keepPanel=false){S.shiftClock=0;S.goHome13=0;S.billAccrued=0;S.day++;if(S.nextHours){S.hours=S.nextHours;delete S.nextHours}S.minute=0;S.phase='open';S.sold=0;S.networkToday=0;S.revenue=0;S.cogs=0;S.extra=0;S.lost=0;S.visitors=0;S.eventDone=false;S.eventCount=0;S.eventNext=hours().open*60+Math.min(150,(hours().close-hours().open)*20);S.postUsed=[];S.investToday=0;S.pendingEvent=null;S.fast=0;S.slow=0;S.supply=0;S.promo=0;S.discount=0;S.delivery=0;S.promoUsed=[];S.financeNet=0;S.interestToday=0;S.principalToday=0;S.capex=0;S.cashStart=S.cash;S.spawn=1.5;S.npcs=[];S.stockout=0;newMarket();if(!keepPanel)closePanel(true);else if(!awayMode&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))renderPanel();save();}
 // Original pixel-art renderer. All coordinates are in a 480 x 300 logical scene.
 function R(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}function line(x,y,x2,y2,c,w=1){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(Math.round(x)+.5,Math.round(y)+.5);ctx.lineTo(Math.round(x2)+.5,Math.round(y2)+.5);ctx.stroke()}function poly(p,c){ctx.fillStyle=c;ctx.beginPath();p.forEach((a,i)=>i?ctx.lineTo(a[0],a[1]):ctx.moveTo(a[0],a[1]));ctx.closePath();ctx.fill()}function ellipse(x,y,rx,ry,c){ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(Math.round(x),Math.round(y),rx,ry,0,0,Math.PI*2);ctx.fill()}function txt(t,x,y,c='#354a3c',size=8,align='left'){ctx.fillStyle=c;ctx.font=`bold ${size}px monospace`;ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillText(t,Math.round(x),Math.round(y))}function framed(x,y,w,h,c,edge='#495647'){R(x,y,w,h,edge);R(x+1,y+1,w-2,h-2,c)}
@@ -1069,7 +1161,7 @@ function beginIsland(){
 }
 function rememberDeparture(n,reason){
  n.farewell=reason||pick(['Pas manisnya. Besok mampir lagi!','Makasih, kopinya pas!','Sudah bayar, pamit dulu!']);n.bubble=n.farewell;n.bubbleTime=5;
- S.departures=[{who:(n.who||'Tamu')+' · '+circles[circleOf(n.type)].icon+' '+circles[circleOf(n.type)].name,text:n.farewell+(n.spendAmount?' · +'+rup(n.spendAmount):''),day:S.day,minute:Math.floor(S.minute)},...(S.departures||[])].slice(0,8);
+ const _cg=circles[circleOf(n.type)]||{icon:'☕',name:'Tamu'};S.departures=[{who:(n.who||'Tamu')+' · '+_cg.icon+' '+_cg.name,text:n.farewell+(n.spendAmount?' · +'+rup(n.spendAmount):''),day:S.day,minute:Math.floor(S.minute)},...(S.departures||[])].slice(0,8);
 }
 function badge(text,x,y,kind,action){
  ctx.font='bold 11px system-ui,sans-serif';const w=ctx.measureText(text).width+15,h=19;
@@ -1381,14 +1473,24 @@ function runAwayChunk(){
 }
 function writeCheckpoint(){forceSave13=true;try{save()}finally{forceSave13=false}}
 function idleFrame(now){
- if(document.hidden){last=now;requestAnimationFrame(frame);return}
- if(awayMode){if(speed===0){requestAnimationFrame(frame);return}runAwayChunk();if(!awayMode)draw();requestAnimationFrame(frame);return}
- const delta=Math.max(0,(now-last)/1000);last=now;
- if(delta>3&&speed>0){startAway(Date.now(),false);requestAnimationFrame(frame);return}
- finishProjects(Date.now());if(!S.gameOver&&S.cash>=0&&speed>0){acc+=delta*speed*packMultiplier();while(acc+1e-8>=.1){tick(.1);acc-=.1}for(const e of effects)e.life-=delta;effects=effects.filter(e=>e.life>0)}
- S.wall13=Date.now();drawClock+=delta;saveClock+=delta;draw();
- if(drawClock>.20){updateHUD();drawClock=0}if(saveClock>3){save();saveClock=0}
- requestAnimationFrame(frame)
+ try{
+  if(document.hidden){last=now;return}
+  if(awayMode){if(speed===0)return;runAwayChunk();if(!awayMode)draw();return}
+  const delta=Math.max(0,(now-last)/1000);last=now;
+  if(delta>3&&speed>0){startAway(Date.now(),false);return}
+  finishProjects(Date.now());
+  if(!S.gameOver&&S.cash>=0&&speed>0){
+   acc+=Math.min(delta,0.5)*speed*packMultiplier();
+   let steps=0;
+   while(acc+1e-8>=.1&&steps<60){tick(.1);acc-=.1;steps++}
+   if(steps>=60)acc=0;
+   for(const e of effects)e.life-=delta;effects=effects.filter(e=>e.life>0);
+  }
+  S.wall13=Date.now();drawClock+=delta;saveClock+=delta;draw();
+  if(drawClock>.20){updateHUD();drawClock=0}
+  if(saveClock>3){save();saveClock=0}
+ }catch(err){console.error('[JW frame guard]',err)}
+ finally{requestAnimationFrame(frame)}
 }
 function bootIdle(){
  const now=Date.now(),existing=!!S.wall13,returning=existing||S.day>1||S.totalSold>0;
@@ -2092,10 +2194,23 @@ const counters60=[
  ['Medali warisan',()=>cs().legacy.round,1],['Seduhan andalan',()=>Math.max(0,...Object.values(cs().xp)),10],['Anak magang naik kelas',()=>career(),1]
 ];
 const oldTrophyCount=ACH.length;
-for(let i=0;ACH.length<200;i++){
- const [name,num,base]=counters60[i%counters60.length],stage=1+Math.floor(i/counters60.length),limit=base*stage;
- ACH.push(['koleksi60_'+i,name+' · '+numberID(limit),stage+1,()=>num()>=limit])
-}
+// Rebalanced v1.5: curated, meaningful trophies instead of 200 spam trophies!
+const curated60=[
+ ['mil_sold500','Lima Ratus Gelas',8,()=>S.totalSold>=500,'Berhasil menyajikan 500 porsi kopi & makanan ke pelanggan.'],
+ ['mil_sold2500','Legenda 2.500 Porsi',15,()=>S.totalSold>=2500,'Mencapai 2.500 total pesanan terjual sepanjang perjalanan kedai.'],
+ ['mil_sold10k','Raja 10.000 Gelas',25,()=>S.totalSold>=10000,'Menembus 10.000 porsi terjual — ikon kuliner Tanjung Seduh!'],
+ ['mil_contract5','Mitra Koperasi Andal',8,()=>metric('orders')>=5,'Menyelesaikan 5 kontrak pesanan bisnis dari sektor kawasan.'],
+ ['mil_contract25','Pemasok Skala Besar',16,()=>metric('orders')>=25,'Menyelesaikan 25 kontrak koperasi dengan mutu terjaga.'],
+ ['mil_sites3','Pengusaha 3 Gedung',10,()=>installed().length>=3,'Memiliki dan mengoperasikan 3 gedung usaha di kawasan.'],
+ ['mil_sites10','Penguasa 10 Kawasan',22,()=>installed().length>=10,'Membangun 10 gedung usaha aktif di seluruh Tanjung Seduh.'],
+ ['mil_followers1k','Selebgram Kedai (1K)',6,()=>S.followers>=1000,'Akun sosmed kedaimu berhasil menembus 1.000 followers.'],
+ ['mil_followers10k','Kafe Viral 10K Followers',15,()=>S.followers>=10000,'Akun sosmed kedaimu menembus 10.000 followers aktif.'],
+ ['mil_tenant3','Teras Kuliner Ramai',10,()=>(S.tenants13||[]).length>=3,'Membuka 3 kios tenant yang menempel dan ramai di teras kafe.'],
+ ['mil_arch','Arsitek Kafe Pesisir',10,()=>(S.styles13||[]).length>=2,'Mengoleksi minimal 2 gaya arsitektur kafe berbeda.'],
+ ['mil_viral','Momen Viral Pertama',8,()=>!!S.viralCount15,'Berhasil memicu fenomena viral yang bikin kedai membludak!'],
+ ['mil_legacy','Pewaris Legenda',25,()=>cs().legacy.round>=1,'Meraih Medali Legacy pertama di level puncak.']
+];
+for(const row of curated60) ACH.push(row);
 function linkCampaign(id){if(id==='annex'){openHub('gear');return true}if(id.startsWith('permit/')){const p=permitById[id.slice(7)];if(p)inspectMap(p);return true}return false}
 
 function clockJob(key){const j=jobs().find(j=>j.key===key);if(!j)return '';const sec=Math.max(0,Math.ceil((j.end-Date.now())/1000));return '⏱ '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')}
@@ -2201,7 +2316,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-brea
  if(b.hasAttribute('data-hours12')){const open=+$('open12').value,close=+$('close12').value;if(close-open<4){toast('Pilih minimal 4 jam buka.');return}S.nextHours={open,close};save();toast('Mulai besok · '+open+'.00–'+close+'.00');return}
  const due=S.investments.filter(i=>i.id===b.dataset.break12&&!isPledged(i)&&S.day<i.maturity);if(!due.length)return;const cash=due.reduce((s,i)=>s+i.value,0),fee=due.reduce((s,i)=>s+Math.ceil(i.amount*.02),0);if(!await window.askJW('Cairkan seluruh deposito yang belum jatuh tempo pada tenor ini? Denda '+rup(fee)+'. Kas diterima '+rup(cash-fee)+'.'))return;if(due.some(i=>!S.investments.includes(i)||isPledged(i)||S.day>=i.maturity)||due.reduce((n,i)=>n+i.value,0)!==cash){toast('Posisi berubah. Periksa nilai terbaru.');return}cashEntry(cash,'Pencairan modal');cashEntry(-fee,'Denda pencairan deposito');trackYield(due[0].name,-fee);S.investToday-=fee;S.investLifetime-=fee;S.financeNet+=cash-fee;S.investments=S.investments.filter(i=>!due.includes(i));save();renderPanel();updateHUD()
 });
-function releaseNotes(force=false){const k=key+':notes1.4';try{if(!force&&localStorage.getItem(k))return}catch{}const d=document.createElement('dialog');d.className='notes12';d.innerHTML='<small>JURAGAN WARKOP · V1.4</small><h2>Apa yang baru di v1.4?</h2><ul><li>✨ <b>HUD Atas Rapi</b> — Kas, Total Aset, Biaya Harian &amp; ikon Diamond SVG tidak lagi tumpang tindih.</li><li>👥 <b>14 Komunitas &amp; 25 Pelanggan Berkostum</b> — Daya beli bertingkat (hingga 4–5 item/kunjungan), syarat iklan/followers, notifikasi komunitas baru, &amp; kostum unik (termasuk Influencer nyentrik!).</li><li>⚡ <b>Menu Manajemen Cepat</b> — Toko, Promosi, Pinjaman, Stok &amp; Tenant langsung di luar menu Lainnya.</li><li>🏆 <b>Popup Visual Baru</b> — Trofi emas besar &amp; lencana Diamond yang lebih meriah.</li><li>🧑‍🍳 <b>Target Tim Seimbang</b> — Target kru naik hingga 11+ staf agar semua jabatan berperan penting.</li><li>🏛 <b>Arsitektur Kafe Nyata</b> — 7 gaya arsitektur langsung mengubah seluruh bangunan kafe di peta.</li><li>🛍 <b>Teras Tenant Nyambung</b> — 6 kios tenant menempel di sayap kafe; pelanggan mampir jajan &amp; memberi komisi!</li></ul><button class="primary full">Mantap, lanjut kelola kedai!</button>';d.querySelector('button').onclick=()=>{try{localStorage.setItem(k,'1')}catch{}d.close()};d.onclose=()=>d.remove();document.body.append(d);d.showModal()}
+function releaseNotes(force=false){const k=key+':notes1.5';try{if(!force&&localStorage.getItem(k))return}catch{}const d=document.createElement('dialog');d.className='notes12';d.innerHTML='<small>JURAGAN WARKOP · V1.5</small><h2>Apa yang baru di v1.5?</h2><ul><li>✨ <b>HUD Atas Rapi</b> — Kas, Total Aset, Biaya Harian &amp; ikon Diamond SVG tidak lagi tumpang tindih.</li><li>👥 <b>14 Komunitas &amp; 25 Pelanggan Berkostum</b> — Daya beli bertingkat (hingga 4–5 item/kunjungan), syarat iklan/followers, notifikasi komunitas baru, &amp; kostum unik (termasuk Influencer nyentrik!).</li><li>⚡ <b>Menu Manajemen Cepat</b> — Toko, Promosi, Pinjaman, Stok &amp; Tenant langsung di luar menu Lainnya.</li><li>🏆 <b>Popup Visual Baru</b> — Trofi emas besar &amp; lencana Diamond yang lebih meriah.</li><li>🧑‍🍳 <b>Target Tim Seimbang</b> — Target kru naik hingga 11+ staf agar semua jabatan berperan penting.</li><li>🏛 <b>Arsitektur Kafe Nyata</b> — 7 gaya arsitektur langsung mengubah seluruh bangunan kafe di peta.</li><li>🛍 <b>Teras Tenant Nyambung</b> — 6 kios tenant menempel di sayap kafe; pelanggan mampir jajan &amp; memberi komisi!</li></ul><button class="primary full">Mantap, lanjut kelola kedai!</button>';d.querySelector('button').onclick=()=>{try{localStorage.setItem(k,'1')}catch{}d.close()};d.onclose=()=>d.remove();document.body.append(d);d.showModal()}
 const baseHUD12=updateHUD;updateHUD=function(){baseHUD12();const b=document.querySelector('[data-quick="inbox"]');b?.classList.toggle('urgentDock',S.inbox.some(n=>!n.responded&&EVENTS[n.eventIndex]?.ownerOnly))};
 function watchLocalBuild(){
  if(!/^https?:$/.test(location.protocol))return;
@@ -2226,7 +2341,7 @@ ROLES.satpam={name:'Satpam malam',lv:2,hire:35000,wage:4500,max:1,desc:'Patroli 
 const tenantNames=['Terang Bulan Bu Yuli','Dimsum Gang Kecil','Es Tebu Pak Nur','Tahu Walik Wangi'];
 function spaceCount(){return Math.min(4,Math.floor(S.level/5))}
 function rentDay(){const amount=(S.tenants13||[]).reduce((s,k)=>s+2500*(k+1),0);if(amount){cashEntry(amount,'Sewa tenant');S.revenue+=amount}}
-function nightAudit(){if(S.nightAudit===S.day)return;S.nightAudit=S.day;if(S.day<4||Math.random()>.10*(S.camera13?.4:1)*(countRole('satpam')?.35:1))return;const loss=Math.max(0,Math.min(Math.floor(S.cash*.025),18000));cashEntry(-loss,'Kehilangan malam');S.extra+=loss;const title='Kas kecil hilang malam tadi';note(title+' · '+rup(loss));S.inbox.unshift({id:'night'+S.day,type:'notice',title,text:'Jejak sepatu di pintu servis. Selisih kas '+rup(loss)+'. CCTV dan satpam mengurangi risiko.',day:S.day,read:false,responded:true,response:'Dicatat dalam laporan kedai.'})}
+function nightAudit(){if(S.nightAudit===S.day)return;S.nightAudit=S.day;if(S.day<4||Math.random()>.10*(S.camera13?.4:1)*(countRole('satpam')?.35:1))return;S.nightAlert15=4.0;toast('🚨 Aktivitas mencurigakan di pintu belakang!');const loss=Math.max(0,Math.min(Math.floor(S.cash*.025),18000));cashEntry(-loss,'Kehilangan malam');S.extra+=loss;const title='Kas kecil hilang malam tadi';note(title+' · '+rup(loss));S.inbox.unshift({id:'night'+S.day,type:'notice',title,text:'Jejak sepatu di pintu servis. Selisih kas '+rup(loss)+'. CCTV dan satpam mengurangi risiko.',day:S.day,read:false,responded:true,response:'Dicatat dalam laporan kedai.'})}
 function lotValue(i){const l=lots()[i],p=parcels[i],b=shops[l?.type];return l?.owned?p.cost+(b?Math.round(.75*(b.build+b.up.slice(0,l.lv-1).reduce((a,v)=>a+v,0))):0):0}
 function backing(){const real=lots().reduce((n,l,i)=>n+lotValue(i),0)+permits.reduce((n,p)=>{const s=cs().sites[p.id];return n+(s?Array.from({length:s.tier+1},(_,t)=>siteCost(p,t)).reduce((a,v)=>a+v,0):0)},0);const gear=fixtures.reduce((n,f)=>{const tier=improvements()[f[0]]||0;for(let i=1;i<=tier;i++)n+=gearCost(f,i)*.65;return n},0);return Math.round(gear+(S.camera13?31500:0)+real+Math.max(0,S.cash)+assets()+S.tables.length*25000+Object.entries(FAC).reduce((a,[k,f])=>a+((S[k]||S.heldGear?.[k])?f.cost*.7:0),0)+100000+Math.max(0,rankPrice(Math.max(5,S.level))*.35)*(S.level>=5?1:0))}
 function creditRoom(){return Math.max(0,backing()-debt()-S.loans.reduce((n,l)=>n+Math.max(0,l.balance-(l.feeLeft||0)),0))}
@@ -2281,7 +2396,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-game
 let assetTime=-1;
 const hud13=updateHUD;updateHUD=function(){hud13();if(awayMode)return;const sec=Math.floor(Date.now()/1000);if(assetTime===sec)return;assetTime=sec;releaseLiens();let el=$('valuation13');if(!el){el=document.createElement('small');el.id='valuation13';el.className='asset13';$('cash').parentElement.append(el)}el.textContent='🏦 Total aset '+rup(backing());presentAwards()};
 
-for(const id of Object.keys(cs().licenses||{}))if(S.menu[id]&&!S.menu[id].on){S.hiddenMenu||={};S.hiddenMenu[id]=true;S.menu[id].on=true}syncRankBase();setup13();installOwnerNews();newEvents();compactDock();nav12();const hudStrip=document.createElement('div');hudStrip.className='hudStrip';let scene=document.querySelector('.scene');scene.before(hudStrip);hudStrip.append(...scene.querySelectorAll('.tag'));initIsland();bootIdle();releaseNotes();
+for(const id of Object.keys(cs().licenses||{}))if(S.menu[id]&&!S.menu[id].on){S.hiddenMenu||={};S.hiddenMenu[id]=true;S.menu[id].on=true}syncRankBase();setup13();installOwnerNews();newEvents();compactDock();nav12();const hudStrip=document.createElement('div');hudStrip.className='hudStrip';let scene=document.querySelector('.scene');scene.before(hudStrip);hudStrip.append(...scene.querySelectorAll('.tag'));/* boot deferred until after v1.4 init */
 
 // ============================================================================
 // JURAGAN WARKOP v1.4 — MEGA UPGRADE:
@@ -2496,7 +2611,7 @@ addNPC = function() {
  });
  let r = Math.random() * weights.reduce((a, b) => a + b, 0);
  const chosen = pool.find((t, i) => (r -= weights[i]) <= 0) || pool.at(-1);
- const type = TYPES.indexOf(chosen), t = TYPES[type], m = activeMenu(t);
+ const type = Math.max(0, TYPES.indexOf(chosen)), t = TYPES[type] || TYPES[0], m = activeMenu(t);
  const k = circleOf14(type), g = circles[k] || {qty:[1,1]};
  const n = {
   id: S.serial++, type, group: k, x: 10, y: 274, state: 'toQueue', path: [], seat: null,
@@ -2513,7 +2628,7 @@ addNPC = function() {
 };
 
 order = function(n) {
- const t = TYPES[n.type], m = MENUS.find(m => m.id === n.menu);
+ const t = TYPES[n.type] || TYPES[0], m = MENUS.find(m => m.id === n.menu);
  const k = circleOf14(n.type), g = circles[k] || {qty:[1,1], tip:0, tipMult:0};
  const unitPrice = m ? Math.round(S.menu[m.id].price * (S.discount > 0 ? .85 : 1)) : 0;
  if (!m || !S.menu[m.id].on || unitPrice > t.budget) { exit(n, 'Kemahalan, Bos!'); return; }
@@ -3467,15 +3582,583 @@ updateHUD = function() {
  scanCommunityUnlocks();
 };
 
-// Trigger initial HUD render with v1.4 diamond icon & clean layout
-updateHUD();
+
+// ============================================================================
+// JURAGAN WARKOP v1.5 — FULL-SCREEN WORLD, LIVE FOMO MARKET, VIRAL EVENTS,
+// PS5 TROPHY TOAST + MLBB-STYLE TROPHY CARDS, CUSTOM NAMING & TOTAL THEMES!
+// ============================================================================
+
+// --- A. Full-Screen Canvas Resizing ---
+mapSize = function() {
+ const w = Math.max(320, window.innerWidth || C.clientWidth || 720);
+ const h = Math.max(320, window.innerHeight || C.clientHeight || 500);
+ cam.w = w; cam.h = h;
+ cam.dpr = Math.min(window.devicePixelRatio || 1, 2);
+ cam.scale = Math.min(3.5, Math.max(1.5, h / 225)) * cam.zoom;
+ if (C.width !== Math.round(w * cam.dpr) || C.height !== Math.round(h * cam.dpr)) {
+  C.width = Math.round(w * cam.dpr);
+  C.height = Math.round(h * cam.dpr);
+ }
+};
+window.addEventListener('resize', () => { mapSize(); draw(); });
+
+// --- B. Achievement Descriptions & Rebalanced Diamond Rewards (Issues #4 & #8) ---
+const ACH_META_15 = {
+ first:     ['Menjual gelas pertama di kedaimu.', 3, 'PERUNGGU'],
+ hundred:   ['Berhasil melayani 100 gelas pertama untuk warga Tanjung Seduh.', 6, 'PERUNGGU'],
+ lv2:       ['Berhasil merenovasi kedai naik ke Level 2.', 5, 'PERUNGGU'],
+ lv3:       ['Memilih jalur usaha dan naik ke Level 3.', 8, 'PERAK'],
+ lv4:       ['Membangun Roastery Nusantara di Level 4.', 12, 'PERAK'],
+ lab:       ['Menemukan 5 resep racikan kopi orisinal di Laboratorium.', 8, 'PERAK'],
+ story:     ['Menyelesaikan 3 cerita pelanggan setia di kedai.', 8, 'PERAK'],
+ branch:    ['Membangun gedung usaha pertama di kawasan Tanjung Seduh.', 10, 'PERAK'],
+ viral:     ['Mencapai popularitas 95/100 hingga dikenal se-kota.', 10, 'EMAS'],
+ cash:      ['Mengumpulkan aset kas bersih Rp3.000.000 tanpa terbebani utang.', 15, 'EMAS'],
+ rating:    ['Meraih reputasi nyaris sempurna ★ 4,95 dari ulasan tamu.', 15, 'EMAS'],
+ empire5:   ['Menembus Level 5 · Juragan Gang.', 8, 'PERAK'],
+ empire8:   ['Menembus Level 8 · Ekspansi bisnis pesisir.', 10, 'PERAK'],
+ empire12:  ['Menembus Level 12 · Kerajaan kopi yang disegani.', 14, 'EMAS'],
+ empire16:  ['Menembus Level 16 · Penguasa koridor kuliner.', 18, 'EMAS'],
+ empire20:  ['Menembus Level 20 · Tokoh utama industri kopi.', 22, 'PLATINUM'],
+ team8:     ['Membangun skuad solid berisi 8 anggota tim aktif.', 10, 'PERAK'],
+ team11:    ['Mengelola manajemen lengkap berisi 11+ anggota tim.', 16, 'EMAS'],
+ comm10:    ['Membuka 10 komunitas pelanggan berbeda di kedaimu.', 14, 'EMAS'],
+ sultan_guest:['Berhasil menarik komunitas Bos Pelabuhan (Sultan) ke kedai.', 20, 'PLATINUM']
+};
+for (const entry of ACH) {
+ const meta = ACH_META_15[entry[0]];
+ if (meta) {
+  entry[2] = meta[1];
+  entry[4] = meta[0];
+  entry[5] = meta[2];
+ } else {
+  if (!entry[4]) entry[4] = 'Berhasil menuntaskan pencapaian khusus: ' + entry[1] + '.';
+  if (!entry[5]) entry[5] = entry[2] >= 20 ? 'PLATINUM' : entry[2] >= 12 ? 'EMAS' : entry[2] >= 8 ? 'PERAK' : 'PERUNGGU';
+ }
+}
+function achDetail(entry) {
+ return {
+  id: entry[0],
+  title: entry[1],
+  reward: entry[2],
+  desc: entry[4] || ('Berhasil mencapai tonggak: ' + entry[1]),
+  rarity: entry[5] || (entry[2] >= 20 ? 'PLATINUM' : entry[2] >= 12 ? 'EMAS' : entry[2] >= 8 ? 'PERAK' : 'PERUNGGU')
+ };
+}
+
+// --- C. PS5-Style Non-Blocking Top Trophy Notification (Issue #7) ---
+let ps5Queue15 = [], ps5Active15 = null, ps5Timer15 = null;
+function ensurePS5El() {
+ let el = $('jw-ps5-trophy');
+ if (!el) {
+  el = document.createElement('div');
+  el.id = 'jw-ps5-trophy';
+  el.setAttribute('role', 'status');
+  el.innerHTML = '<div class="ps5-icon">🏆</div><div class="ps5-text"><small>TROFI TERBUKA · KETUK UNTUK DETAIL</small><b id="ps5-t"></b><span id="ps5-d"></span></div><div class="ps5-gem" id="ps5-g"></div>';
+  el.onclick = () => {
+   if (!ps5Active15) return;
+   const info = ps5Active15;
+   el.classList.remove('show');
+   clearTimeout(ps5Timer15);
+   openTrophyDetail15(info);
+  };
+  document.body.append(el);
+ }
+ return el;
+}
+function enqueuePS5Trophy(entry) {
+ const info = achDetail(entry);
+ ps5Queue15.push(info);
+ if (!ps5Active15) showNextPS5Trophy();
+}
+function showNextPS5Trophy() {
+ if (!ps5Queue15.length) { ps5Active15 = null; return; }
+ const info = ps5Queue15.shift();
+ ps5Active15 = info;
+ const el = ensurePS5El();
+ $('ps5-t').textContent = info.title;
+ $('ps5-d').textContent = info.desc;
+ $('ps5-g').innerHTML = SVG_DIAMOND_SM + ' +' + info.reward;
+ el.classList.add('show');
+ beep(880);
+ clearTimeout(ps5Timer15);
+ ps5Timer15 = setTimeout(() => {
+  el.classList.remove('show');
+  setTimeout(() => { ps5Active15 = null; showNextPS5Trophy(); }, 450);
+ }, 5800);
+}
+async function openTrophyDetail15(info) {
+ const choice = await window.presentJW(
+  info.title,
+  info.desc,
+  [['Tutup', false], ['🖼 Bagikan Kartu Trofi', true]],
+  {
+   type: 'trophy',
+   eyebrow: 'TROFI ' + info.rarity + ' · APRESIASI JURAGAN',
+   rewardDiamond: info.reward,
+   stats: [['Tingkat Trofi', info.rarity], ['Kedai', S.brand || 'Juragan Warkop']]
+  }
+ );
+ if (choice) shareTrophyCard15(info);
+}
+
+// Override goals() achievement scanner to trigger PS5 toast instead of blocking dialog!
+const goalsBefore15 = goals;
+goals = function() {
+ if (S.cash < 0 || S.gameOver) return;
+ oldGoals();
+ const stamp = S.day * 1440 + Math.floor(S.minute / 6) * 6;
+ if (S.lastAchievementScan === stamp) return;
+ S.lastAchievementScan = stamp;
+ for (const entry of ACH) {
+  const [id, name, reward, ok] = entry;
+  if (!S.earned.includes(id) && ok()) {
+   S.earned.push(id);
+   S.diamond += reward;
+   feed('🏆 Trofi Terbuka', name + ' — ' + (entry[4] || '') + ' (+' + reward + ' Diamond)');
+   if (!awayMode) enqueuePS5Trophy(entry);
+  }
+ }
+};
+
+// --- D. MLBB-Style Shareable Trophy Card Image Generator (Issue #9) ---
+function makeTrophyCard15(info) {
+ const canvas = document.createElement('canvas');
+ canvas.width = 1080; canvas.height = 1350;
+ const g = canvas.getContext('2d');
+ const rarityColors = {
+  PERUNGGU: ['#522d16', '#9a5428', '#e89d64'],
+  PERAK:    ['#1e293b', '#475569', '#cbd5e1'],
+  EMAS:     ['#3b2508', '#855312', '#fbbf24'],
+  PLATINUM: ['#14213d', '#1d4ed8', '#7dd3fc']
+ };
+ const [bg1, bg2, accent] = rarityColors[info.rarity] || rarityColors.EMAS;
+
+ // Luxury radial stage background
+ const bg = g.createRadialGradient(540, 420, 40, 540, 675, 860);
+ bg.addColorStop(0, bg2); bg.addColorStop(0.55, bg1); bg.addColorStop(1, '#0b1514');
+ g.fillStyle = bg; g.fillRect(0, 0, 1080, 1350);
+
+ // Sunburst spotlight rays
+ g.save(); g.translate(540, 400);
+ for (let i = 0; i < 16; i++) {
+  g.rotate(Math.PI / 8);
+  g.fillStyle = 'rgba(255,235,160,0.06)';
+  g.beginPath(); g.moveTo(0, 0); g.lineTo(-42, -620); g.lineTo(42, -620); g.closePath(); g.fill();
+ }
+ g.restore();
+
+ // Floating golden sparkles
+ for (let i = 0; i < 36; i++) {
+  const sx = (i * 197 + 80) % 980 + 50, sy = (i * 263 + 90) % 1160 + 60, sr = 2 + (i % 5);
+  g.fillStyle = i % 3 === 0 ? accent : 'rgba(255,248,210,0.55)';
+  g.beginPath(); g.arc(sx, sy, sr, 0, Math.PI * 2); g.fill();
+ }
+
+ // Ornate double border frame
+ g.strokeStyle = accent; g.lineWidth = 6;
+ g.strokeRect(36, 36, 1008, 1278);
+ g.strokeStyle = 'rgba(255,255,255,0.22)'; g.lineWidth = 2;
+ g.strokeRect(52, 52, 976, 1246);
+
+ // Top branding & rarity ribbon
+ g.fillStyle = accent; g.font = 'bold 28px sans-serif'; g.textAlign = 'center';
+ g.fillText('✦  JURAGAN WARKOP · PENGHARGAAN RESMI  ✦', 540, 118);
+
+ // Rarity pill
+ g.fillStyle = 'rgba(0,0,0,0.45)';
+ g.beginPath(); g.roundRect(350, 146, 380, 52, 26); g.fill();
+ g.strokeStyle = accent; g.lineWidth = 2.5; g.stroke();
+ g.fillStyle = '#fff8e6'; g.font = 'bold 26px sans-serif';
+ g.fillText('TROFI ' + info.rarity, 540, 181);
+
+ // HUGE Golden Trophy Centerpiece
+ g.save(); g.translate(540, 410);
+ const halo = g.createRadialGradient(0, 0, 20, 0, 0, 210);
+ halo.addColorStop(0, 'rgba(251,191,36,0.42)'); halo.addColorStop(1, 'rgba(251,191,36,0)');
+ g.fillStyle = halo; g.beginPath(); g.arc(0, 0, 210, 0, Math.PI * 2); g.fill();
+
+ // Trophy handles
+ g.strokeStyle = '#fbbf24'; g.lineWidth = 22; g.lineCap = 'round';
+ g.beginPath(); g.moveTo(-102, -88); g.bezierCurveTo(-195, -88, -195, 22, -96, 34); g.stroke();
+ g.beginPath(); g.moveTo(102, -88); g.bezierCurveTo(195, -88, 195, 22, 96, 34); g.stroke();
+
+ // Cup body
+ const cupGrad = g.createLinearGradient(-110, -120, 110, 100);
+ cupGrad.addColorStop(0, '#fef08a'); cupGrad.addColorStop(0.45, '#f59e0b'); cupGrad.addColorStop(1, '#b45309');
+ g.fillStyle = cupGrad;
+ g.beginPath(); g.moveTo(-112, -124); g.lineTo(112, -124); g.lineTo(112, -26);
+ g.bezierCurveTo(112, 68, 56, 108, 0, 118); g.bezierCurveTo(-56, 108, -112, 68, -112, -26);
+ g.closePath(); g.fill();
+ g.strokeStyle = '#78350f'; g.lineWidth = 6; g.stroke();
+
+ // Cup highlight
+ g.fillStyle = 'rgba(255,255,255,0.28)';
+ g.beginPath(); g.moveTo(-88, -108); g.lineTo(-34, -108); g.lineTo(-34, -22);
+ g.bezierCurveTo(-34, 42, -20, 74, -8, 94); g.bezierCurveTo(-54, 78, -88, 36, -88, -22); g.closePath(); g.fill();
+
+ // Star emblem on cup
+ g.fillStyle = '#fffbeb';
+ g.beginPath();
+ for (let i = 0; i < 10; i++) {
+  const ang = -Math.PI / 2 + i * Math.PI / 5, rad = i % 2 === 0 ? 48 : 21;
+  g[i ? 'lineTo' : 'moveTo'](Math.cos(ang) * rad, -22 + Math.sin(ang) * rad);
+ }
+ g.closePath(); g.fill();
+
+ // Stem & Marble Pedestal
+ g.fillStyle = '#d97706'; g.fillRect(-26, 114, 52, 58);
+ g.fillStyle = '#f59e0b'; g.beginPath(); g.roundRect(-84, 166, 168, 30, 8); g.fill();
+ g.fillStyle = '#1e293b'; g.beginPath(); g.roundRect(-124, 194, 248, 54, 12); g.fill();
+ g.strokeStyle = '#fbbf24'; g.lineWidth = 4; g.stroke();
+ g.fillStyle = '#fbbf24'; g.beginPath(); g.roundRect(-66, 210, 132, 22, 6); g.fill();
+ g.restore();
+
+ // Trophy Title
+ g.fillStyle = '#fff8e6'; g.font = 'bold 56px sans-serif'; g.textAlign = 'center';
+ g.fillText(info.title, 540, 735, 920);
+
+ // Reason / Detail wrapped neatly
+ g.fillStyle = '#e2e8f0'; g.font = '32px sans-serif';
+ const words = String(info.desc || '').split(/\s+/);
+ let line = '', ty = 795;
+ for (const w of words) {
+  if (g.measureText(line + ' ' + w).width > 860 && line) {
+   g.fillText(line.trim(), 540, ty); line = w; ty += 44;
+  } else line += ' ' + w;
+ }
+ if (line.trim()) g.fillText(line.trim(), 540, ty);
+
+ // Diamond Reward Pill
+ g.fillStyle = 'rgba(14,165,233,0.22)';
+ g.beginPath(); g.roundRect(350, 900, 380, 72, 36); g.fill();
+ g.strokeStyle = '#38bdf8'; g.lineWidth = 3; g.stroke();
+ g.fillStyle = '#bae6fd'; g.font = 'bold 34px sans-serif';
+ g.fillText('💎 +' + info.reward + ' DIAMOND', 540, 948);
+
+ // Cafe Identity & 3 Stat Cards
+ g.fillStyle = accent; g.font = 'bold 34px sans-serif';
+ g.fillText('☕ ' + (S.brand || 'Juragan Warkop') + ' · Lv. ' + S.level, 540, 1045);
+
+ const stats = [
+  ['TOTAL TERJUAL', S.totalSold.toLocaleString('id-ID')],
+  ['REPUTASI', '★ ' + S.rating.toFixed(1).replace('.', ',')],
+  ['FOLLOWERS', (S.followers || 0).toLocaleString('id-ID')]
+ ];
+ stats.forEach(([lbl, val], idx) => {
+  const bx = 90 + idx * 310;
+  g.fillStyle = 'rgba(255,255,255,0.08)';
+  g.beginPath(); g.roundRect(bx, 1085, 280, 120, 18); g.fill();
+  g.strokeStyle = 'rgba(255,255,255,0.18)'; g.lineWidth = 2; g.stroke();
+  g.fillStyle = '#cbd5e1'; g.font = 'bold 20px sans-serif'; g.fillText(lbl, bx + 140, 1126);
+  g.fillStyle = '#fff8e6'; g.font = 'bold 36px sans-serif'; g.fillText(val, bx + 140, 1178);
+ });
+
+ g.fillStyle = 'rgba(255,248,220,0.6)'; g.font = '22px sans-serif';
+ g.fillText('TANJUNG SEDUH · ' + shortDate(S.day).toUpperCase(), 540, 1265);
+
+ return { url: canvas.toDataURL('image/png'), title: info.title };
+}
+
+function shareTrophyCard15(info) {
+ postcard = makeTrophyCard15(info);
+ openPanel('postcard');
+}
+
+// Upgrade awardsDesk so EVERY trophy shows its detail/reason AND "Bagikan Kartu Trofi" generates the MLBB-style Trophy Card!
+awardsDesk = function() {
+ const pages = Math.max(1, Math.ceil(ACH.length / 12));
+ collectionPage = clamp(collectionPage, 0, pages - 1);
+ return hero60('🏆', 'Etalase Trofi Juragan', S.earned.length + ' / ' + ACH.length + ' trofi terbuka · Klik trofi untuk bagikan kartu gambar!')
+  + ACH.slice(collectionPage * 12, collectionPage * 12 + 12).map(entry => {
+   const info = achDetail(entry), got = S.earned.includes(info.id);
+   return '<article class="paper10" style="' + (got ? 'border-left:4px solid #d97706' : 'opacity:.78') + '">'
+    + '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">'
+     + '<b>' + (got ? '🏆 ' : '🔒 ') + esc(info.title) + '</b>'
+     + '<span class="comm-tier14 ' + (info.rarity === 'PLATINUM' ? 't4' : info.rarity === 'EMAS' ? 't3' : info.rarity === 'PERAK' ? 't2' : 't1') + '">' + info.rarity + ' · 💎 ' + info.reward + '</span>'
+    + '</div>'
+    + '<p style="margin:5px 0 8px;font-size:12px;color:#4a6359">' + esc(info.desc) + '</p>'
+    + (got ? '<button class="primary" data-trophycard15="' + esc(info.id) + '">🖼 Bagikan Kartu Trofi</button>' : '<small style="color:#7d8c85">Belum terbuka</small>')
+    + '</article>';
+  }).join('')
+  + (pages > 1 ? '<div class="nav10">' + action60('awards/-1', '← Sebelumnya', collectionPage === 0) + action60('awards/1', 'Berikutnya →', collectionPage >= pages - 1) + '</div>' : '');
+};
+
+document.addEventListener('click', e => {
+ const b = e.target.closest('[data-trophycard15]');
+ if (!b) return;
+ const entry = ACH.find(v => v[0] === b.dataset.trophycard15);
+ if (entry) shareTrophyCard15(achDetail(entry));
+});
+
+// --- E. Live FOMO Investment Market Ticker (Issue #1) ---
+function initMarketQuotes15() {
+ if (!S.marketQuotes15) S.marketQuotes15 = {};
+ for (const f of FUNDS) {
+  if (!S.marketQuotes15[f.id]) {
+   const pct = Number((rnd(f.lo, f.hi) * 100).toFixed(2));
+   S.marketQuotes15[f.id] = { pct, hist: [0, pct * 0.4, pct * 0.7, pct] };
+  }
+ }
+}
+function pulseMarketQuotes15() {
+ initMarketQuotes15();
+ for (const f of FUNDS) {
+  const q = S.marketQuotes15[f.id];
+  const spread = Math.max(0.002, (f.hi - f.lo));
+  let delta = rnd(-spread * 0.45, spread * 0.52) * 100;
+  if (f.id.startsWith('timefund')) delta = 0; // fixed deposit stays steady green
+  const nextPct = f.id.startsWith('timefund') ? 0.30 : clamp(Number((q.pct * 0.65 + delta).toFixed(2)), -12.5, 16.5);
+  q.pct = nextPct;
+  q.hist = [...(q.hist || []).slice(-7), nextPct];
+ }
+}
+initMarketQuotes15();
+
+function sparklineSVG15(hist, up) {
+ if (!hist || hist.length < 2) return '';
+ const lo = Math.min(...hist), hi = Math.max(...hist), span = Math.max(0.1, hi - lo);
+ const pts = hist.map((v, i) => (i / (hist.length - 1) * 70).toFixed(1) + ',' + (20 - ((v - lo) / span) * 18).toFixed(1)).join(' ');
+ return '<svg class="spark15" viewBox="0 0 72 22"><polyline fill="none" stroke="' + (up ? '#16a34a' : '#dc2626') + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="' + pts + '"/></svg>';
+}
+
+const portfolioBefore15 = portfolio;
+portfolio = function() {
+ initMarketQuotes15();
+ const htmlOut = portfolioBefore15();
+ if (fundChoice) return htmlOut;
+ // Inject live FOMO market ticker board right at the top of Investasi panel!
+ const rows = FUNDS.map(f => {
+  const q = S.marketQuotes15[f.id] || { pct: 0, hist: [0, 0] };
+  const up = q.pct > 0.01, down = q.pct < -0.01;
+  const cls = up ? 'up' : down ? 'down' : 'flat';
+  const arrow = up ? '▲ +' : down ? '▼ ' : '● ';
+  const fomoHint = q.pct >= 1.5 ? '🔥 Lagi naik kencang!' : q.pct <= -1.5 ? '📉 Lagi diskon dalam!' : up ? 'Tren positif' : down ? 'Sedang koreksi' : 'Stabil';
+  return '<article class="paper10" style="padding:10px 12px">'
+   + '<div class="fomo-card15">'
+    + '<div><b>' + (fundIcon[f.id] || '📊') + ' ' + esc(f.name) + '</b><div style="font-size:11px;color:#5a6e65">' + fomoHint + ' · Risiko ' + esc(f.risk) + '</div></div>'
+    + '<div style="display:flex;align-items:center;gap:8px">'
+     + sparklineSVG15(q.hist, !down)
+     + '<span class="ticker15 ' + cls + '">' + arrow + q.pct.toFixed(2).replace('.', ',') + '%</span>'
+    + '</div>'
+   + '</div>'
+   + btn('fund:' + f.id, 'Investasi ' + f.name + ' (min ' + rup(f.min) + ')', false, 'secondary')
+   + '</article>';
+ }).join('');
+ return '<section class="paper10" style="background:#f8f5e8;border:1.5px solid #d7c79a">'
+  + '<h3>📈 Bursa Pasar Live (Hari ' + S.day + ')</h3>'
+  + '<p style="margin:4px 0 8px;font-size:12px">Pantau pergerakan pasar secara langsung — beli saat diskon atau ikut tren naik!</p>'
+  + rows + '</section>' + htmlOut;
+};
+
+// --- F. Viral Cafe Events with Real Impact (Issue #6) ---
+const VIRAL_EVENTS_15 = [
+ {title:'Video Latte Art Barista Tembus 1 Juta Views!', desc:'Aksi baristamu menuang kopi viral di FYP. Antrean pengunjung membludak!'},
+ {title:'Kucing Oyen Tidur di Kasir Jadi Meme Nasional!', desc:'Netizen berbondong-bondong datang demi foto bareng Oyen dan pesan kopi.'},
+ {title:'Kopi Susu Arenmu Masuk Trending #1 Kuliner!', desc:'Food vlogger menyebut kedaimu sebagai hidden gem terbaik Tanjung Seduh!'},
+ {title:'Sesi Akustik Dadakan di Teras Kafe Viral!', desc:'Suasana hangat kedaimu dibagikan ribuan kali di media sosial.'},
+ {title:'Menu Rahasia Kedaimu Jadi Tren Netizen!', desc:'Anak muda dan pekerja kantoran rela antre untuk mencoba menu andalanmu.'}
+];
+function triggerViralEvent15(customTitle, customDesc, days = 2) {
+ const pickEv = customTitle ? { title: customTitle, desc: customDesc } : pick(VIRAL_EVENTS_15);
+ S.viral15 = { title: pickEv.title, desc: pickEv.desc, endDay: S.day + days };
+ S.viralCount15 = (S.viralCount15 || 0) + 1;
+ S.followers += Math.round(rnd(180, 420));
+ pop(10);
+ feed('🔥 VIRAL!', pickEv.title + ' — ' + pickEv.desc);
+ note('🔥 Kafe Viral! ' + pickEv.title + ' (aktif ' + days + ' hari)');
+ toast('🔥 KAFEMU LAGI VIRAL! Pengunjung membludak!');
+ updateViralBanner15();
+}
+function isViral15() { return !!(S.viral15 && S.viral15.endDay >= S.day); }
+
+function ensureViralBanner() {
+ let el = $('jw-viral-banner');
+ if (!el) {
+  el = document.createElement('div');
+  el.id = 'jw-viral-banner';
+  el.hidden = true;
+  document.body.append(el);
+ }
+ return el;
+}
+function updateViralBanner15() {
+ const el = ensureViralBanner();
+ if (isViral15() && !S.viralDismissed15) {
+  const left = Math.max(1, S.viral15.endDay - S.day + 1);
+  el.innerHTML = '<span>🔥 <b>Kafe lagi viral!</b> ' + esc(S.viral15.title) + ' · Pengunjung membludak (' + left + ' hari lagi)</span><button aria-label="Tutup">×</button>';
+  el.querySelector('button').onclick = () => { S.viralDismissed15 = S.day; el.hidden = true; };
+  el.hidden = false;
+ } else {
+  el.hidden = true;
+ }
+}
+
+// Boost spawn rate & followers during Viral Event + organic viral chance on new day / big endorse!
+const tickBefore15 = tick;
+tick = function(dt) {
+ tickBefore15(dt);
+ if (isViral15() && S.phase === 'open' && S.npcs.length < Math.max(14, S.tables.length * 2 + 6)) {
+  if (Math.random() < dt * 0.42) addNPC();
+ }
+};
+
+const dailyBefore15 = dailyExpansion;
+dailyExpansion = function() {
+ dailyBefore15();
+ pulseMarketQuotes15();
+ if (S.viralDismissed15 && S.viralDismissed15 < S.day) S.viralDismissed15 = 0;
+ // Organic viral chance when rating >= 4.0 and day >= 3
+ if (!isViral15() && S.day >= 3 && S.rating >= 4.0 && Math.random() < (S.collab && S.collab.until >= S.day ? 0.42 : 0.14)) {
+  triggerViralEvent15();
+ }
+};
+
+// --- G. Custom Cafe Naming at Start of New Game (Issue #5) ---
+async function promptCafeName15() {
+ if (awayMode || S.named15 || S.day > 1 || S.totalSold > 0) return;
+ S.named15 = true;
+ const d = document.createElement('dialog');
+ d.className = 'notice13';
+ d.innerHTML =
+  '<div class="notice14-hero">'
+   + '<div class="notice14-icon" style="font-size:56px">☕</div>'
+   + '<div><span class="notice14-eyebrow">SELAMAT DATANG DI TANJUNG SEDUH</span></div>'
+   + '<h3>Beri Nama Kedaimu!</h3>'
+  + '</div>'
+  + '<div class="notice14-body">'
+   + '<p>Tentukan nama kedai kopi impianmu. Nama ini akan tampil di papan kedai, media sosial, dan kartu trofi!</p>'
+   + '<input id="jw-init-name" class="inputwide" maxlength="22" placeholder="Contoh: Warkop Senja" value="' + esc(S.brand || 'Gang Kopi') + '" style="width:100%;padding:11px 13px;border-radius:10px;border:1.5px solid #c9bc96;font-size:15px;font-weight:700;margin-bottom:10px;box-sizing:border-box">'
+   + '<div style="display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-bottom:14px">'
+    + ['Warkop Senja', 'Kopi Tanjung', 'Kedai Rindu', 'Seduh Pagi'].map(n => '<button type="button" class="secondary14" data-pickname="' + n + '" style="flex:0 1 auto!important;padding:5px 10px!important;font-size:11.5px!important">' + n + '</button>').join('')
+   + '</div>'
+   + '<div class="notice14-actions"><button type="button" id="jw-name-go" class="primary14">Mulai Buka Kedai ☕</button></div>'
+  + '</div>';
+ d.addEventListener('click', e => {
+  const p = e.target.closest('[data-pickname]');
+  if (p) d.querySelector('#jw-init-name').value = p.dataset.pickname;
+ });
+ d.querySelector('#jw-name-go').onclick = () => {
+  const val = (d.querySelector('#jw-init-name').value || '').trim();
+  if (val) S.brand = val.slice(0, 22);
+  save(); updateHUD(); d.close();
+ };
+ d.onclose = () => d.remove();
+ document.body.append(d);
+ d.showModal();
+}
+
+// --- H. Total Theme Transformation (Icons + Canvas Atmosphere + UI Chrome!) (Issue #11) ---
+const THEME_ICONS_15 = {
+ normal: {menu:'☕', stock:'📦', build:'🏗', staff:'🧑‍🍳', promo:'📣', bank:'🏦', premium:SVG_DIAMOND_SM, land:'🛍', reviews:'⭐', journey:'🧭'},
+ retro:  {menu:'🫖', stock:'🧺', build:'📻', staff:'🎩', promo:'📢', bank:'🏛', premium:'🎞️', land:'🏪', reviews:'🌟', journey:'🗺'},
+ neon:   {menu:'⚡', stock:'🔋', build:'🛸', staff:'🤖', promo:'📡', bank:'💳', premium:'💠', land:'🪩', reviews:'🔮', journey:'🌐'},
+ gold:   {menu:'🥂', stock:'⚜️', build:'🏛️', staff:'👑', promo:'🎺', bank:'💰', premium:SVG_DIAMOND_SM, land:'🛍️', reviews:'✨', journey:'👑'}
+};
+let lastThemeApplied15 = '';
+function syncThemeOverhaul15() {
+ const sk = S.skin || 'normal';
+ if (lastThemeApplied15 === sk) return;
+ lastThemeApplied15 = sk;
+ const iconsSet = THEME_ICONS_15[sk] || THEME_ICONS_15.normal;
+ const labels = {menu:'Menu', stock:'Stok', build:'Bangun', staff:'Tim', promo:'Promosi', bank:'Pinjaman', premium:'Toko', land:'Tenant', reviews:'Ulasan', journey:'Pusat Usaha'};
+ for (const [k, ico] of Object.entries(iconsSet)) {
+  const b = document.querySelector('[data-quick14="' + k + '"]');
+  if (b) b.innerHTML = ico + ' ' + labels[k] + (k === 'stock' ? ' (' + S.stocks + ')' : '');
+ }
+}
+
+// Add canvas atmospheric lighting/particles per theme + viral glow!
+const finishIslandBefore15 = finishIsland;
+finishIsland = function() {
+ finishIslandBefore15();
+ const sk = S.skin || 'normal';
+ const t = performance.now() * 0.0015;
+ ctx.save();
+ if (sk === 'retro') {
+  // Warm vintage golden-hour sunset tint + warm floating lantern motes
+  const gr = ctx.createLinearGradient(0, 0, 0, cam.h);
+  gr.addColorStop(0, 'rgba(217,119,6,0.16)'); gr.addColorStop(1, 'rgba(120,53,15,0.08)');
+  ctx.fillStyle = gr; ctx.fillRect(0, 0, cam.w, cam.h);
+ } else if (sk === 'neon') {
+  // Cyberpunk electric twilight veil + floating cyan/magenta neon particles!
+  ctx.fillStyle = 'rgba(24,16,58,0.22)'; ctx.fillRect(0, 0, cam.w, cam.h);
+  for (let i = 0; i < 16; i++) {
+   const px = ((i * 97 + t * 22) % cam.w), py = ((i * 73 + Math.sin(t + i) * 30 + cam.h) % cam.h);
+   ctx.fillStyle = i % 2 ? 'rgba(34,211,238,0.55)' : 'rgba(232,121,249,0.55)';
+   ctx.beginPath(); ctx.arc(px, py, 2.2, 0, Math.PI * 2); ctx.fill();
+  }
+ } else if (sk === 'gold') {
+  // Luxury champagne shimmer + floating gold-leaf sparkles!
+  for (let i = 0; i < 18; i++) {
+   const px = ((i * 113 + t * 14) % cam.w), py = ((i * 89 - t * 18 + cam.h * 5) % cam.h);
+   ctx.fillStyle = 'rgba(250,204,21,0.55)';
+   ctx.fillRect(px, py, 3, 3);
+  }
+ }
+ if (isViral15()) {
+  // Floating viral flame/star particles near the cafe!
+  const [cx, cy] = screenAt(shopWidth() / 2, shopDepth() / 2, 6);
+  for (let i = 0; i < 8; i++) {
+   const fx = cx + Math.sin(t * 2 + i * 1.3) * 65, fy = cy - ((t * 35 + i * 19) % 75);
+   ctx.fillStyle = i % 2 ? '#fbbf24' : '#fb7185';
+   ctx.beginPath(); ctx.arc(fx, fy, 3, 0, Math.PI * 2); ctx.fill();
+  }
+ }
+ ctx.restore();
+};
+
+// --- I. Night Fast-Forward Pill + Market Pulse in HUD ---
+function ensureNightPill() {
+ let el = $('jw-night-pill');
+ if (!el) { el = document.createElement('div'); el.id = 'jw-night-pill'; el.hidden = true; document.body.append(el); }
+ return el;
+}
+
+const hudBefore15 = updateHUD;
+let marketTick15 = 0;
+updateHUD = function() {
+ hudBefore15();
+ if (awayMode) return;
+ syncThemeOverhaul15();
+ updateViralBanner15();
+ const np = ensureNightPill();
+ if (S.phase === 'night') {
+  const isAlert = S.nightAlert15 > 0;
+  np.className = isAlert ? 'alert' : '';
+  np.textContent = isAlert ? '🚨 Kejadian malam! Kecepatan melambat sebentar…' : '⏩ Mode Malam Cepat · Menuju jam buka…';
+  np.hidden = false;
+ } else {
+  np.hidden = true;
+ }
+ // Gentle intraday FOMO market pulse every ~12 seconds
+ const nowSec = Math.floor(Date.now() / 12000);
+ if (nowSec !== marketTick15) {
+  marketTick15 = nowSec;
+  pulseMarketQuotes15();
+  if (panel === 'portfolio' && !fundChoice) renderPanel();
+ }
+};
+
+// Ensure new menus exist in S.menu for migrated cloud saves!
+for (const m of MENUS) {
+ if (!S.menu[m.id]) S.menu[m.id] = { on: !m.unlock, price: m.price };
+}
+
+// Prompt custom cafe name for brand-new players right after boot!
+setTimeout(promptCafeName15, 650);
+
+// Sanitize any saved NPCs from older/newer versions before bootIdle runs
+if (Array.isArray(S.npcs)) { S.npcs.forEach(n => { if (!TYPES[n.type]) n.type = 0; }); }
+// Boot island, idle catchup, HUD & release notes now that all v1.4 types/assets are registered!
+initIsland();bootIdle();updateHUD();releaseNotes();
 
 return {snapshot:()=>JSON.parse(JSON.stringify(S)),save:()=>writeCheckpoint(),pause:()=>{const was=speed;speed=0;acc=0;speedUI();return was},resume:value=>{speed=value;speedUI()},setDiamond:n=>{S.diamond=n;save();updateHUD()}};
 };
 </script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2"></script><script>
 (()=>{
 'use strict';
-const VERSION='1.4', SCHEMA=8, URL='https://tcfmkmuocxhhcsipvmmx.supabase.co', KEY='sb_publishable_0EmIBuVcxIW26DvfItGbVQ_-IaP_tmg';
+const VERSION='1.5', SCHEMA=8, URL='https://tcfmkmuocxhhcsipvmmx.supabase.co', KEY='sb_publishable_0EmIBuVcxIW26DvfItGbVQ_-IaP_tmg';
 const by=id=>document.getElementById(id), gate=by('jw-gate'), msg=by('jw-message'), login=by('jw-login'), retry=by('jw-retry'), switchBtn=by('jw-switch'), bar=by('jw-account');
 let client,user,revision=null,serverJson=null,latest=null,localKey='',game=null,pending=null,conflict=false,signingOut=false,updateInfo=null;
 const valid=x=>x&&[1,2,3,4,5,6,7].includes(x.v)&&Number.isFinite(x.cash)&&Number.isFinite(x.minute)&&Number.isInteger(x.level)&&x.level>=1&&x.level<=(x.v===7?60:20)&&Array.isArray(x.tables)&&Array.isArray(x.npcs)&&x.menu&&x.tables.every(i=>Number.isInteger(i)&&i>=0&&i<(x.v===7?32:12));

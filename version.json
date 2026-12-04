@@ -1,12 +1,15 @@
 {
-  "version": "1.4",
+  "version": "1.5",
   "changelog": [
-    "Perbaikan tata letak HUD atas (bebas tumpang tindih) + ikon Diamond SVG",
-    "14 komunitas & 25 tipe pelanggan dengan daya beli bertingkat, syarat iklan/followers, notifikasi buka komunitas & kostum unik",
-    "Menu manajemen cepat di luar Lainnya (Toko, Promosi, Pinjaman, Stok, Tenant)",
-    "Popup visual baru dengan Trofi emas besar & lencana Diamond",
-    "Target tim diseimbangkan hingga 11+ staf agar semua jabatan berguna",
-    "7 gaya arsitektur kafe yang langsung mengubah seluruh bangunan kafe di peta",
-    "6 kios tenant menempel di teras kafe + pelanggan kafe mampir jajan & beri komisi"
+    "Layar penuh (full-screen 100vw x 100dvh) dengan HUD melayang yang lega",
+    "Bursa investasi live dengan indikator naik/turun hijau-merah & sparkline FOMO",
+    "Mode malam super cepat ala The Sims (otomatis melambat sebentar saat ada kejadian malam)",
+    "Notifikasi trofi gaya PS5 di atas layar (tidak mengganggu, klik untuk detail & bagikan)",
+    "Kartu Trofi bergambar keren ala MVP yang bisa dibagikan/diunduh + alasan perolehan trofi",
+    "Jumlah trofi & hadiah Diamond diseimbangkan (30 trofi prestisius)",
+    "Event Kafe Viral dengan banner & lonjakan pengunjung + followers",
+    "Penamaan kedai kustom di awal game & 28 menu kafe lengkap (makanan berat, pastry, snack, kopi)",
+    "Transformasi tema total (ikon, atmosfer kanvas, partikel & UI untuk Retro, Neon, Gold)",
+    "Perbaikan overlap Pelabuhan Sebelah + anti-freeze & perbaikan bug icon saat cloud save"
   ]
 }
