@@ -1,14 +1,13 @@
 {
-  "version": "1.6",
+  "version": "1.7",
   "changelog": [
-    "Perbaikan kontras teks seluruh HUD & panel di semua tema (Normal, Retro, Neon, Gold)",
-    "Perbaikan jam berhenti saat speed 2x–8x & fase closing lebih mulus",
-    "Opsi Bulldozer (ratakan & ganti bangunan) + Gadai langsung di setiap kavling",
-    "Tombol Bagikan Kedai di luar + tombol bar manajemen bawah lebih besar & nyaman",
-    "Notifikasi Laporan Keuangan Tutup Hari otomatis (Masuk, Keluar, Laba/Rugi Bersih)",
-    "Syarat naik level lebih menantang (wajib penuhi kapasitas kursi, tim, tenant & fasilitas)",
-    "Deposito disatukan dalam 1 kartu — pilih tenor 7/14/30/60 hari setelah diklik",
-    "Biaya jamuan & promo komunitas bertingkat sesuai kelas pelanggan + 18 komunitas & katalog terkunci",
-    "Bank plesetan realistis hingga hiperbola (Koperasi RT 04, BPR, BRS, BSAT, Bank Dunia, IMF, hingga The Fed!) + event absurd baru"
+    "Fitur Menu Unggulan (maks 3 per kategori Makanan/Minuman/Snack · peluang dibeli naik 3,4x)",
+    "Bar Kredibilitas Tenant, risiko tenant memutus sewa & event internal (pencurian kas: polisikan, ganti rugi, atau maafkan)",
+    "Perbaikan jam berhenti di jam 12:41 / saat speed 2x–8x (guard tick & hapus konflik tombol pause)",
+    "Indikator Mutu (%) & Kebersihan (%) tampil langsung di toolbar atas",
+    "Sistem Kebersihan Kedai: kedai kotor menurunkan reputasi perlahan, Pramusaji bertugas membersihkan otomatis",
+    "Plafon The Fed naik jadi Rp1 Kuadriliun + plesetan Bank Mandor Pesisir & Standar Cangkir Nusantara",
+    "Gap biaya treatment komunitas diperlebar hingga Rp25 juta untuk Jamuan VIP Sultan",
+    "Tombol Kasih Saran (kiri) & Bagikan Kedai (kanan) langsung di layar utama"
   ]
 }
