@@ -1,8 +1,10 @@
 {
-  "version": "1.9",
+  "version": "2.0",
   "changelog": [
-    "UI HP bebas geser (zero-swipe): bar manajemen bawah jadi grid 5×2 kompak sehingga seluruh 10 menu langsung terlihat",
-    "Toolbar atas di HP otomatis wrap 2 baris rapi (Jam, Reputasi, Mutu, Bersih & tombol speed semua langsung terlihat tanpa digeser)",
-    "Tampilan desktop tetap 100% dipertahankan seperti sebelumnya"
+    "Menu Unggulan dikunci ketat maksimal 3 slot (tombol otomatis terkunci saat 3/3 terpakai)",
+    "Harga jual default menu baru otomatis menyesuaikan Level kedai saat dibeli",
+    "Popup konfirmasi awal dipercantik dengan padding lega & tombol rapi (tidak lagi mepet)",
+    "Tombol Kartu Pos Kedai dihapus dari menu Lainnya (cukup pakai tombol Bagikan di luar)",
+    "Jam tidak lagi freeze di tengah permainan: tutup tunggu tamu pulang -> malam super cepat -> normal lagi saat buka"
   ]
 }
