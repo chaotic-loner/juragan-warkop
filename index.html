@@ -602,6 +602,15 @@ dialog.notice13,dialog.notes12,dialog#ownerDialog{z-index:200!important}
   .hudlvl20-req{font-size:9px}
 }
 </style>
+<style id="jw-v20-header-tidy">
+@media(max-width:760px){
+  #app>header{gap:10px!important;justify-content:space-between!important}
+  #app>header .brand{flex:0 1 auto!important;min-width:0!important}
+  #app>header .money{flex:0 0 auto!important}
+  .hudlvl20{gap:4px!important}
+  .hudlvl20-bar{width:28px!important;height:5px!important}
+}
+</style>
 </head><body><script>window.presentJW=(heading,message,choices)=>new Promise(resolve=>{const d=document.createElement('dialog');d.className='notice13';const hero=document.createElement('div');hero.className='notice14-hero';const h=document.createElement('h3');h.textContent=heading;hero.append(h);const body=document.createElement('div');body.className='notice14-body';const p=document.createElement('p');p.textContent=message;const acts=document.createElement('div');acts.className='notice14-actions';let answer=false;choices.forEach(([label,value],idx)=>{const b=document.createElement('button');b.className=(idx===choices.length-1&&choices.length>1)||choices.length===1?'primary14':'secondary14';b.textContent=label;b.onclick=()=>{answer=value;d.close()};acts.append(b)});body.append(p,acts);d.append(hero,body);d.onclose=()=>{d.remove();resolve(answer)};document.body.append(d);d.showModal()});
 window.askJW=msg=>window.presentJW('Konfirmasi kedai',msg,[['Batal',false],['Lanjutkan',true]]);
 window.messageJW=msg=>window.presentJW('Pemberitahuan',msg,[['Mengerti',true]]);
@@ -5924,6 +5933,28 @@ buy = function(a) {
   if (tag) tag.textContent = 'LV. ' + S.level;
   if (fill) fill.style.width = pct + '%';
   if (req) req.textContent = u ? (done === total ? '✓ Naik!' : done + '/' + total) : 'MAX';
+ };
+})();
+
+
+// === v2.0.1: CRISP SHORT FORMAT FOR ASSET & DAILY BUDGET ON MOBILE (ZERO HEADER COLLISION!) ===
+(function tidyHeaderMobile201() {
+ const hudBefore201 = updateHUD;
+ updateHUD = function() {
+  hudBefore201();
+  if (awayMode) return;
+  if (window.innerWidth <= 760) {
+   const vEl = $('valuation13');
+   if (vEl) {
+    const _vt = '🏦 ' + shortRp19(backing());
+    if (vEl.textContent !== _vt) vEl.textContent = _vt;
+   }
+   const bEl = $('budget');
+   if (bEl) {
+    const _bt = '🧾 ' + shortRp19(costPlan().day) + '/hr';
+    if (bEl.textContent !== _bt) bEl.textContent = _bt;
+   }
+  }
  };
 })();
 
