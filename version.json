@@ -1,13 +1,10 @@
 {
-  "version": "1.7",
+  "version": "1.8",
   "changelog": [
-    "Fitur Menu Unggulan (maks 3 per kategori Makanan/Minuman/Snack · peluang dibeli naik 3,4x)",
-    "Bar Kredibilitas Tenant, risiko tenant memutus sewa & event internal (pencurian kas: polisikan, ganti rugi, atau maafkan)",
-    "Perbaikan jam berhenti di jam 12:41 / saat speed 2x–8x (guard tick & hapus konflik tombol pause)",
-    "Indikator Mutu (%) & Kebersihan (%) tampil langsung di toolbar atas",
-    "Sistem Kebersihan Kedai: kedai kotor menurunkan reputasi perlahan, Pramusaji bertugas membersihkan otomatis",
-    "Plafon The Fed naik jadi Rp1 Kuadriliun + plesetan Bank Mandor Pesisir & Standar Cangkir Nusantara",
-    "Gap biaya treatment komunitas diperlebar hingga Rp25 juta untuk Jamuan VIP Sultan",
-    "Tombol Kasih Saran (kiri) & Bagikan Kedai (kanan) langsung di layar utama"
+    "Notifikasi Tutup Hari & banner kini berada di belakang modal panel (tidak menutupi menu yang sedang dibuka)",
+    "Pramusaji membersihkan jauh lebih cepat + jabatan baru Petugas Kebersihan (OB) khusus jaga kebersihan otomatis",
+    "Hadiah Trofi diubah menjadi uang tunai (Rp) agar Diamond tetap bernilai",
+    "Hadiah naik level disetel tetap +5 Diamond + bonus uang tunai",
+    "Tata letak responsif HP & desktop diperbaiki total dengan penumpukan HUD dinamis (bebas tumpang tindih)"
   ]
 }
