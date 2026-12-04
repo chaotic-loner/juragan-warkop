@@ -1,10 +1,11 @@
 {
-  "version": "2.0",
+  "version": "2.1",
   "changelog": [
-    "Menu Unggulan dikunci ketat maksimal 3 slot (tombol otomatis terkunci saat 3/3 terpakai)",
-    "Harga jual default menu baru otomatis menyesuaikan Level kedai saat dibeli",
-    "Popup konfirmasi awal dipercantik dengan padding lega & tombol rapi (tidak lagi mepet)",
-    "Tombol Kartu Pos Kedai dihapus dari menu Lainnya (cukup pakai tombol Bagikan di luar)",
-    "Jam tidak lagi freeze di tengah permainan: tutup tunggu tamu pulang -> malam super cepat -> normal lagi saat buka"
+    "Tanggal & bulan + lencana ✦ Saudagar dikembalikan tampil di HUD HP & desktop",
+    "Layout kafe diperbaiki: Kasir di belakang meja kasir, pintu WC Tamu menghadap ke dalam kafe, jalur jalan tamu & kru tidak lagi menembus tembok",
+    "Daftar Menu Unggulan aktif kini tampil langsung di bagian atas panel Menu (1 klik ✕ untuk melepas)",
+    "Tombol Peta/Jenjang diperbaiki agar membuka Jenjang/Peta Kawasan (tidak lagi salah ke Tenant)",
+    "Syarat naik level Lv. 5–60 diperbarui: wajib bangun/upgrade fasilitas, meja, peralatan, tim & tenant (tidak cuma transaksi & hari berlaba)",
+    "Indikator status jaringan lemah/offline di layar + timeout sync 6,5 detik agar sinyal buruk tidak pernah bikin game freeze"
   ]
 }
