@@ -1,1 +1,12 @@
-{"version": "1.3", "changelog": ["Jadwal 24 jam dan kalender", "Valuasi, gadai dan sewa tenant", "Arsitektur, pesisir dan kartu penghargaan"]}
+{
+  "version": "1.4",
+  "changelog": [
+    "Perbaikan tata letak HUD atas (bebas tumpang tindih) + ikon Diamond SVG",
+    "14 komunitas & 25 tipe pelanggan dengan daya beli bertingkat, syarat iklan/followers, notifikasi buka komunitas & kostum unik",
+    "Menu manajemen cepat di luar Lainnya (Toko, Promosi, Pinjaman, Stok, Tenant)",
+    "Popup visual baru dengan Trofi emas besar & lencana Diamond",
+    "Target tim diseimbangkan hingga 11+ staf agar semua jabatan berguna",
+    "7 gaya arsitektur kafe yang langsung mengubah seluruh bangunan kafe di peta",
+    "6 kios tenant menempel di teras kafe + pelanggan kafe mampir jajan & beri komisi"
+  ]
+}
