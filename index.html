@@ -498,10 +498,14 @@ dialog.notice13,dialog.notes12,dialog#ownerDialog{z-index:200!important}
   #jw-viral-banner button{width:18px!important;height:18px!important;font-size:11px!important}
 }
 </style>
+<style id="jw-v19-speed-cycle">
+.speeds [data-speed]{display:none!important}
+#speedCycle19{min-width:44px;font-weight:900!important;letter-spacing:.02em}
+</style>
 </head><body><script>window.presentJW=(heading,message,choices)=>new Promise(resolve=>{const d=document.createElement('dialog');d.className='notice13';const h=document.createElement('h3'),p=document.createElement('p');h.textContent=heading;p.textContent=message;d.append(h,p);let answer=false;for(const [label,value] of choices){const b=document.createElement('button');b.textContent=label;b.onclick=()=>{answer=value;d.close()};d.append(b)}d.onclose=()=>{d.remove();resolve(answer)};document.body.append(d);d.showModal()});
 window.askJW=msg=>window.presentJW('Konfirmasi kedai',msg,[['Batal',false],['Lanjutkan',true]]);
 window.messageJW=msg=>window.presentJW('Pemberitahuan',msg,[['Mengerti',true]]);
-</script><div id="jw-gate"><div class="jw-card"><div style="font-size:52px">☕</div><small>CHAOTIC LONER STUDIO · EDISI NUSANTARA</small><h1>Juragan Warkop</h1><p id="jw-message" role="status">Memuat akun…</p><button id="jw-login" hidden>Masuk dengan Google</button><button id="jw-retry" hidden>Coba lagi</button><button id="jw-switch" hidden>Ganti akun</button><small>v1.9 · Diamond simulasi</small></div></div><div id="jw-account" hidden><b id="jw-user"></b><span id="jw-status" role="status">Cloud…</span><button id="jw-save">Simpan</button><button id="jw-backup">Cadangan</button><button id="ownerAccess" hidden>🛠 Admin Diamond</button><button id="jw-logout">Keluar</button><small>v1.9</small></div><aside id="jw-update" hidden><b id="jw-update-title"></b><p id="jw-update-notes"></p><button id="jw-update-now">↻ Simpan &amp; perbarui</button><button id="jw-update-later">Nanti</button></aside><aside id="jw-conflict" hidden><b>Progres berubah di perangkat lain</b><p>Game dijeda agar save tidak saling menimpa. Unduh cadangan sebelum membuka save terbaru.</p><button id="jw-conflict-backup">Unduh cadangan</button><button id="jw-conflict-reload">Muat cloud terbaru</button></aside><dialog id="ownerDialog" aria-labelledby="ownerTitle"><small>AKUN PENGUJI</small><h2 id="ownerTitle">💎 Diamond tes</h2><p id="ownerBalance"></p><div class="moregrid"><button data-grant="1000">+1.000</button><button data-grant="10000">+10.000</button><button data-grant="100000">+100.000</button></div><p role="status" id="ownerResult"></p><button id="ownerFeedback">💌 Baca saran pemain</button><div id="ownerFeedbackRows" aria-live="polite"></div><button id="ownerClose">Kembali ke kedai</button></dialog><main id="app"><header><div class="brand"><div class="brandmark"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 13h16v9q0 5-8 5t-8-5zM22 15h3q5 0 3 5-1 2-6 2M4 28h23M11 9q-3-3 0-6M17 9q-3-3 0-6"/></svg></div><div><div class="eyebrow">Management · v1.9</div><strong>Juragan Warkop</strong></div></div><div class="money"><div class="money-top"><div class="money-cash"><small>KAS USAHA</small><b id="cash">Rp450.000</b></div><button id="gem" class="headgem" aria-label="Toko Diamond">💎 30</button></div><div class="money-sub"><span id="valuation13" class="asset13">🏦 Total aset Rp450.000</span><button class="budget" id="budget" aria-label="Buka rincian pengeluaran"></button></div></div></header><div class="toolbar"><div class="clock"><span id="day">Hari 1</span><b id="clock">08:00</b><small id="status">● BUKA</small></div><div class="speeds"><button id="pause" aria-label="Jeda">Ⅱ</button><button data-speed="1" class="active">1×</button><button data-speed="2">2×</button><button data-speed="4">4×</button><button id="sound" aria-label="Suara">♪</button></div></div><div class="levelline" id="levelline"><div class="lvlleft"><b id="lvlnamehud">Lv. 1 · Warkop Gang Kopi</b><small id="lvldesc">Progres ke level berikutnya</small></div><div class="lvlright"><span id="lvlpct">0%</span></div><div class="xpbar"><i id="xpfill" style="width:0%"></i></div><small id="xplabel">0 / 0 syarat</small></div><div class="scene"><canvas id="world" width="480" height="300" aria-label="Simulasi warkop dengan pelanggan berjalan dan duduk"></canvas><div class="tag"><span id="leveltag">LV. 1</span><b id="shopname">Warkop Gang Kopi</b></div><div class="tag tagright"><span>REPUTASI</span><b id="rating">★ 3,5</b><span id="popularity">Pop. 12</span></div><div id="sideleft" class="dock sideleft"><button class="dockbtn gold" data-quick="goal">🎯<span>Misi</span></button><button class="dockbtn" data-quick="build">🏗️<span>Bangun</span></button><button class="dockbtn" data-quick="menu">☕<span>Menu</span></button><button class="dockbtn" data-quick="staff">🧑‍🍳<span>Tim</span></button><button class="dockbtn" data-quick="settings">☰<span>Lainnya</span></button></div><div id="sideright" class="dock sideright"><button class="dockbtn" data-quick="reviews">⭐<span>Ulasan</span><em id="badgeReviews" class="badge hidden">0</em></button><button class="dockbtn" data-quick="inbox">📰<span>Kabar</span><em id="badgeInbox" class="badge hidden">0</em></button><button class="dockbtn" data-quick="social">📱<span>Sosmed</span></button><button class="dockbtn" data-quick="business">💰<span>Keuangan</span></button><button class="dockbtn blue" data-quick="city">🌍<span>Jaringan</span></button></div><div id="daynote" role="status" hidden></div><div id="toast" class="toast"></div></div><div class="metrics"><div class="metric"><span>PELANGGAN</span><b id="customers">0 / 4</b></div><div class="metric"><span>TERJUAL</span><b id="sold">0</b></div><div class="metric"><span>LABA HARI INI</span><b id="profit" class="positive">Rp0</b></div><div class="metric"><span>ANTREAN</span><b id="queue">0</b></div></div><div class="goal" id="goalclick" role="button" tabindex="0"><div class="star">★</div><div class="goaltext"><b id="goalname">Layani 8 pelanggan</b><div class="bar"><i id="goalbar" style="width:0%"></i></div><small id="goalprogress">0 / 8</small></div><div class="goalreward" id="reward">+Rp35.000</div></div><nav class="nav" id="nav"></nav><div class="extras" id="extras"><button data-extra="lab">⚗ Racik</button><button data-extra="social">☏ WarkopNet</button><button data-extra="city">▦ Kota</button></div><div class="footerline"><div class="tip" id="tip">Pelanggan datang otomatis. Atur menu, tambah kursi, dan kembangkan warkop.</div><button id="settings">☷ Opsi</button></div></main><div class="shade" id="shade"><section class="panel" role="dialog" aria-modal="true" aria-label="Menu permainan"><div class="panelhead"><h2 id="paneltitle"></h2><button id="close" class="close" aria-label="Tutup">×</button></div><div id="panelbody"></div></section></div><input id="importfile" type="file" accept="application/json,.json" hidden>
+</script><div id="jw-gate"><div class="jw-card"><div style="font-size:52px">☕</div><small>CHAOTIC LONER STUDIO · EDISI NUSANTARA</small><h1>Juragan Warkop</h1><p id="jw-message" role="status">Memuat akun…</p><button id="jw-login" hidden>Masuk dengan Google</button><button id="jw-retry" hidden>Coba lagi</button><button id="jw-switch" hidden>Ganti akun</button><small>v1.9 · Diamond simulasi</small></div></div><div id="jw-account" hidden><b id="jw-user"></b><span id="jw-status" role="status">Cloud…</span><button id="jw-save">Simpan</button><button id="jw-backup">Cadangan</button><button id="ownerAccess" hidden>🛠 Admin Diamond</button><button id="jw-logout">Keluar</button><small>v1.9</small></div><aside id="jw-update" hidden><b id="jw-update-title"></b><p id="jw-update-notes"></p><button id="jw-update-now">↻ Simpan &amp; perbarui</button><button id="jw-update-later">Nanti</button></aside><aside id="jw-conflict" hidden><b>🔄 Sesi aktif di perangkat lain</b><p>Progres baru terdeteksi dari perangkat lain. Muat progres terbaru dari cloud, atau ambil alih sesi di perangkat ini.</p><button id="jw-conflict-reload">↻ Lanjutkan dari Cloud</button><button id="jw-conflict-takeover" style="background:#b45309">⚡ Ambil Alih di Sini</button><button id="jw-conflict-backup" style="background:#52665f">⤓ Cadangan</button></aside><dialog id="ownerDialog" aria-labelledby="ownerTitle"><small>AKUN PENGUJI</small><h2 id="ownerTitle">💎 Diamond tes</h2><p id="ownerBalance"></p><div class="moregrid"><button data-grant="1000">+1.000</button><button data-grant="10000">+10.000</button><button data-grant="100000">+100.000</button></div><p role="status" id="ownerResult"></p><button id="ownerFeedback">💌 Baca saran pemain</button><div id="ownerFeedbackRows" aria-live="polite"></div><button id="ownerClose">Kembali ke kedai</button></dialog><main id="app"><header><div class="brand"><div class="brandmark"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 13h16v9q0 5-8 5t-8-5zM22 15h3q5 0 3 5-1 2-6 2M4 28h23M11 9q-3-3 0-6M17 9q-3-3 0-6"/></svg></div><div><div class="eyebrow">Management · v1.9</div><strong>Juragan Warkop</strong></div></div><div class="money"><div class="money-top"><div class="money-cash"><small>KAS USAHA</small><b id="cash">Rp450.000</b></div><button id="gem" class="headgem" aria-label="Toko Diamond">💎 30</button></div><div class="money-sub"><span id="valuation13" class="asset13">🏦 Total aset Rp450.000</span><button class="budget" id="budget" aria-label="Buka rincian pengeluaran"></button></div></div></header><div class="toolbar"><div class="clock"><span id="day">Hari 1</span><b id="clock">08:00</b><small id="status">● BUKA</small></div><div class="speeds"><button id="pause" aria-label="Jeda">Ⅱ</button><button data-speed="1" class="active">1×</button><button data-speed="2">2×</button><button data-speed="4">4×</button><button id="sound" aria-label="Suara">♪</button></div></div><div class="levelline" id="levelline"><div class="lvlleft"><b id="lvlnamehud">Lv. 1 · Warkop Gang Kopi</b><small id="lvldesc">Progres ke level berikutnya</small></div><div class="lvlright"><span id="lvlpct">0%</span></div><div class="xpbar"><i id="xpfill" style="width:0%"></i></div><small id="xplabel">0 / 0 syarat</small></div><div class="scene"><canvas id="world" width="480" height="300" aria-label="Simulasi warkop dengan pelanggan berjalan dan duduk"></canvas><div class="tag"><span id="leveltag">LV. 1</span><b id="shopname">Warkop Gang Kopi</b></div><div class="tag tagright"><span>REPUTASI</span><b id="rating">★ 3,5</b><span id="popularity">Pop. 12</span></div><div id="sideleft" class="dock sideleft"><button class="dockbtn gold" data-quick="goal">🎯<span>Misi</span></button><button class="dockbtn" data-quick="build">🏗️<span>Bangun</span></button><button class="dockbtn" data-quick="menu">☕<span>Menu</span></button><button class="dockbtn" data-quick="staff">🧑‍🍳<span>Tim</span></button><button class="dockbtn" data-quick="settings">☰<span>Lainnya</span></button></div><div id="sideright" class="dock sideright"><button class="dockbtn" data-quick="reviews">⭐<span>Ulasan</span><em id="badgeReviews" class="badge hidden">0</em></button><button class="dockbtn" data-quick="inbox">📰<span>Kabar</span><em id="badgeInbox" class="badge hidden">0</em></button><button class="dockbtn" data-quick="social">📱<span>Sosmed</span></button><button class="dockbtn" data-quick="business">💰<span>Keuangan</span></button><button class="dockbtn blue" data-quick="city">🌍<span>Jaringan</span></button></div><div id="daynote" role="status" hidden></div><div id="toast" class="toast"></div></div><div class="metrics"><div class="metric"><span>PELANGGAN</span><b id="customers">0 / 4</b></div><div class="metric"><span>TERJUAL</span><b id="sold">0</b></div><div class="metric"><span>LABA HARI INI</span><b id="profit" class="positive">Rp0</b></div><div class="metric"><span>ANTREAN</span><b id="queue">0</b></div></div><div class="goal" id="goalclick" role="button" tabindex="0"><div class="star">★</div><div class="goaltext"><b id="goalname">Layani 8 pelanggan</b><div class="bar"><i id="goalbar" style="width:0%"></i></div><small id="goalprogress">0 / 8</small></div><div class="goalreward" id="reward">+Rp35.000</div></div><nav class="nav" id="nav"></nav><div class="extras" id="extras"><button data-extra="lab">⚗ Racik</button><button data-extra="social">☏ WarkopNet</button><button data-extra="city">▦ Kota</button></div><div class="footerline"><div class="tip" id="tip">Pelanggan datang otomatis. Atur menu, tambah kursi, dan kembangkan warkop.</div><button id="settings">☷ Opsi</button></div></main><div class="shade" id="shade"><section class="panel" role="dialog" aria-modal="true" aria-label="Menu permainan"><div class="panelhead"><h2 id="paneltitle"></h2><button id="close" class="close" aria-label="Tutup">×</button></div><div id="panelbody"></div></section></div><input id="importfile" type="file" accept="application/json,.json" hidden>
 <script>
 'use strict';
 window.startJuragan=function(initial,onSave){
@@ -5577,6 +5581,90 @@ setTimeout(layoutHud18, 600);
  };
 })();
 
+
+// === v1.9.3: SINGLE CYCLE SPEED BUTTON (1x -> 2x -> 4x -> 8x -> 1x) + CLEAN PAUSE/PLAY ===
+(function initSingleSpeedCycle19() {
+ const bar = document.querySelector('.speeds');
+ if (!bar) return;
+ // Remove duplicate listener by cloning .speeds cleanly
+ const freshBar = bar.cloneNode(true);
+ bar.replaceWith(freshBar);
+
+ // Create single compact speed-cycle button right after #pause
+ let cyc = freshBar.querySelector('#speedCycle19');
+ if (!cyc) {
+  cyc = document.createElement('button');
+  cyc.id = 'speedCycle19';
+  cyc.type = 'button';
+  cyc.setAttribute('aria-label', 'Ubah kecepatan waktu');
+  const pBtn = freshBar.querySelector('#pause');
+  if (pBtn) pBtn.after(cyc); else freshBar.prepend(cyc);
+ }
+
+ let lastActiveSpeed = Math.max(1, speed || 1);
+ function allowedSpeeds() { return has('speed') ? [1, 2, 4, 8] : [1, 2, 4]; }
+
+ speedUI = function() {
+  const pBtn = $('pause');
+  const cBtn = $('speedCycle19');
+  if (speed > 0) lastActiveSpeed = speed;
+  if (pBtn) {
+   pBtn.classList.toggle('active', speed === 0);
+   pBtn.textContent = speed === 0 ? '▶' : 'Ⅱ';
+   pBtn.title = speed === 0 ? 'Lanjutkan' : 'Jeda';
+  }
+  if (cBtn) {
+   const disp = speed > 0 ? speed : lastActiveSpeed;
+   cBtn.textContent = '⏩' + disp + '×';
+   cBtn.classList.toggle('active', speed > 1);
+   cBtn.title = 'Kecepatan ' + disp + '× (klik untuk ubah)';
+  }
+ };
+
+ freshBar.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.id === 'pause') {
+   if (speed === 0) {
+    speed = lastActiveSpeed || 1;
+    awayMode = false;
+    last = performance.now();
+   } else {
+    lastActiveSpeed = speed;
+    speed = 0;
+   }
+   S.playerPaused = speed === 0;
+   speedUI();
+   return;
+  }
+  if (b.id === 'speedCycle19') {
+   const list = allowedSpeeds();
+   if (speed === 0) {
+    speed = lastActiveSpeed || 1;
+   } else {
+    const idx = list.indexOf(speed);
+    speed = list[(idx + 1) % list.length];
+   }
+   lastActiveSpeed = speed;
+   S.playerPaused = false;
+   awayMode = false;
+   last = performance.now();
+   speedUI();
+   return;
+  }
+  if (b.id === 'sound') {
+   S.muted = !S.muted;
+   b.textContent = S.muted ? '♪×' : '♪';
+   save();
+  }
+ });
+
+ // Sync initial sound & speed button states
+ const snd = freshBar.querySelector('#sound');
+ if (snd) snd.textContent = S.muted ? '♪×' : '♪';
+ speedUI();
+})();
+
 // Sanitize any saved NPCs from older/newer versions before bootIdle runs
 if (Array.isArray(S.npcs)) { S.npcs.forEach(n => { if (!TYPES[n.type]) n.type = 0; }); }
 // Boot island, idle catchup, HUD & release notes now that all v1.4 types/assets are registered!
@@ -5598,7 +5686,7 @@ function fail(t){msg.textContent=t;retry.hidden=false;login.hidden=true;switchBt
 function backup(){const data=game?game.snapshot():latest&&JSON.parse(latest);if(!data)return;const a=document.createElement('a');a.href=URLobj.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='juragan-warkop-backup.json';a.click();setTimeout(()=>URLobj.revokeObjectURL(a.href),1000)}
 const URLobj=window.URL;
 function record(data){latest=JSON.stringify(data);if(localKey&&!write(localKey,{base:revision,data,dirty:latest!==serverJson,time:Date.now()}))status('Cadangan lokal gagal','bad')}
-function markConflict(){conflict=true;game?.pause();status('Konflik perangkat — simpan cadangan','bad');by('jw-conflict').hidden=false;by('jw-update').hidden=true;return false}
+function markConflict(){conflict=true;game?.pause();status('🔄 Sesi berpindah ke perangkat lain','bad');by('jw-conflict').hidden=false;by('jw-update').hidden=true;return false}
 async function sync(forGrant=false){if(granting&&!forGrant)return false;if(!user||!game||conflict)return false;if(pending){await pending;if(conflict)return false;}if(pending)return sync();game.save();if(latest===serverJson&&revision!==null){status('Tersimpan di cloud','ok');return true}const payload=latest;const old=revision;status('Menyimpan…');
  pending=(async()=>{try{let q;if(old===null)q=client.from('player_saves').insert({user_id:user.id,game_data:JSON.parse(payload),schema_version:SCHEMA}).select('revision').single();else q=client.from('player_saves').update({game_data:JSON.parse(payload),schema_version:SCHEMA}).eq('user_id',user.id).eq('revision',old).select('revision').maybeSingle();const {data,error}=await q;if(error){if(error.code==='23505')return markConflict();throw error}if(!data)return markConflict();revision=data.revision;serverJson=payload;write(localKey,{base:revision,data:JSON.parse(latest),dirty:latest!==serverJson,time:Date.now()});status(latest===serverJson?'Tersimpan di cloud':'Progres baru belum disinkronkan','ok');return true}catch(e){status('Cloud gagal — coba Simpan','bad');console.warn('Cloud save:',e.message);return false}})();
  try{return await pending}finally{pending=null}}
@@ -5619,13 +5707,13 @@ async function boot(){retry.hidden=true;login.hidden=true;switchBtn.hidden=true;
  if(!initial&&!row){const legacy=['juragan-warkop-alpha-05','juragan-warkop-alpha-04','juragan-warkop-alpha-03','juragan-warkop-alpha-02','juragan-warkop-alpha-01'].map(read).find(valid);if(legacy&&await window.askJW('Ditemukan progres lama di browser ini. Impor ke akun Google yang baru masuk?'))initial=legacy;}
  if(initial&&initial.v<7&&!read(localKey+':before100')&&!write(localKey+':before100',initial))throw Error('Cadangan migrasi gagal. Periksa ruang penyimpanan.');window.jwOldSave14=()=>localStorage.getItem(localKey+':before100')||localStorage.getItem(localKey+':before014');by('jw-user').textContent=user.email||'Akun Google';window.jwIdeas={send:async(id,message)=>{const {error}=await client.from('jw_suggestions').insert({request_id:id,message});if(error&&error.code!=='23505')throw error}};game=window.startJuragan(initial,record);gate.hidden=true;bar.hidden=false;game.save();await sync();ownerMenu();
  client.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'||(session&&session.user.id!==user.id)){if(!signingOut){game.pause();location.reload()}}});
- setInterval(()=>{if(!document.hidden)sync()},30000);document.addEventListener('visibilitychange',()=>{if(document.hidden){game.save();sync()}});window.addEventListener('online',()=>sync());setInterval(checkUpdate,60000);checkUpdate();
+ let handoffCheckAt=0;async function checkHandoff(){ if(!user||!game||conflict||granting||document.hidden)return; if(Date.now()-handoffCheckAt<4000)return;handoffCheckAt=Date.now(); try{  const {data:row,error}=await client.from('player_saves').select('revision').eq('user_id',user.id).maybeSingle();  if(error||!row)return;  if(revision!==null&&String(row.revision)!==String(revision)){   status('↻ Menyelaraskan dari perangkat lain…');   if(localKey)try{localStorage.removeItem(localKey)}catch{}   location.reload();  } }catch{}}setInterval(()=>{if(!document.hidden)sync()},15000);document.addEventListener('visibilitychange',()=>{if(document.hidden){game.save();sync()}else{checkHandoff()}});window.addEventListener('focus',()=>{checkHandoff()});window.addEventListener('online',()=>sync());setInterval(checkUpdate,60000);checkUpdate();
  }catch(e){console.warn('Online setup:',e.message);fail('Tidak bisa membuka akun/cloud save: '+e.message+'. Progres tidak direset.')}}
 login.onclick=async()=>{login.disabled=true;msg.textContent='Membuka Google…';try{client??=window.supabase.createClient(URL,KEY,{auth:{flowType:'pkce'}});const {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+'/'}});if(error)throw error}catch(e){msg.textContent=e.message;login.disabled=false}};
 retry.onclick=()=>location.reload();switchBtn.onclick=async()=>{if(client){await client.auth.signOut({scope:'local'});location.reload()}};
 by('jw-save').onclick=async()=>{await sync()};by('jw-backup').onclick=async()=>{const recovery=read(localKey+':recovery');if(recovery&&await window.askJW('Unduh cadangan lokal dari sesi sebelumnya?')){const a=document.createElement('a');a.href=URLobj.createObjectURL(new Blob([JSON.stringify(recovery.data)],{type:'application/json'}));a.download='juragan-warkop-recovery.json';a.click();setTimeout(()=>URLobj.revokeObjectURL(a.href),1000)}else backup()};
 by('jw-logout').onclick=async()=>{game.pause();if(!await sync()){window.messageJW('Progres belum tersimpan. Unduh cadangan terlebih dahulu.');return}signingOut=true;const {error}=await client.auth.signOut({scope:'local'});if(error){signingOut=false;status(error.message,'bad');return}location.reload()};
-by('jw-conflict-backup').onclick=backup;by('jw-conflict-reload').onclick=()=>location.reload();
+by('jw-conflict-backup').onclick=backup;by('jw-conflict-reload').onclick=()=>{if(localKey)try{localStorage.removeItem(localKey)}catch{};location.reload()};by('jw-conflict-takeover').onclick=async()=>{ if(!user||!game)return; const btn=by('jw-conflict-takeover');btn.disabled=true;btn.textContent='Mengambil alih…'; try{  const {data:row,error}=await client.from('player_saves').select('revision').eq('user_id',user.id).maybeSingle();  if(error)throw error;  revision=row?row.revision:null;conflict=false;by('jw-conflict').hidden=true;  game.save();const ok=await sync();  if(ok){game.resume(1);status('⚡ Sesi diambil alih di perangkat ini','ok')} }catch(err){status('Gagal ambil alih: '+(err.message||err),'bad')} finally{btn.disabled=false;btn.textContent='⚡ Ambil Alih di Sini'}};
 const patch=document.createElement('button');patch.id='jw-patch';patch.textContent='↻ Perbarui';patch.hidden=true;document.querySelector('.mapbar')?.append(patch);patch.onclick=()=>by('jw-update').hidden=false;
 async function checkUpdate(){if(!patch.isConnected)document.querySelector('.mapbar')?.append(patch);try{const res=await fetch('./version.json?t='+Date.now(),{cache:'no-store'});if(!res.ok)return;const data=await res.json();if(typeof data.version!=='string'||data.version===VERSION)return;updateInfo=data;by('jw-update-title').textContent='Update '+data.version+' tersedia';by('jw-update-notes').textContent=Array.isArray(data.changelog)?data.changelog.join(' • '):'Pembaruan game.';if(!conflict){const b=by('jw-patch');b.hidden=false;b.title='Versi '+data.version+' tersedia'}}catch{}}
 by('jw-update-now').onclick=async()=>{if(conflict)return;const oldSpeed=game.pause(),surfaces=[by('app'),by('shade'),bar,by('jw-update')];surfaces.forEach(el=>el.inert=true);try{if(await sync()){location.reload();return}throw Error()}catch{surfaces.forEach(el=>el.inert=false);if(!conflict)game.resume(oldSpeed);window.messageJW('Progres belum tersimpan. Kamu bisa lanjut bermain dan mencoba lagi.')}};by('jw-update-later').onclick=()=>by('jw-update').hidden=true;
