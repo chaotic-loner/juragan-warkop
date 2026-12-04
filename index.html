@@ -1858,8 +1858,9 @@ function idleFrame(now){
    if(steps>=60)acc=0;
    for(const e of effects)e.life-=delta;effects=effects.filter(e=>e.life>0);
   }
-  S.wall13=Date.now();drawClock+=delta;saveClock+=delta;draw();
-  if(drawClock>.06){try{const _m=Math.floor(S.minute),_c=$('clock'),_k=$('cash');if(_c){const _ct=String(Math.floor(_m/60)).padStart(2,'0')+':'+String(_m%60).padStart(2,'0');if(_c.textContent!==_ct)_c.textContent=_ct}if(_k){const _kt=rup(S.cash);if(_k.textContent!==_kt)_k.textContent=_kt}}catch{}try{updateHUD()}catch(he){console.error('[hud guard]',he)}drawClock=0}
+  S.wall13=Date.now();drawClock+=delta;saveClock+=delta;
+  if(drawClock>.06){drawClock=0;try{const _m=Math.floor(S.minute),_c=$('clock'),_k=$('cash');if(_c){const _ct=String(Math.floor(_m/60)).padStart(2,'0')+':'+String(_m%60).padStart(2,'0');if(_c.textContent!==_ct)_c.textContent=_ct}if(_k){const _kt=rup(S.cash);if(_k.textContent!==_kt)_k.textContent=_kt}}catch{}try{updateHUD()}catch(he){console.error('[hud guard]',he)}}
+  try{draw()}catch(de){console.error('[draw guard]',de)}
   if(saveClock>3){save();saveClock=0}
  }catch(err){console.error('[JW frame guard]',err)}
  finally{requestAnimationFrame(frame)}
