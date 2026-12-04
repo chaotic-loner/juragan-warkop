@@ -1,15 +1,14 @@
 {
-  "version": "1.5",
+  "version": "1.6",
   "changelog": [
-    "Layar penuh (full-screen 100vw x 100dvh) dengan HUD melayang yang lega",
-    "Bursa investasi live dengan indikator naik/turun hijau-merah & sparkline FOMO",
-    "Mode malam super cepat ala The Sims (otomatis melambat sebentar saat ada kejadian malam)",
-    "Notifikasi trofi gaya PS5 di atas layar (tidak mengganggu, klik untuk detail & bagikan)",
-    "Kartu Trofi bergambar keren ala MVP yang bisa dibagikan/diunduh + alasan perolehan trofi",
-    "Jumlah trofi & hadiah Diamond diseimbangkan (30 trofi prestisius)",
-    "Event Kafe Viral dengan banner & lonjakan pengunjung + followers",
-    "Penamaan kedai kustom di awal game & 28 menu kafe lengkap (makanan berat, pastry, snack, kopi)",
-    "Transformasi tema total (ikon, atmosfer kanvas, partikel & UI untuk Retro, Neon, Gold)",
-    "Perbaikan overlap Pelabuhan Sebelah + anti-freeze & perbaikan bug icon saat cloud save"
+    "Perbaikan kontras teks seluruh HUD & panel di semua tema (Normal, Retro, Neon, Gold)",
+    "Perbaikan jam berhenti saat speed 2x–8x & fase closing lebih mulus",
+    "Opsi Bulldozer (ratakan & ganti bangunan) + Gadai langsung di setiap kavling",
+    "Tombol Bagikan Kedai di luar + tombol bar manajemen bawah lebih besar & nyaman",
+    "Notifikasi Laporan Keuangan Tutup Hari otomatis (Masuk, Keluar, Laba/Rugi Bersih)",
+    "Syarat naik level lebih menantang (wajib penuhi kapasitas kursi, tim, tenant & fasilitas)",
+    "Deposito disatukan dalam 1 kartu — pilih tenor 7/14/30/60 hari setelah diklik",
+    "Biaya jamuan & promo komunitas bertingkat sesuai kelas pelanggan + 18 komunitas & katalog terkunci",
+    "Bank plesetan realistis hingga hiperbola (Koperasi RT 04, BPR, BRS, BSAT, Bank Dunia, IMF, hingga The Fed!) + event absurd baru"
   ]
 }
