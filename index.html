@@ -243,6 +243,45 @@ html,body{margin:0!important;padding:0!important;width:100%!important;height:100
   #jw-viral-banner{top:100px;font-size:11px;padding:5px 11px}
 }
 </style>
+<style id="jw-v15-layout-fix">
+/* === ZERO-OVERLAP FULL-SCREEN LAYOUT FIX === */
+#jw-account{position:fixed!important;top:0!important;left:0!important;right:0!important;height:32px!important;z-index:60!important;padding:2px 10px!important;background:rgba(248,243,228,.94)!important;backdrop-filter:blur(8px);border-bottom:1px solid rgba(196,184,148,.65);font-size:11px!important;gap:6px!important;flex-wrap:nowrap!important;overflow-x:auto!important}
+#jw-account button{padding:3px 8px!important;font-size:10.5px!important;line-height:1.2!important;white-space:nowrap}
+
+/* Remove legacy 76px 3-column grid on .scene so #world fills 100% edge-to-edge! */
+#app>.scene{display:block!important;grid-template-columns:none!important;position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;margin:0!important;padding:0!important;z-index:1!important}
+#app>.scene #world{position:absolute!important;inset:0!important;left:0!important;top:0!important;width:100vw!important;height:100dvh!important;grid-column:auto!important;grid-row:auto!important}
+
+/* Stack top floating HUD cleanly BELOW #jw-account (32px) with zero collision! */
+#app>header{top:38px!important;z-index:35!important;padding:6px 14px!important}
+#app>.toolbar{top:106px!important;z-index:34!important;padding:3px 12px!important}
+#app>.levelline{top:144px!important;left:12px!important;z-index:25!important}
+#app>.mapbar{top:144px!important;right:12px!important;left:auto!important;z-index:25!important;padding:3px 6px!important;gap:4px!important;background:rgba(255,250,236,.92)!important}
+#app>.mapbar small,#app>.mapbar span{display:none!important}
+#jw-viral-banner,#jw-night-pill{top:144px!important}
+#jw-ps5-trophy{top:38px!important}
+
+/* Single-row sleek bottom dock + mission pill cleanly ABOVE it (zero overlap!) */
+#app>.quick12{bottom:8px!important;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none!important;max-width:calc(100vw - 24px)!important;padding:5px 7px!important;gap:4px!important;border-radius:14px!important;z-index:30!important}
+#app>.quick12::-webkit-scrollbar{display:none}
+#app>.quick12 button{flex:none!important;padding:5px 9px!important;font-size:11.5px!important;border-radius:9px!important}
+#app>.goal{bottom:58px!important;z-index:26!important;padding:5px 12px!important}
+
+/* Side docks centered vertically with clean edge margin */
+#app .scene .dock.sideleft{left:10px!important;top:56%!important;width:auto!important;height:auto!important}
+#app .scene .dock.sideright{right:10px!important;top:56%!important;width:auto!important;height:auto!important}
+
+@media(max-width:760px){
+  #jw-account{height:28px!important;font-size:9.5px!important}
+  #app>header{top:32px!important;padding:5px 8px!important}
+  #app>.toolbar{top:94px!important;padding:2px 8px!important}
+  #app>.mapbar{top:128px!important;right:6px!important}
+  #jw-viral-banner,#jw-night-pill{top:128px!important}
+  #app>.quick12{bottom:6px!important;padding:4px 5px!important}
+  #app>.quick12 button{padding:4px 7px!important;font-size:10.5px!important}
+  #app>.goal{bottom:50px!important}
+}
+</style>
 </head><body><script>window.presentJW=(heading,message,choices)=>new Promise(resolve=>{const d=document.createElement('dialog');d.className='notice13';const h=document.createElement('h3'),p=document.createElement('p');h.textContent=heading;p.textContent=message;d.append(h,p);let answer=false;for(const [label,value] of choices){const b=document.createElement('button');b.textContent=label;b.onclick=()=>{answer=value;d.close()};d.append(b)}d.onclose=()=>{d.remove();resolve(answer)};document.body.append(d);d.showModal()});
 window.askJW=msg=>window.presentJW('Konfirmasi kedai',msg,[['Batal',false],['Lanjutkan',true]]);
 window.messageJW=msg=>window.presentJW('Pemberitahuan',msg,[['Mengerti',true]]);
@@ -442,7 +481,7 @@ function guestPose(n){
  const now=performance.now(),last=guestPoses.get(n);
  if(!last||now-last.time>800){const pose={x:target[0],y:target[1],z,time:now};guestPoses.set(n,pose);return pose}
  const dx=target[0]-last.x,dy=target[1]-last.y,dt=Math.max(0,(now-last.time)/1000);
- const cap=(7+Math.min(4,Math.max(0,speed-1)))*dt,ratio=Math.min(1,cap/(Math.hypot(dx,dy)||1));
+ const cap=(7.5*Math.max(1,speed)*packMultiplier())*dt,ratio=Math.min(1,cap/(Math.hypot(dx,dy)||1));
  last.x+=dx*ratio;last.y+=dy*ratio;last.z+=Math.sign(z-last.z)*Math.min(Math.abs(z-last.z),dt*4);last.time=now;return last
 }
 // Each permit has a permanent save ID, a real parcel and a specialization.
@@ -539,7 +578,7 @@ function eventEligible(e){if(e.month!=null&&e.month!==calendar().month)return fa
 function triggerEvent(){S.eventDone=true;S.eventCount++;S.eventNext=S.minute+300;let pool=EVENTS.map((_,i)=>i).filter(i=>!S.eventHistory.includes(i)&&eventEligible(EVENTS[i]));if(!pool.length){S.eventHistory=[];pool=EVENTS.map((_,i)=>i).filter(i=>eventEligible(EVENTS[i]))}S.pendingEvent=pick(pool);S.eventHistory.push(S.pendingEvent);openPanel('event')}
 function settleFinance(){for(let l of S.loans){let due=Math.min(l.balance,l.installment+l.arrears);if(S.cash>=due){let fee=due===l.balance?l.feeLeft:Math.min(l.feeLeft,Math.round(due*l.feeRatio)+(l.arrears?Math.min(l.penalties,Math.round(l.arrears*.10)):0));cashEntry(-fee,'Bunga pinjaman');cashEntry(-(due-fee),'Cicilan pokok');l.feeLeft-=fee;S.interestToday+=fee;S.extra+=fee;S.principalToday+=due-fee;S.financeNet-=due;l.balance-=due;l.arrears=0;l.late=0;S.credit=clamp(S.credit+2,0,100);note(l.name+' dibayar '+rup(due));}else{let penalty=Math.min(l.penaltyCap-l.penalties,Math.round(l.principal*.015));penalty=Math.max(0,penalty);l.penalties+=penalty;l.balance+=penalty;l.feeLeft+=penalty;l.arrears=Math.min(l.balance,due+penalty);collectLate(l);S.credit=clamp(S.credit-10,0,100);note(l.name+' telat! Denda '+rup(penalty));} } S.loans=S.loans.filter(l=>l.balance>0);releaseLiens();for(let i of S.investments){if(i.legacy&&i.id==='deposit'){if(S.day>=i.maturity){let profit=Math.round(i.amount*i.rate);cashEntry(i.amount,'Pencairan modal');cashEntry(profit,'Hasil investasi · '+i.name);trackYield(i.name,profit);S.financeNet+=i.amount+profit;S.investToday+=profit;S.investLifetime+=profit;i.done=true;note('Deposito lama cair '+rup(i.amount+profit));}continue;}if(i.id.startsWith('timefund')&&S.day>i.maturity){i.last=0;i.quoteDay=S.day;i.quoteBase=i.value;continue}let f=FUNDS.find(f=>f.id===i.id)||{lo:i.id==='fund'?-.022:-.085,hi:i.id==='fund'?.026:.09};const quotes=S.marketQuotes?.day===S.day?S.marketQuotes:(S.marketQuotes={day:S.day,rates:{}});const rate=quotes.rates[i.id]??(quotes.rates[i.id]=rnd(f.lo,f.hi));let change=Math.round(i.value*rate);i.quoteBase=i.value;i.quoteDay=S.day;i.lastPct=i.value?100*change/i.value:0;i.last=change;trackYield(i.name,change);i.yield=(i.yield||0)+change;S.investToday+=change;S.investLifetime+=change;i.value=Math.max(0,i.value+change);}S.investLog.unshift({day:S.day,value:S.investToday});S.investLog=S.investLog.slice(0,30); S.investments=S.investments.filter(i=>!i.done);}
 function closeDay(){if(S.phase!=='closing')return;S.phase='summary';dailyExpansion();bookOverhead();settleFinance();settleLeague();pop(-1.2);S.days.push({billAccrued:S.billAccrued||0,day:S.day,sold:S.sold,revenue:S.revenue,cogs:S.cogs,extra:S.extra,lost:S.lost,profit:S.revenue-S.cogs-S.extra,principal:S.principalToday,interest:S.interestToday,capex:S.capex,finance:S.financeNet,invest:S.investToday,cash:S.cash,networkSold:S.networkToday,networkProfit:S.networkProfit||0});if(S.revenue-S.cogs-S.extra>0&&S.day>enteredRank().day)enteredRank().wins++;S.days=S.days.slice(-120);note('Hari '+S.day+' tutup · '+rup(S.revenue-S.cogs-S.extra));if(S.day===7&&!S.challenge){S.challenge=true;if(S.totalSold>=155&&S.cash-debt()>=650000&&S.level>=2){S.challengeWon=true;cashEntry(150000,'Hadiah tantangan');note('Tantangan minggu pertama berhasil!');toast('TANTANGAN MINGGUAN +Rp150.000')}else{note('Tantangan minggu pertama belum tercapai. Kedai tetap berjalan.')}}save();rollover();}
-function tick(dt){if(S.cash<0||S.gameOver||speed===0||S.phase==='summary')return;if(S.phase==='night'){const nightAlert=S.nightAlert15>0;if(nightAlert)S.nightAlert15=Math.max(0,S.nightAlert15-dt);S.minute+=dt*(nightAlert?5.5:38);if(S.minute>=1440){S.phase='closing';nightAudit();closeDay();return;}}if(S.phase==='open'&&S.stocks<=Math.min(100,20+Math.max(0,S.level-4)*5)&&canStock()&&S.autoCrewStock){let n=Math.min(100,effectiveStockCap()-S.stocks),c=Math.round(n*500*S.market);if(S.cash-c>=S.stockReserve)restock(n);}S.promo=Math.max(0,S.promo-dt);if(!S.promo)S.slow=0;S.discount=Math.max(0,S.discount-dt);S.delivery=Math.max(0,S.delivery-dt);if(S.phase==='open'){S.minute+=dt*4.6;if(S.minute>=hours().close*60){S.minute=hours().close*60;S.phase='closing';S.goHome13=0;toast('Tutup pesanan. Menunggu pelanggan pulang.')}else if(S.minute>=hours().open*60){S.spawn-=dt;if(S.spawn<=0&&S.npcs.length<36){addNPC();let rush=(S.minute>660&&S.minute<810)||(S.minute>1020&&S.minute<1200);S.spawn=(S.day<=3?rnd(1.7,2.8):rnd(3.1,5.1))*(rush?.72:1)*(S.promo>0?.66:1)/(S.collab?.until>=S.day?1+S.collab.lift:1)/(LEVELS[S.level].rate*(ROUTES[S.route]?.rate||1)*(1+S.pop/100)*(.75+S.rating/10)*(1-S.rival/160)*(countRole('parkir')?1.07:1)*(S.weather==='Hujan'&&S.route==='keliling'?.72:1)*(season()==='Festival 17-an'?1.25:season()==='Ramadan (simulasi)'?(S.minute<1080?.65:1.35):season()==='Musim wisuda'?1.12:1));}}if(S.minute>=hours().open*60&&S.eventCount<(S.day===1?1:2)&&S.minute>=S.eventNext){triggerEvent();return;}}updateNPC(dt);if(S.phase==='closing'&&!S.npcs.length){S.minute=Math.min(1439.9,S.minute+dt*4.6);S.goHome13=(S.goHome13||0)+dt;if(S.goHome13>=7.5){S.phase='night';S.minute=Math.max(S.minute,hours().close*60)}}goals();}
+function tick(dt){if(S.cash<0||S.gameOver||speed===0||S.phase==='summary')return;if(S.phase==='night'){const nightAlert=S.nightAlert15>0;if(nightAlert)S.nightAlert15=Math.max(0,S.nightAlert15-dt);S.minute+=dt*(nightAlert?5.5:42);if(S.minute>=1440){S.phase='closing';nightAudit();closeDay()}return}if(S.phase==='open'&&S.stocks<=Math.min(100,20+Math.max(0,S.level-4)*5)&&canStock()&&S.autoCrewStock){let n=Math.min(100,effectiveStockCap()-S.stocks),c=Math.round(n*500*S.market);if(S.cash-c>=S.stockReserve)restock(n);}S.promo=Math.max(0,S.promo-dt);if(!S.promo)S.slow=0;S.discount=Math.max(0,S.discount-dt);S.delivery=Math.max(0,S.delivery-dt);if(S.phase==='open'){const preOpen=S.minute<hours().open*60-10;S.minute+=dt*(preOpen?36:4.6);if(S.minute>=hours().close*60){S.minute=hours().close*60;S.phase='closing';S.goHome13=0;toast('Tutup pesanan. Menunggu pelanggan pulang.')}else if(S.minute>=hours().open*60){S.spawn-=dt;if(S.spawn<=0&&S.npcs.length<36){addNPC();let rush=(S.minute>660&&S.minute<810)||(S.minute>1020&&S.minute<1200);S.spawn=(S.day<=3?rnd(1.7,2.8):rnd(3.1,5.1))*(rush?.72:1)*(S.promo>0?.66:1)/(S.collab?.until>=S.day?1+S.collab.lift:1)/(LEVELS[S.level].rate*(ROUTES[S.route]?.rate||1)*(1+S.pop/100)*(.75+S.rating/10)*(1-S.rival/160)*(countRole('parkir')?1.07:1)*(S.weather==='Hujan'&&S.route==='keliling'?.72:1)*(season()==='Festival 17-an'?1.25:season()==='Ramadan (simulasi)'?(S.minute<1080?.65:1.35):season()==='Musim wisuda'?1.12:1));}}if(S.minute>=hours().open*60&&S.eventCount<(S.day===1?1:2)&&S.minute>=S.eventNext){triggerEvent();return;}}updateNPC(dt);if(S.phase==='closing'&&!S.npcs.length){S.minute=Math.min(1439.9,S.minute+dt*4.6);S.goHome13=(S.goHome13||0)+dt;if(S.goHome13>=7.5){S.phase='night';S.minute=Math.max(S.minute,hours().close*60)}}goals();}
 function nextDay(keepPanel=false){S.shiftClock=0;S.goHome13=0;S.billAccrued=0;S.day++;if(S.nextHours){S.hours=S.nextHours;delete S.nextHours}S.minute=0;S.phase='open';S.sold=0;S.networkToday=0;S.revenue=0;S.cogs=0;S.extra=0;S.lost=0;S.visitors=0;S.eventDone=false;S.eventCount=0;S.eventNext=hours().open*60+Math.min(150,(hours().close-hours().open)*20);S.postUsed=[];S.investToday=0;S.pendingEvent=null;S.fast=0;S.slow=0;S.supply=0;S.promo=0;S.discount=0;S.delivery=0;S.promoUsed=[];S.financeNet=0;S.interestToday=0;S.principalToday=0;S.capex=0;S.cashStart=S.cash;S.spawn=1.5;S.npcs=[];S.stockout=0;newMarket();if(!keepPanel)closePanel(true);else if(!awayMode&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))renderPanel();save();}
 // Original pixel-art renderer. All coordinates are in a 480 x 300 logical scene.
 function R(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}function line(x,y,x2,y2,c,w=1){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(Math.round(x)+.5,Math.round(y)+.5);ctx.lineTo(Math.round(x2)+.5,Math.round(y2)+.5);ctx.stroke()}function poly(p,c){ctx.fillStyle=c;ctx.beginPath();p.forEach((a,i)=>i?ctx.lineTo(a[0],a[1]):ctx.moveTo(a[0],a[1]));ctx.closePath();ctx.fill()}function ellipse(x,y,rx,ry,c){ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(Math.round(x),Math.round(y),rx,ry,0,0,Math.PI*2);ctx.fill()}function txt(t,x,y,c='#354a3c',size=8,align='left'){ctx.fillStyle=c;ctx.font=`bold ${size}px monospace`;ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillText(t,Math.round(x),Math.round(y))}function framed(x,y,w,h,c,edge='#495647'){R(x,y,w,h,edge);R(x+1,y+1,w-2,h-2,c)}
@@ -1357,7 +1396,7 @@ const circles={
  kreatif:{name:'Kru Fesyen',icon:'🧵',kind:'kalcer',fac:'decor',taste:'Menu fotogenik & dekor',post:'Pojok foto koleksi baru'},
  lari:{name:'Pelari Pagi',icon:'👟',kind:'classic',fac:'fan',taste:'Es teh & tempat ngadem',post:'Titik kumpul habis lari'}
 };
-const circleOf=i=>(TYPES[i]?.circle&&circles[TYPES[i].circle])?TYPES[i].circle:(['campus','driver','warga','kantor','campus','kreatif','warga','influencer','digital','musisi','warga','qgrader','driver','lari','kreatif'][i]||'warga');
+const circleOf=i=>(TYPES[i]?.circle&&circles[TYPES[i].circle])?TYPES[i].circle:(['campus','driver','warga','kantor','campus','kreatif','warga','kreatif','digital','musisi','warga','qgrader','driver','lari','kreatif'][i]||'warga');
 function loyalty(k){const all=S.circleLoyalty||(S.circleLoyalty={});return all[k]||(all[k]={xp:0,sales:0,lost:0})}
 function chooseGuest(pool){const weights=pool.map(t=>{const k=circleOf(TYPES.indexOf(t));return 1+loyalty(k).xp/110+(S.circleAd?.id===k&&S.circleAd.end>=S.day?2.2:0)+(k==='lari'&&S.minute<640?.85:0)});let r=Math.random()*weights.reduce((a,b)=>a+b,0);return pool.find((t,i)=>(r-=weights[i])<=0)||pool.at(-1)}
 function rememberMood(n,reason){const k=circleOf(n.type),g=circles[k],l=loyalty(k);n.group=k;n.mood=reason?'😠':'😊';if(reason){l.lost++;l.xp=Math.max(0,l.xp-1)}else{l.sales++;l.xp=Math.min(100,l.xp+1+(S[g.fac]?1:0)+(MENUS.find(m=>m.id===n.menu)?.kind===g.kind?1:0))}}
@@ -1487,7 +1526,7 @@ function idleFrame(now){
    for(const e of effects)e.life-=delta;effects=effects.filter(e=>e.life>0);
   }
   S.wall13=Date.now();drawClock+=delta;saveClock+=delta;draw();
-  if(drawClock>.20){updateHUD();drawClock=0}
+  if(drawClock>.06){updateHUD();drawClock=0}
   if(saveClock>3){save();saveClock=0}
  }catch(err){console.error('[JW frame guard]',err)}
  finally{requestAnimationFrame(frame)}
@@ -2554,7 +2593,7 @@ for (const et of EXTRA_TYPES_14) {
 const circleOf14 = i => {
  const t = TYPES[i];
  if (t && t.circle && circles[t.circle]) return t.circle;
- const map = ['campus','driver','warga','kantor','campus','kreatif','warga','influencer','digital','musisi','warga','qgrader','driver','lari','kreatif'];
+ const map = ['campus','driver','warga','kantor','campus','kreatif','warga','kreatif','digital','musisi','warga','qgrader','driver','lari','kreatif'];
  return map[i] || 'warga';
 };
 // Override global circleOf reference cleanly
@@ -3273,14 +3312,14 @@ draw = function() {
  }
  let kitchen = ['espresso', 'wifi', 'tv', 'fan', 'ac', 'decor', 'qris'];
  kitchen.forEach((k, i) => { if (!S[k]) return; equipment(k, itemTier(k), 2 + i * 3); });
- function human(x, y, z, p, step = 0, seated = false, costume = null) { solids.push({x, y, z, actor: p, step, seated, costume}); }
+ function human(x, y, z, p, step = 0, seated = false, costume = null, variant = 0) { solids.push({x, y, z, actor: p, step, seated, costume, variant}); }
  terrace(); serviceWing(); crewActors(human);
  S.npcs.forEach(n => {
   const pose = guestPose(n);
   const p = resident(n.who || (['Yayan', 'Bang Ojan', 'Pak Rudi', 'Mbak Tika', 'Mas Vino', 'Agnes', 'Elia', 'Bang Ojan'][n.type] || 'Widuri'));
   const k = circleOf14(n.type);
   const costume = circles[k]?.costume || 'warga';
-  human(pose.x, pose.y, pose.z, p, n.step, n.state === 'eat', costume);
+  human(pose.x, pose.y, pose.z, p, n.step, n.state === 'eat', costume, (n.id || 0) + (n.variant || 0));
  });
  solids.filter(o => inView(o)).sort((a, b) => a.z - b.z || (a.x + a.y) - (b.x + b.y)).forEach(renderBox);
  finishIsland();
@@ -4123,7 +4162,7 @@ updateHUD = function() {
  syncThemeOverhaul15();
  updateViralBanner15();
  const np = ensureNightPill();
- if (S.phase === 'night') {
+ if (S.phase === 'night' || (S.phase === 'open' && S.minute < hours().open * 60 - 10)) {
   const isAlert = S.nightAlert15 > 0;
   np.className = isAlert ? 'alert' : '';
   np.textContent = isAlert ? '🚨 Kejadian malam! Kecepatan melambat sebentar…' : '⏩ Mode Malam Cepat · Menuju jam buka…';
@@ -4147,6 +4186,325 @@ for (const m of MENUS) {
 
 // Prompt custom cafe name for brand-new players right after boot!
 setTimeout(promptCafeName15, 650);
+
+
+// ============================================================================
+// v1.5.1: MULTI-VARIANT SKINS FOR EVERY CUSTOMER TYPE + REALISTIC CROWD WEIGHTS
+// ============================================================================
+
+// Rebalance addNPC: everyday crowd (Mahasiswa, Pekerja, Warga, Ojol, Pelari) dominates naturally,
+// while eccentric Influencers & VIPs appear rarely (max 1-2 eccentric influencers at once unless viral!)
+addNPC = function() {
+ scanCommunityUnlocks();
+ const activeInfluencers = S.npcs.filter(x => circleOf(x.type) === 'influencer').length;
+ const maxInf = isViral15() ? 3 : 1;
+ let pool = TYPES.filter((t, idx) => {
+  const k = circleOf(idx);
+  if (!isCircleUnlocked(k)) return false;
+  if (k === 'influencer' && activeInfluencers >= maxInf) return false;
+  if (t.wifi && !S.wifi && Math.random() >= .2) return false;
+  return true;
+ });
+ if (!pool.length) pool = TYPES.slice(0, 4);
+
+ const baseWeights = {
+  campus: 4.2, kantor: 4.0, warga: 3.6, driver: 2.8, lari: 2.4,
+  digital: 2.1, gowes: 1.7, musisi: 1.5, kreatif: 1.5,
+  turis: 0.9, influencer: isViral15() ? 1.1 : 0.32, eksekutif: 0.85, qgrader: 0.75, sultan: 0.45
+ };
+ const weights = pool.map(t => {
+  const idx = TYPES.indexOf(t), k = circleOf(idx);
+  let w = (baseWeights[k] || 1.5) + (loyalty(k).xp / 140);
+  if (S.level <= 3 && ['campus', 'kantor', 'warga', 'driver'].includes(k)) w *= 1.45;
+  if (S.circleAd?.id === k && S.circleAd.end >= S.day) w += 2.5;
+  if (k === 'lari' && S.minute < 640) w += 1.0;
+  if (k === 'kantor' && S.minute >= 480 && S.minute <= 870) w += 1.1;
+  return w;
+ });
+ let r = Math.random() * weights.reduce((a, b) => a + b, 0);
+ const chosen = pool.find((t, i) => (r -= weights[i]) <= 0) || pool.at(-1);
+ const type = Math.max(0, TYPES.indexOf(chosen)), t = TYPES[type] || TYPES[0], m = activeMenu(t);
+ const k = circleOf(type);
+ const n = {
+  id: S.serial++, type, group: k, x: 10, y: 274, state: 'toQueue', path: [], seat: null,
+  wait: 0, timer: 0, menu: m?.id || null, qty: 1, tip: 0, bubble: '', bubbleTime: 0,
+  variant: Math.floor(rnd(0, 5)), step: 0
+ };
+ n.who = ({1:'Bang Ojan',2:'Pak Rudi',3:'Mbak Tika',4:'Mas Vino',6:'Yayan',7:'Bang Ojan',8:'Mbak Tika',9:'Mas Vino',10:'Bu Ratna',11:'Pak Rudi',12:'Yayan'})[type] || pick(['Agnes','Cindy','Elia','Widuri','Kak Anin','Febiola','Raka','Bimo','Dina','Rendi']);
+ if (type === 11) n.who = 'Pak Rudi';
+ visitorIdentity(n);
+ S.npcs.push(n); S.visitors++;
+ if (!S.seen.includes(type)) S.seen.push(type);
+ path(n, [[78, 274], [89, 250], [126, 250], [126, 185]], 'toQueue');
+ if (Math.random() < .28) { n.bubble = pick(t.say); n.bubbleTime = 4; }
+};
+
+// Multi-variant procedural costume renderer (5 distinct looks per customer community!)
+const SKIN_TONES_15 = ['#f2c59c', '#e6b186', '#d89b6e', '#f5cfa8', '#cc8e63'];
+const HAIR_TONES_15 = ['#2b211d', '#47342b', '#1c1917', '#5c4033', '#362c28'];
+const COSTUME_VARIANTS_15 = {
+ campus: [
+  {shirt:'#4b7ca3', pants:'#334155', shoe:'#e2e8f0', acc:'#d97706', hairStyle:'short'},
+  {shirt:'#c25967', pants:'#1e293b', shoe:'#f8fafc', acc:'#3b82f6', hairStyle:'pony'},
+  {shirt:'#578c66', pants:'#475569', shoe:'#fde68a', acc:'#7c2d12', hairStyle:'bob'},
+  {shirt:'#7e649e', pants:'#334155', shoe:'#e2e8f0', acc:'#0f766e', hairStyle:'scarf'},
+  {shirt:'#d18b47', pants:'#292524', shoe:'#f1f5f9', acc:'#1d4ed8', hairStyle:'cap'}
+ ],
+ kantor: [
+  {shirt:'#e2eef8', pants:'#1e293b', shoe:'#271e1a', tie:'#dc2626', hairStyle:'short'},
+  {shirt:'#f8fafc', pants:'#27272a', shoe:'#1c1917', tie:'#1d4ed8', hairStyle:'bob'},
+  {shirt:'#ede9fe', pants:'#312e81', shoe:'#292524', tie:'#7c3aed', hairStyle:'scarf'},
+  {shirt:'#dcfce7', pants:'#1e3a3a', shoe:'#3f2314', tie:'#0f766e', hairStyle:'pony'},
+  {shirt:'#fef3c7', pants:'#3b2f2f', shoe:'#451a03', tie:'#b45309', hairStyle:'short'}
+ ],
+ warga: [
+  {shirt:'#9a6845', pants:'#4a3f35', shoe:'#6b5344', hat:'peci', hairStyle:'short'},
+  {shirt:'#3f7d6e', pants:'#374151', shoe:'#57534e', hat:'none', hairStyle:'scarf'},
+  {shirt:'#b85d4b', pants:'#292524', shoe:'#78350f', hat:'none', hairStyle:'bob'},
+  {shirt:'#64748b', pants:'#1e293b', shoe:'#44403c', hat:'peci', hairStyle:'grey'},
+  {shirt:'#a38246', pants:'#3f3f46', shoe:'#5c4033', hat:'none', hairStyle:'pony'}
+ ],
+ driver: [
+  {shirt:'#16a34a', stripe:'#fde047', helmet:'#15803d'},
+  {shirt:'#15803d', stripe:'#f8fafc', helmet:'#166534'},
+  {shirt:'#22c55e', stripe:'#fef08a', helmet:'#14532d'},
+  {shirt:'#f97316', stripe:'#ffffff', helmet:'#ea580c'},
+  {shirt:'#059669', stripe:'#fde047', helmet:'#047857'}
+ ],
+ lari: [
+  {shirt:'#22c55e', band:'#f43f5e', shoe:'#38bdf8', hairStyle:'short'},
+  {shirt:'#f97316', band:'#0ea5e9', shoe:'#fde047', hairStyle:'pony'},
+  {shirt:'#0ea5e9', band:'#facc15', shoe:'#f43f5e', hairStyle:'short'},
+  {shirt:'#ec4899', band:'#ffffff', shoe:'#22d3ee', hairStyle:'pony'},
+  {shirt:'#8b5cf6', band:'#bef264', shoe:'#f97316', hairStyle:'cap'}
+ ],
+ gowes: [
+  {shirt:'#0284c7', stripe:'#facc15', helmet:'#0ea5e9'},
+  {shirt:'#dc2626', stripe:'#ffffff', helmet:'#ef4444'},
+  {shirt:'#16a34a', stripe:'#bef264', helmet:'#22c55e'},
+  {shirt:'#7c3aed', stripe:'#f472b6', helmet:'#8b5cf6'},
+  {shirt:'#ea580c', stripe:'#fef08a', helmet:'#f97316'}
+ ],
+ digital: [
+  {shirt:'#6366f1', hp:'#38bdf8', hairStyle:'short'},
+  {shirt:'#0d9488', hp:'#f43f5e', hairStyle:'bob'},
+  {shirt:'#475569', hp:'#facc15', hairStyle:'pony'},
+  {shirt:'#9333ea', hp:'#22d3ee', hairStyle:'scarf'},
+  {shirt:'#be185d', hp:'#a3e635', hairStyle:'short'}
+ ],
+ musisi: [
+  {shirt:'#27272a', beanie:'#dc2626', guitar:'#991b1b'},
+  {shirt:'#1e3a5f', beanie:'#f59e0b', guitar:'#b45309'},
+  {shirt:'#3f2e3e', beanie:'#10b981', guitar:'#1e293b'},
+  {shirt:'#44403c', beanie:'#3b82f6', guitar:'#7c2d12'},
+  {shirt:'#18181b', beanie:'#ec4899', guitar:'#4c1d95'}
+ ],
+ kreatif: [
+  {shirt:'#d97706', scarf:'#be123c', beret:'#be123c'},
+  {shirt:'#0f766e', scarf:'#f59e0b', beret:'#115e59'},
+  {shirt:'#7e22ce', scarf:'#38bdf8', beret:'#581c87'},
+  {shirt:'#be185d', scarf:'#fef08a', beret:'#831843'},
+  {shirt:'#334155', scarf:'#f97316', beret:'#1e293b'}
+ ],
+ turis: [
+  {shirt:'#f97316', pack:'#15803d', hat:'#e7c995'},
+  {shirt:'#06b6d4', pack:'#1d4ed8', hat:'#fde68a'},
+  {shirt:'#ec4899', pack:'#7e22ce', hat:'#d4af72'},
+  {shirt:'#84cc16', pack:'#c2410c', hat:'#e7c995'},
+  {shirt:'#eab308', pack:'#0f766e', hat:'#f3e8c8'}
+ ],
+ influencer: [
+  // 5 TOTALLY DISTINCT ECCENTRIC INFLUENCER LOOKS!
+  {shirt:'#ec4899', trim1:'#22d3ee', trim2:'#fde047', hair:'#ff2e97', hi1:'#22d3ee', hi2:'#fde047', prop:'ring', aura:'rgba(236,72,153,0.30)'},
+  {shirt:'#7c3aed', trim1:'#a3e635', trim2:'#f472b6', hair:'#a855f7', hi1:'#bef264', hi2:'#38bdf8', prop:'gimbal', aura:'rgba(168,85,247,0.30)'},
+  {shirt:'#ef4444', trim1:'#fef08a', trim2:'#111827', hair:'#fef08a', hi1:'#f97316', hi2:'#ffffff', prop:'ring', aura:'rgba(249,115,22,0.30)'},
+  {shirt:'#06b6d4', trim1:'#f43f5e', trim2:'#fef08a', hair:'#2dd4bf', hi1:'#f472b6', hi2:'#fef08a', prop:'gimbal', aura:'rgba(6,182,212,0.30)'},
+  {shirt:'#f8fafc', trim1:'#f59e0b', trim2:'#ec4899', hair:'#fb7185', hi1:'#fde047', hi2:'#c084fc', prop:'ring', aura:'rgba(251,191,36,0.32)'}
+ ],
+ eksekutif: [
+  {shirt:'#1e293b', tie:'#b91c1c', hairStyle:'short'},
+  {shirt:'#27272a', tie:'#eab308', hairStyle:'bob'},
+  {shirt:'#1e3a5f', tie:'#0284c7', hairStyle:'short'},
+  {shirt:'#3f2314', tie:'#d97706', hairStyle:'scarf'},
+  {shirt:'#312e81', tie:'#e11d48', hairStyle:'grey'}
+ ],
+ qgrader: [
+  {shirt:'#5c4033', apron:'#92400e', cap:'#451a03'},
+  {shirt:'#3f4d3b', apron:'#78350f', cap:'#292524'},
+  {shirt:'#475569', apron:'#57534e', cap:'#1e293b'},
+  {shirt:'#6b4423', apron:'#3f2314', cap:'#451a03'},
+  {shirt:'#3b3a36', apron:'#a16207', cap:'#27272a'}
+ ],
+ sultan: [
+  {shirt:'#b45309', trim:'#facc15', pants:'#292014'},
+  {shirt:'#065f46', trim:'#fde047', pants:'#0f172a'},
+  {shirt:'#7f1d1d', trim:'#fbbf24', pants:'#1c1917'},
+  {shirt:'#1e1b4b', trim:'#facc15', pants:'#09090b'},
+  {shirt:'#854d0e', trim:'#fef08a', pants:'#27272a'}
+ ]
+};
+
+sprite = function(g, x, y, scale, profile, step = 0, seated = false, costume = null, variant = 0) {
+ if (!costume || profile[3] || profile[4]) {
+  return spriteBase14(g, x, y, scale, profile, step, seated);
+ }
+ const vList = COSTUME_VARIANTS_15[costume] || COSTUME_VARIANTS_15.warga;
+ const v = vList[Math.abs(variant || 0) % vList.length];
+ const skin = SKIN_TONES_15[Math.abs(variant || 0) % SKIN_TONES_15.length];
+ const baseHair = v.hair || (v.hairStyle === 'grey' ? '#898478' : HAIR_TONES_15[Math.abs((variant || 0) + 1) % HAIR_TONES_15.length]);
+ const hStyle = v.hairStyle || profile[1] || 'short';
+ const stride = seated ? 0 : Math.sin(step) * .9;
+ const tAnim = performance.now() * 0.004;
+
+ g.save(); g.translate(x, y); g.scale(scale, scale);
+ function oval(ax, ay, rw, rh, col) { g.fillStyle = col; g.beginPath(); g.ellipse(ax, ay, rw, rh, 0, 0, Math.PI * 2); g.fill(); }
+ function patch(pts, col) { g.fillStyle = col; g.beginPath(); pts.forEach(([a, b], i) => i ? g.lineTo(a, b) : g.moveTo(a, b)); g.closePath(); g.fill(); }
+
+ // Ground shadow / subtle aura
+ if (costume === 'sultan') oval(0, 0, 6.0, 2.0, 'rgba(250,204,21,0.34)');
+ else if (costume === 'influencer') oval(0, 0, 5.8, 1.9, v.aura || 'rgba(236,72,153,0.3)');
+ else oval(0, 0, 4.8, 1.3, '#41524a42');
+
+ const pants = v.pants || (costume === 'lari' || costume === 'gowes' ? '#1e293b' : '#354553');
+ const shoe = v.shoe || '#3b3532';
+ const shirt = v.shirt || profile[2] || '#5687a8';
+
+ // Backpacks / Guitar behind torso
+ if (costume === 'campus') patch([[-3.9, -9.2], [-2.1, -9.2], [-2.1, -4.4], [-4.1, -4.6]], v.acc || '#d97706');
+ else if (costume === 'turis') { patch([[-4.6, -10.4], [-2.0, -10.4], [-2.0, -3.8], [-4.8, -4.1]], v.pack || '#15803d'); g.fillStyle = '#fbbf24'; g.fillRect(-4.5, -9.6, 2.2, 1.0); }
+ else if (costume === 'musisi') { patch([[-4.5, -13.5], [-3.5, -13.8], [-1.5, -4.2], [-3.8, -4.0]], v.guitar || '#991b1b'); g.fillStyle = '#fde68a'; g.fillRect(-4.4, -13.8, 1.1, 2.2); }
+
+ // Legs & Shoes
+ const shortLeg = (costume === 'lari' || costume === 'gowes' || costume === 'turis');
+ for (const d of [-1, 1]) {
+  if (shortLeg) { oval(d * 1.65, -3.2 + d * stride, 1.25, 1.5, pants); oval(d * 1.65, -1.6 + d * stride, 1.05, 1.4, skin); }
+  else oval(d * 1.65, -2.5 + d * stride, 1.25, 2.8, pants);
+  oval(d * 1.65 + .4, -.4 + d * stride, 1.65, .85, shoe);
+ }
+
+ // Torso
+ patch([[-2.7, -9], [2, -9.5], [3.3, -7], [3, -3.3], [-2.7, -3.2], [-3.4, -6]], shirt);
+
+ // Outfit Details
+ if (costume === 'driver') {
+  g.fillStyle = v.stripe || '#fde047'; g.fillRect(-2.6, -6.5, 5.4, 1.0);
+  g.fillStyle = '#111827'; g.fillRect(-2.2, -9.2, 4.4, 1.1);
+ } else if (costume === 'lari') {
+  g.fillStyle = '#ffffff'; g.fillRect(-1.4, -7.8, 3.0, 2.2);
+  g.fillStyle = shirt; g.fillRect(-0.9, -7.2, 2.0, 0.5);
+ } else if (costume === 'kantor') {
+  patch([[.1, -9.1], [.8, -9.1], [1.0, -5.2], [.4, -4.4], [-.1, -5.2]], v.tie || '#dc2626');
+  g.fillStyle = '#38bdf8'; g.fillRect(-1.6, -6.8, 1.1, 1.4);
+ } else if (costume === 'gowes') {
+  g.fillStyle = v.stripe || '#facc15'; g.fillRect(-2.8, -7.6, 5.7, 1.1);
+  g.fillStyle = '#ffffff'; g.fillRect(-2.7, -6.2, 5.5, .7);
+ } else if (costume === 'eksekutif') {
+  patch([[-.9, -9.3], [1.6, -9.3], [.4, -5.8]], '#f8fafc');
+  patch([[.1, -9.1], [.7, -9.1], [.8, -6.2], [.4, -5.6], [0, -6.2]], v.tie || '#b91c1c');
+ } else if (costume === 'sultan') {
+  g.fillStyle = v.trim || '#facc15'; g.fillRect(-2.7, -8.8, 5.4, .7); g.fillRect(-2.6, -4.2, 5.2, .7);
+  patch([[-.4, -8.8], [1.0, -8.8], [1.0, -3.5], [-.4, -3.5]], v.trim || '#fde047');
+ } else if (costume === 'influencer') {
+  g.fillStyle = v.trim1 || '#22d3ee'; g.fillRect(-2.7, -8.8, 1.3, 5.2);
+  g.fillStyle = v.trim2 || '#fde047'; g.fillRect(1.5, -8.9, 1.3, 5.2);
+ } else if (costume === 'turis') {
+  oval(-1.3, -7.5, .7, .7, '#fef08a'); oval(1.3, -5.4, .7, .7, '#bef264'); oval(-1.0, -4.8, .6, .6, '#ffffff');
+  g.fillStyle = '#1e293b'; g.fillRect(-.5, -6.7, 2.0, 1.4); oval(.5, -6.0, .45, .45, '#94a3b8');
+ } else if (costume === 'qgrader') {
+  patch([[-2.0, -8.2], [2.1, -8.2], [2.3, -3.4], [-2.1, -3.4]], v.apron || '#92400e');
+  g.fillStyle = '#fef3c7'; g.fillRect(-.8, -6.4, 1.7, 1.2);
+ } else if (costume === 'kreatif') {
+  patch([[-2.6, -9.2], [2.2, -9.2], [2.6, -7.2], [0.8, -5.2], [-.6, -5.8], [-2.2, -7.8]], v.scarf || '#be123c');
+ } else if (costume === 'musisi') {
+  g.fillStyle = '#f8fafc'; g.fillRect(-.7, -8.9, 1.8, 5.1);
+ }
+
+ // Arms & Props
+ oval(-3, -6, 1, 1.9, costume === 'lari' || costume === 'turis' ? skin : shirt);
+ oval(3, -6.4, 1, 1.7, skin);
+ if (costume === 'kantor' || costume === 'eksekutif') {
+  g.fillStyle = costume === 'eksekutif' ? '#3f2314' : '#523a28'; g.fillRect(2.6, -5.2, 3.2, 2.4);
+  g.fillStyle = '#fbbf24'; g.fillRect(3.8, -5.6, .9, .5);
+ } else if (costume === 'digital') {
+  g.fillStyle = '#1e293b'; g.fillRect(2.4, -5.5, 3.0, 2.4);
+  g.fillStyle = v.hp || '#38bdf8'; g.fillRect(3.2, -4.8, 1.4, .9);
+ } else if (costume === 'influencer') {
+  g.strokeStyle = '#e2e8f0'; g.lineWidth = .7;
+  g.beginPath(); g.moveTo(3.2, -6.5); g.lineTo(6.2, -12.6); g.stroke();
+  if (v.prop === 'gimbal') {
+   g.fillStyle = '#1e293b'; g.fillRect(5.2, -14.2, 2.2, 1.8);
+   g.fillStyle = '#f43f5e'; g.fillRect(6.5, -13.8, .6, .6);
+  } else {
+   g.strokeStyle = '#fef08a'; g.lineWidth = 1.2; g.beginPath(); g.arc(6.4, -13.4, 1.5, 0, Math.PI * 2); g.stroke();
+  }
+ }
+
+ // Hair / Hijab & Face
+ if (hStyle === 'pony' && !['driver', 'gowes', 'turis'].includes(costume)) oval(-3.9, -10.7, 1.8, 3.1, baseHair);
+ oval(0, -11.7, 3.85, 4.25, hStyle === 'scarf' ? shirt : baseHair);
+ oval(.65, -11.4, 2.8, 3.15, skin);
+ if (hStyle === 'scarf' && !['driver', 'gowes', 'influencer'].includes(costume)) {
+  patch([[-3.5, -13], [-1.5, -14], [1.5, -14], [-.8, -12], [-1.7, -10], [1, -8], [3, -8.6], [2, -6], [-3.6, -7.4]], shirt);
+ } else {
+  patch([[-3.5, -12.5], [-2.4, -15.6], [1, -16], [3.5, -14.5], [3.6, -13.4], [1, -13.7], [-.5, -12.4], [-1.3, -13], [-2.2, -11.4]], baseHair);
+  if (hStyle === 'bob') oval(-2.9, -10.8, 1.2, 2.4, baseHair);
+ }
+
+ // Headgear
+ if (costume === 'driver') {
+  oval(0, -13.4, 4.2, 2.9, v.helmet || '#15803d');
+  g.fillStyle = '#0f172a'; g.fillRect(.4, -13.3, 3.5, 1.5);
+  g.fillStyle = v.stripe || '#fde047'; g.fillRect(-3.6, -13.5, 7.2, .5);
+ } else if (costume === 'lari') {
+  g.fillStyle = v.band || '#f43f5e'; g.fillRect(-3.7, -14.1, 7.3, 1.1);
+ } else if (costume === 'gowes') {
+  patch([[-4.2, -13.5], [-2.2, -16.4], [2.4, -16.2], [4.6, -13.4], [1.5, -13.1], [-3.6, -13.1]], v.helmet || '#0ea5e9');
+  g.fillStyle = v.stripe || '#facc15'; g.fillRect(-2.4, -15.3, 4.6, .6);
+  g.fillStyle = '#111827'; g.fillRect(-.2, -12.4, 3.6, 1.1);
+ } else if (costume === 'digital') {
+  g.strokeStyle = '#0f172a'; g.lineWidth = 1.0; g.beginPath(); g.arc(0, -12.2, 4.1, Math.PI * 1.1, Math.PI * 1.9); g.stroke();
+  oval(-3.6, -11.8, 1.1, 1.6, v.hp || '#38bdf8'); oval(3.3, -11.8, .9, 1.4, v.hp || '#38bdf8');
+ } else if (costume === 'musisi') {
+  oval(-.2, -14.8, 3.9, 2.0, v.beanie || '#dc2626');
+ } else if (costume === 'kreatif') {
+  oval(-.6, -15.2, 4.4, 1.6, v.beret || '#be123c'); oval(-.6, -16.6, .7, .5, v.beret || '#be123c');
+ } else if (costume === 'turis') {
+  oval(0, -14.3, 5.4, 1.2, v.hat || '#e7c995'); oval(0, -15.4, 3.4, 1.5, '#d4af72');
+  g.fillStyle = shirt; g.fillRect(-3.3, -14.7, 6.6, .6);
+ } else if (costume === 'qgrader') {
+  oval(-.2, -14.8, 4.0, 1.6, v.cap || '#451a03'); oval(2.2, -14.1, 2.6, .55, '#291002');
+ } else if (costume === 'warga' && v.hat === 'peci') {
+  g.fillStyle = '#1c1917'; g.fillRect(-3.1, -16.0, 6.2, 2.3);
+ } else if (hStyle === 'cap') {
+  oval(0, -14.6, 3.8, 1.9, shirt); oval(2, -14, 3, .65, '#354b49');
+ } else if (costume === 'influencer') {
+  oval(-2.8, -14.2, 2.0, 2.2, v.hi1 || '#22d3ee');
+  oval(2.2, -15.0, 1.7, 1.5, v.hi2 || '#fde047');
+  g.fillStyle = '#0f172a'; g.fillRect(-.6, -12.7, 2.1, 1.5); g.fillRect(1.8, -12.7, 2.0, 1.5);
+  g.strokeStyle = v.trim2 || '#fde047'; g.lineWidth = .45; g.strokeRect(-.6, -12.7, 2.1, 1.5); g.strokeRect(1.8, -12.7, 2.0, 1.5);
+  const spY = Math.sin(tAnim * 2 + (variant || 0)) * 1.4;
+  g.fillStyle = '#fef08a'; g.fillRect(-5.2, -14.5 + spY, 1.1, 1.1); g.fillRect(5.0, -9.5 - spY, 1.0, 1.0);
+ } else if (costume === 'sultan') {
+  g.fillStyle = '#09090b'; g.fillRect(-.4, -12.5, 1.9, 1.3); g.fillRect(1.7, -12.5, 1.8, 1.3);
+  g.strokeStyle = '#facc15'; g.lineWidth = .4; g.strokeRect(-.4, -12.5, 1.9, 1.3); g.strokeRect(1.7, -12.5, 1.8, 1.3);
+ }
+
+ if (!['driver', 'gowes', 'influencer', 'sultan'].includes(costume)) {
+  oval(.3, -11.7, .42, .62, '#3d302f'); oval(2.5, -11.9, .36, .58, '#3d302f');
+ }
+ oval(1.7, -9.8, .62, .29, '#ad735d');
+ g.restore();
+};
+
+// Pass n.variant (or n.id % 5) into human() and renderBox() so every single guest gets a varied skin!
+renderBox = function(o) {
+ if (o.actor && o.costume) {
+  let [a, b] = project(o.x, o.y, o.z);
+  sprite(ctx, a, b, .93, o.actor, o.step, o.seated, o.costume, o.variant || 0);
+  return;
+ }
+ renderBoxBefore14(o);
+};
 
 // Sanitize any saved NPCs from older/newer versions before bootIdle runs
 if (Array.isArray(S.npcs)) { S.npcs.forEach(n => { if (!TYPES[n.type]) n.type = 0; }); }
