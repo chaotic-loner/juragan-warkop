@@ -1,10 +1,8 @@
 {
-  "version": "1.8",
+  "version": "1.9",
   "changelog": [
-    "Notifikasi Tutup Hari & banner kini berada di belakang modal panel (tidak menutupi menu yang sedang dibuka)",
-    "Pramusaji membersihkan jauh lebih cepat + jabatan baru Petugas Kebersihan (OB) khusus jaga kebersihan otomatis",
-    "Hadiah Trofi diubah menjadi uang tunai (Rp) agar Diamond tetap bernilai",
-    "Hadiah naik level disetel tetap +5 Diamond + bonus uang tunai",
-    "Tata letak responsif HP & desktop diperbaiki total dengan penumpukan HUD dinamis (bebas tumpang tindih)"
+    "UI HP bebas geser (zero-swipe): bar manajemen bawah jadi grid 5×2 kompak sehingga seluruh 10 menu langsung terlihat",
+    "Toolbar atas di HP otomatis wrap 2 baris rapi (Jam, Reputasi, Mutu, Bersih & tombol speed semua langsung terlihat tanpa digeser)",
+    "Tampilan desktop tetap 100% dipertahankan seperti sebelumnya"
   ]
 }
