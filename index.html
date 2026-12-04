@@ -529,6 +529,37 @@ dialog.notice13,dialog.notes12,dialog#ownerDialog{z-index:200!important}
   }
 }
 </style>
+<style id="jw-v19-toolbar-1row">
+/* === v1.9.5 STRICT SINGLE-ROW MOBILE TOOLBAR (NEVER WRAPS TO 2 ROWS!) === */
+@media(max-width:760px){
+  #app>.toolbar{
+    flex-wrap:nowrap!important;
+    overflow:hidden!important;
+    justify-content:space-between!important;
+    align-items:center!important;
+    gap:3px!important;
+    padding:4px 7px!important;
+    min-height:32px!important;
+  }
+  /* Hide changelog newspaper icon on narrow mobile to keep 1 crisp row */
+  #app>.toolbar>button[title="Apa yang baru?"]{display:none!important}
+  #app>.toolbar .clock{gap:2px!important;margin:0!important;flex:0 0 auto!important}
+  #app>.toolbar .clock #clock{font-size:11px!important;font-variant-numeric:tabular-nums!important}
+  #app>.toolbar .speeds{gap:3px!important;flex:0 0 auto!important}
+  #app>.toolbar .ratingchip,#app>.toolbar .hudchip17{
+    padding:2px 5px!important;
+    font-size:9.5px!important;
+    gap:2px!important;
+    flex:0 0 auto!important;
+  }
+  #app>.toolbar .speeds button{
+    padding:2px 5px!important;
+    min-height:24px!important;
+    font-size:10px!important;
+  }
+  #speedCycle19{min-width:36px!important;padding:2px 5px!important}
+}
+</style>
 </head><body><script>window.presentJW=(heading,message,choices)=>new Promise(resolve=>{const d=document.createElement('dialog');d.className='notice13';const h=document.createElement('h3'),p=document.createElement('p');h.textContent=heading;p.textContent=message;d.append(h,p);let answer=false;for(const [label,value] of choices){const b=document.createElement('button');b.textContent=label;b.onclick=()=>{answer=value;d.close()};d.append(b)}d.onclose=()=>{d.remove();resolve(answer)};document.body.append(d);d.showModal()});
 window.askJW=msg=>window.presentJW('Konfirmasi kedai',msg,[['Batal',false],['Lanjutkan',true]]);
 window.messageJW=msg=>window.presentJW('Pemberitahuan',msg,[['Mengerti',true]]);
