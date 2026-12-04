@@ -5958,6 +5958,28 @@ buy = function(a) {
  };
 })();
 
+
+// === v2.0.2: CLEAN LAINNYA PANEL (ZERO DUPLICATES OF MAIN-SCREEN MENUS!) ===
+morePanel = function() {
+ const onlyExtras = [
+  ['brand', '🎨 Merek & Nama Kedai'],
+  ['settings', '⚙ Opsi & Jam Buka']
+ ];
+ return '<div class="moregrid">'
+  + onlyExtras.map(([id, name]) => btn('goto:' + id, name)).join('')
+  + '<button class="secondary" data-notes20="1">📰 Apa yang Baru?</button>'
+  + '</div>'
+  + ($('jw-account')
+   ? '<h3>Akun Google</h3><p id="accountcopy"></p><div class="moregrid">'
+     + [['save', '☁ Simpan'], ['backup', '⤓ Cadangan'], ['logout', '↪ Keluar']].map(([k, name]) => btn('account:' + k, name)).join('')
+     + (document.getElementById('ownerAccess')?.hidden === false ? btn('account:admin', '🛠 Admin Diamond') : '')
+     + '</div>'
+   : '');
+};
+document.addEventListener('click', e => {
+ if (e.target.closest('[data-notes20]')) { closePanel(true); releaseNotes(true); }
+});
+
 // Sanitize any saved NPCs from older/newer versions before bootIdle runs
 if (Array.isArray(S.npcs)) { S.npcs.forEach(n => { if (!TYPES[n.type]) n.type = 0; }); }
 // Boot island, idle catchup, HUD & release notes now that all v1.4 types/assets are registered!
