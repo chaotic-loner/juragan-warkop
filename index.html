@@ -618,7 +618,7 @@ button,[role="button"],.dockbtn,.quick12 button,.hudchip17,.ratingchip{
   user-select:none!important;
   -webkit-user-select:none!important;
 }
-button:active,.dockbtn:active,.quick12 button:active{transform:scale(0.95)!important;transition:transform .05s!important}
+button:active,.dockbtn:active,.quick12 button:active{filter:brightness(0.92)!important}
 </style>
 <style id="jw-v21-css">
 /* === v2.1 NETWORK STATUS INDICATOR (CORNER PILL) === */
@@ -6418,6 +6418,63 @@ empireChecks = function(u) {
  }
  return out;
 };
+
+
+// ============================================================================
+// v2.2.1: 100% RELIABLE FAST-TAP FOR MOBILE & DESKTOP + SAFE openPanel GUARD
+// Fixes missed taps where :active animation shows but browser drops `click`!
+// ============================================================================
+(function initRockSolidTap221() {
+ // 1) Safe openPanel wrapper: never silently fail to open a panel!
+ const openPrev221 = openPanel;
+ openPanel = function(k) {
+  awayMode = false;
+  try {
+   openPrev221(k);
+  } catch (err) {
+   console.error('[openPanel error]', k, err);
+   panel = k;
+   $('shade').classList.add('show');
+   toast('Gagal memuat sebagian panel (' + (err.message || err) + ')');
+  }
+ };
+
+ // 2) Fast-tap pointerup guarantor for all buttons (tolerant up to 24px thumb wiggle!)
+ let downBtn = null, downX = 0, downY = 0, downAt = 0, synthTarget = null, synthAt = 0;
+ document.addEventListener('pointerdown', e => {
+  const b = e.target.closest('button,[role="button"],#app>header .brand,#jw-ps5-trophy,#jw-dayclose-toast');
+  if (!b || b.disabled) { downBtn = null; return; }
+  downBtn = b; downX = e.clientX; downY = e.clientY; downAt = performance.now();
+ }, { passive: true, capture: true });
+
+ document.addEventListener('pointerup', e => {
+  if (!downBtn) return;
+  const b = downBtn;
+  const dx = Math.abs(e.clientX - downX), dy = Math.abs(e.clientY - downY), dt = performance.now() - downAt;
+  downBtn = null;
+  if (b.disabled || dt > 600 || dx > 24 || dy > 24) return;
+  // Wait 35ms: if native click did NOT fire (dropped by mobile browser!), trigger click immediately!
+  let nativeFired = false;
+  const markNative = () => { nativeFired = true; };
+  b.addEventListener('click', markNative, { once: true, capture: true });
+  setTimeout(() => {
+   b.removeEventListener('click', markNative, { capture: true });
+   if (!nativeFired && b.isConnected && !b.disabled) {
+    synthTarget = b; synthAt = performance.now();
+    b.click();
+   }
+  }, 35);
+ }, { passive: true, capture: true });
+
+ // Prevent accidental double-fire if a delayed native click arrives right after synthetic click
+ document.addEventListener('click', e => {
+  if (synthTarget && e.isTrusted && performance.now() - synthAt < 280 && (e.target === synthTarget || synthTarget.contains(e.target))) {
+   e.stopImmediatePropagation();
+   e.preventDefault();
+   synthTarget = null;
+  }
+ }, true);
+})();
 
 // Sanitize any saved NPCs from older/newer versions before bootIdle runs
 if (Array.isArray(S.npcs)) { S.npcs.forEach(n => { if (!TYPES[n.type]) n.type = 0; }); }
