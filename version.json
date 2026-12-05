@@ -1,13 +1,12 @@
 {
-  "version": "3.3",
+  "version": "3.4",
   "changelog": [
-    "Toggle lipat (accordion) untuk Perabot & Perlengkapan di Misi serta Katalog Komunitas & Mention Terbaru di Sosmed",
-    "Desain baru Sosmed bergaya antarmuka Instagram lengkap dengan Edit Bio custom & tombol Bio Acak",
-    "Ringkasan kas HUD (100jt, 1,5M, 2,3T) dengan detail penuh di Keuangan + perbaikan kejelasan teks Sisa Kas di Misi",
-    "Warna emosi & keuangan konsisten: Pengeluaran merah (termasuk tombol Pecat), Pemasukan hijau, serta hasil Kabar (hijau/merah/netral)",
-    "Kabar urgent/penting otomatis diprioritaskan di paling atas; Rekrut Aspri kini punya 3 opsi (7 Hari, 14 Hari, Permanen Diamond) & terkunci saat kontrak aktif",
-    "Area sekitar kafe dibersihkan dari gedung & kavling agar kafe bebas melebar + Dapur & WC Tamu benar-benar membesar tiap renovasi",
-    "Fitur Cerita Pengunjung, Jenjang Karier & Mentoring dihapus; Rekomendasi Personalia (HRD) kini punya tombol aksi cepat untuk tim",
-    "Syarat QRIS aktif sejak Level 2, popup Iklan & Promosi tetap terbuka setelah belanja, & harga iklan disesuaikan realistis hingga Iklan TV Nasional Rp2,5M"
+    "Indikator pekerja pembangunan kini tampil sebagai '3/3 tersedia' + dropdown toggle di HUD untuk melihat & mempercepat proyek aktif",
+    "Perbaikan bug tombol 'Buka bulan berikutnya' pada Tutup Buku agar selalu merespons 100%",
+    "Warna pengeluaran merah & pemasukan hijau diterapkan konsisten pada seluruh kartu Kavling",
+    "Menu Kawasan diganti menjadi Kopi Keliling (berevolusi dari Sepeda Kopi -> Motor -> Van -> Kios Mini -> Cabang Kecil Permanen)",
+    "Sistem Kontrak dirombak menjadi penawaran paket otomatis dengan batas waktu + toggle Auto-Terima khusus Manajer Operasional",
+    "Sistem Mood Staf baru (dipengaruhi jam operasional & bonus, memengaruhi kecepatan kerja) + aksi penyegaran dari Head Barista saat mood < 70%",
+    "Jarak meja & perabot dalam kafe diperlega dan seluruh rumah/kios/pohon di dalam blok jalan sekitar kafe dibersihkan agar kafe bebas melebar"
   ]
 }
