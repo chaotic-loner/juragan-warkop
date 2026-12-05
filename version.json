@@ -1,13 +1,13 @@
 {
-  "version": "3.2",
+  "version": "3.3",
   "changelog": [
-    "Biaya Bonus, Liburan & Pelatihan Tim kini menyesuaikan jumlah staf aktif (per orang × total kru)",
-    "Status Staff menggunakan toggle/accordion per jabatan (klik judul jabatan untuk membuka daftar staf)",
-    "Tab Overview Staff diringkas menjadi Overview & jarak tombol Trofi dengan Pasang Peralatan Kedai dirapikan",
-    "Rekrut Aspri Outsourcing (7 hari Rp3jt / 14 hari Rp5,5jt) dipindah khusus ke Kabar Kedai & dibedakan dari Aspri Permanen di Toko",
-    "Event baru Admin Sosmed di Kabar Kedai: pilih taruhan endorse artis viral (bisa meledak positif atau kena backlash jalur jelek!)",
-    "Pengeluaran event & biaya promo/jamuan Katalog Pelanggan disesuaikan lebih realistis mengikuti level dan kas usaha",
-    "Naik level kini berhadiah Kas Usaha saja (tanpa Diamond) agar progres lebih seimbang",
-    "Batas beli meja & fasilitas diselaraskan ketat dengan level kedai agar syarat naik level tidak terpenuhi terlalu cepat"
+    "Toggle lipat (accordion) untuk Perabot & Perlengkapan di Misi serta Katalog Komunitas & Mention Terbaru di Sosmed",
+    "Desain baru Sosmed bergaya antarmuka Instagram lengkap dengan Edit Bio custom & tombol Bio Acak",
+    "Ringkasan kas HUD (100jt, 1,5M, 2,3T) dengan detail penuh di Keuangan + perbaikan kejelasan teks Sisa Kas di Misi",
+    "Warna emosi & keuangan konsisten: Pengeluaran merah (termasuk tombol Pecat), Pemasukan hijau, serta hasil Kabar (hijau/merah/netral)",
+    "Kabar urgent/penting otomatis diprioritaskan di paling atas; Rekrut Aspri kini punya 3 opsi (7 Hari, 14 Hari, Permanen Diamond) & terkunci saat kontrak aktif",
+    "Area sekitar kafe dibersihkan dari gedung & kavling agar kafe bebas melebar + Dapur & WC Tamu benar-benar membesar tiap renovasi",
+    "Fitur Cerita Pengunjung, Jenjang Karier & Mentoring dihapus; Rekomendasi Personalia (HRD) kini punya tombol aksi cepat untuk tim",
+    "Syarat QRIS aktif sejak Level 2, popup Iklan & Promosi tetap terbuka setelah belanja, & harga iklan disesuaikan realistis hingga Iklan TV Nasional Rp2,5M"
   ]
 }
