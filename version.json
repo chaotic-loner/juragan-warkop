@@ -1,11 +1,8 @@
 {
-  "version": "3.5",
+  "version": "3.6",
   "changelog": [
-    "Rebalance ekonomi F&B realistis standar UMK Indonesia (gaji Manajer Operasional Rp480rb/hr, HRD Rp320rb/hr, Barista Rp185rb/hr) seimbang dengan harga menu kafe & daya beli pelanggan",
-    "Tata letak Misi dirapikan (Challenge Era Aktif kini di bawah tombol Piala, Pasang Peralatan & Kontrak) dan istilah 'Ujian' diganti menjadi 'Challenge'",
-    "Target kas di Misi disederhanakan menjadi 'Posisi kas minimal' dengan angka bulat yang jelas",
-    "Perbaikan gaya tombol agar lebih membulat (tidak kotak kaku) dengan wrapping teks yang rapi di layar HP",
-    "Toggle pekerja pembangunan di HUD dibuat ringkas khusus informasi teks ('3/3 tersedia' + daftar proyek aktif) yang otomatis tertutup saat mengetuk area lain",
-    "Konflik pencurian tenant kini punya 3 opsi adil: Polisikan & Putus Kontrak, Balikin Sesuai Nilai & Maafkan, atau Wajib Balikin 2× Lipat"
+    "Klik indikator '✨ Mutu' di HUD kini membuka popup Panduan & Indikator Mutu lengkap dengan progress bar tiap faktor dan tombol pintas untuk menaikkannya",
+    "Rumus Mutu Produksi diseimbangkan agar bisa mencapai hingga 99% lewat sistem aktif (Reputasi, Peralatan Kebersihan, Pelatihan Tim, Mesin Espresso, Kebersihan Kedai & Kopi Keliling)",
+    "Perbaikan bug: penyelesaian pesanan di menu Kontrak kini otomatis mencatat Mutu Batch Terbaik, Kontrak Selesai & Unit Kontrak ke Challenge Era yang sedang aktif"
   ]
 }
