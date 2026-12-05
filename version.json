@@ -1,15 +1,12 @@
 {
-  "version": "3.0",
+  "version": "3.1",
   "changelog": [
-    "Kursi menghadap ke meja di kedua sisi (tidak lagi menghadap ke depan semua)",
-    "Tanggal dikotaki terpisah rapi dari jam + lencana 👑 Saudagar berjarak lega",
-    "Perbaikan tombol × pada banner Kafe Viral dan dropdown Keluarga Resep",
-    "Piala berbeda warna per tingkat (Perunggu, Perak, Emas, Platinum) + visual Rak Piala di Prestasi",
-    "Jabatan baru Personalia (HRD), sistem Turnover Staf (bar Loyalitas & Skill + Pesangon PHK)",
-    "5 variasi Pelatihan Massal (Skill) & 5 variasi Bonus/Liburan Tim (Loyalitas)",
-    "Drama tenant nakal beragam (nyolong kas, tambang kripto, kabur tengah malam, spanduk) sesuai loyalitas kemitraan",
-    "Pekerja Pembangunan (maks 3 slot, bisa tambah dengan Diamond)",
-    "Navigasi tombol Kembali (←) & Tutup (×) di semua panel + sub-tab rapi di Tenant/Kavling & Struktur Tim",
-    "Avatar kocak untuk setiap Endorser + kotak Ujian Aktif & CCTV sejajar perabot di Misi/Bangun"
+    "Perbaikan rekrut Personalia (HRD) & Petugas Kebersihan + desain ulang menu Tim (Overview Staff dengan bar, Rekrut Staff, Status Staff per kotak jabatan + avatar wajah + kotak gelap jabatan kosong)",
+    "Harga fasilitas realistis (TV Rp1,45jt, AC Rp2,8jt, Espresso Rp4,5jt, CCTV Rp650rb) & upgrade lebih terjangkau + syarat upgrade fasilitas saat naik level",
+    "Pekerja pembangunan default 3 orang + indikator pekerja di layar + popup 3 opsi saat semua pekerja sibuk",
+    "Badge angka notifikasi di tombol Ulasan & tombol Misi (jumlah syarat yang belum selesai)",
+    "Piala absurd baru (Utang ke The Fed, Kedai Pilihan Galaksi) + hidden gem rahasia 100 juta followers",
+    "Dapur & WC membesar tiap renovasi, gambar Kartu Kedai berevolusi tiap level, & bangunan Coming Soon gelap di sekitar peta",
+    "Musik BGM Lo-Fi Kafe looping & SFX dipindah ke Lainnya -> Opsi -> Audio; Jam Buka hanya di Tim; Mulai Ulang menjaga Diamond & pembelian"
   ]
 }
