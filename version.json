@@ -1,12 +1,13 @@
 {
-  "version": "3.1",
+  "version": "3.2",
   "changelog": [
-    "Perbaikan rekrut Personalia (HRD) & Petugas Kebersihan + desain ulang menu Tim (Overview Staff dengan bar, Rekrut Staff, Status Staff per kotak jabatan + avatar wajah + kotak gelap jabatan kosong)",
-    "Harga fasilitas realistis (TV Rp1,45jt, AC Rp2,8jt, Espresso Rp4,5jt, CCTV Rp650rb) & upgrade lebih terjangkau + syarat upgrade fasilitas saat naik level",
-    "Pekerja pembangunan default 3 orang + indikator pekerja di layar + popup 3 opsi saat semua pekerja sibuk",
-    "Badge angka notifikasi di tombol Ulasan & tombol Misi (jumlah syarat yang belum selesai)",
-    "Piala absurd baru (Utang ke The Fed, Kedai Pilihan Galaksi) + hidden gem rahasia 100 juta followers",
-    "Dapur & WC membesar tiap renovasi, gambar Kartu Kedai berevolusi tiap level, & bangunan Coming Soon gelap di sekitar peta",
-    "Musik BGM Lo-Fi Kafe looping & SFX dipindah ke Lainnya -> Opsi -> Audio; Jam Buka hanya di Tim; Mulai Ulang menjaga Diamond & pembelian"
+    "Biaya Bonus, Liburan & Pelatihan Tim kini menyesuaikan jumlah staf aktif (per orang × total kru)",
+    "Status Staff menggunakan toggle/accordion per jabatan (klik judul jabatan untuk membuka daftar staf)",
+    "Tab Overview Staff diringkas menjadi Overview & jarak tombol Trofi dengan Pasang Peralatan Kedai dirapikan",
+    "Rekrut Aspri Outsourcing (7 hari Rp3jt / 14 hari Rp5,5jt) dipindah khusus ke Kabar Kedai & dibedakan dari Aspri Permanen di Toko",
+    "Event baru Admin Sosmed di Kabar Kedai: pilih taruhan endorse artis viral (bisa meledak positif atau kena backlash jalur jelek!)",
+    "Pengeluaran event & biaya promo/jamuan Katalog Pelanggan disesuaikan lebih realistis mengikuti level dan kas usaha",
+    "Naik level kini berhadiah Kas Usaha saja (tanpa Diamond) agar progres lebih seimbang",
+    "Batas beli meja & fasilitas diselaraskan ketat dengan level kedai agar syarat naik level tidak terpenuhi terlalu cepat"
   ]
 }

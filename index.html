@@ -716,10 +716,38 @@ button:active,.dockbtn:active,.quick12 button:active{filter:brightness(0.92)!imp
 .staff-ava31{width:42px;height:42px;border-radius:11px;flex:none;border:1.5px solid #cfc4a4;overflow:hidden;background:#f3ecd8}
 .staff-info31{flex:1;min-width:0}
 </style>
+<style id="jw-v32-css">
+/* === #4. TIGHTEN GAP BETWEEN TROFI & PASANG PERALATAN KEDAI IN MISI === */
+.build-actions31{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 8px!important}
+.build-actions31 button{flex:1 1 140px;margin:0!important}
+.trophy-tight32{margin:4px 0 6px!important}
+
+/* === #2. COLLAPSIBLE ROLE ACCORDION IN STATUS STAFF === */
+.role-head32{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;background:transparent!important;border:0!important;padding:2px 0!important;margin:0!important;color:inherit!important;font:inherit!important;text-align:left;cursor:pointer;min-height:32px!important;box-shadow:none!important}
+.role-head32 .chev32{font-size:13px;font-weight:900;opacity:.75;transition:transform .15s}
+.role-body32{margin-top:8px;border-top:1px dashed #e2d9be;padding-top:6px}
+.role-body32[hidden]{display:none!important}
+
+/* === #5 & #6. ASPRI OUTSOURCING & ADMIN SOSMED ENDORSE CARDS IN KABAR === */
+.aspri-box32{background:#f5f0e0;border:1.5px solid #d4c496;border-radius:13px;padding:10px 12px;margin:8px 0 10px}
+.aspri-opts32{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.aspri-opts32 button{flex:1 1 145px;margin:0!important}
+.endorse-news32{border:1.5px solid #c084fc!important;background:linear-gradient(180deg,#fdf7ff,#fffdf7)!important}
+.endorse-tip32{background:#f3e8ff;border:1px solid #d8b4fe;border-radius:9px;padding:7px 9px;font-size:11.5px;color:#4c1d95;margin:6px 0 8px}
+
+/* === FLOATING WORKER PILL (ZERO OVERLAP ON MOBILE & DESKTOP!) === */
+.workerpill32{position:fixed!important;right:12px!important;top:116px;z-index:28!important;display:inline-flex!important;align-items:center!important;gap:5px!important;padding:5px 11px!important;border-radius:999px!important;font-size:11.5px!important;font-weight:900!important;line-height:1.1!important;background:rgba(255,248,227,.95)!important;color:#1e4033!important;border:1.5px solid #d4b86a!important;box-shadow:0 4px 12px rgba(0,0,0,.18)!important;cursor:pointer;white-space:nowrap!important;min-height:28px!important;width:auto!important;margin:0!important}
+#app[data-theme=retro] .workerpill32{background:rgba(252,237,207,.96)!important;color:#5c281b!important;border-color:#c98653!important}
+#app[data-theme=neon] .workerpill32{background:rgba(24,20,54,.94)!important;color:#7dd3fc!important;border-color:#22d3ee!important;box-shadow:0 0 12px rgba(34,211,238,.28)!important}
+#app[data-theme=gold] .workerpill32{background:rgba(36,30,16,.95)!important;color:#fde047!important;border-color:#eab308!important}
+@media(max-width:760px){
+ .workerpill32{right:10px!important;padding:4px 9px!important;font-size:11px!important;min-height:26px!important}
+}
+</style>
 </head><body><script>window.presentJW=(heading,message,choices)=>new Promise(resolve=>{const d=document.createElement('dialog');d.className='notice13';const hero=document.createElement('div');hero.className='notice14-hero';const h=document.createElement('h3');h.textContent=heading;hero.append(h);const body=document.createElement('div');body.className='notice14-body';const p=document.createElement('p');p.textContent=message;const acts=document.createElement('div');acts.className='notice14-actions';let answer=false;choices.forEach(([label,value],idx)=>{const b=document.createElement('button');b.className=(idx===choices.length-1&&choices.length>1)||choices.length===1?'primary14':'secondary14';b.textContent=label;b.onclick=()=>{answer=value;d.close()};acts.append(b)});body.append(p,acts);d.append(hero,body);d.onclose=()=>{d.remove();resolve(answer)};document.body.append(d);d.showModal()});
 window.askJW=msg=>window.presentJW('Konfirmasi kedai',msg,[['Batal',false],['Lanjutkan',true]]);
 window.messageJW=msg=>window.presentJW('Pemberitahuan',msg,[['Mengerti',true]]);
-</script><div id="jw-gate"><div class="jw-card"><div style="font-size:52px">☕</div><small>CHAOTIC LONER STUDIO · EDISI NUSANTARA</small><h1>Juragan Warkop</h1><p id="jw-message" role="status">Memuat akun…</p><button id="jw-login" hidden>Masuk dengan Google</button><button id="jw-retry" hidden>Coba lagi</button><button id="jw-switch" hidden>Ganti akun</button><small>v3.1 · Diamond simulasi</small></div></div><div id="jw-account" hidden><b id="jw-user"></b><span id="jw-status" role="status">Cloud…</span><button id="jw-save">Simpan</button><button id="jw-backup">Cadangan</button><button id="ownerAccess" hidden>🛠 Admin Diamond</button><button id="jw-logout">Keluar</button><small>v3.1</small></div><aside id="jw-update" hidden><b id="jw-update-title"></b><p id="jw-update-notes"></p><button id="jw-update-now">↻ Simpan &amp; perbarui</button><button id="jw-update-later">Nanti</button></aside><aside id="jw-conflict" hidden><b>🔄 Sesi aktif di perangkat lain</b><p>Progres baru terdeteksi dari perangkat lain. Muat progres terbaru dari cloud, atau ambil alih sesi di perangkat ini.</p><button id="jw-conflict-reload">↻ Lanjutkan dari Cloud</button><button id="jw-conflict-takeover" style="background:#b45309">⚡ Ambil Alih di Sini</button><button id="jw-conflict-backup" style="background:#52665f">⤓ Cadangan</button></aside><dialog id="ownerDialog" aria-labelledby="ownerTitle"><small>AKUN PENGUJI</small><h2 id="ownerTitle">💎 Diamond tes</h2><p id="ownerBalance"></p><div class="moregrid"><button data-grant="1000">+1.000</button><button data-grant="10000">+10.000</button><button data-grant="100000">+100.000</button></div><p role="status" id="ownerResult"></p><button id="ownerFeedback">💌 Baca saran pemain</button><div id="ownerFeedbackRows" aria-live="polite"></div><button id="ownerClose">Kembali ke kedai</button></dialog><main id="app"><header><div class="brand"><div class="brandmark"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 13h16v9q0 5-8 5t-8-5zM22 15h3q5 0 3 5-1 2-6 2M4 28h23M11 9q-3-3 0-6M17 9q-3-3 0-6"/></svg></div><div><div class="eyebrow">Management · v3.1</div><strong>Juragan Warkop</strong></div></div><div class="money"><div class="money-top"><div class="money-cash"><small>KAS USAHA</small><b id="cash">Rp450.000</b></div><button id="gem" class="headgem" aria-label="Toko Diamond">💎 30</button></div><div class="money-sub"><span id="valuation13" class="asset13">🏦 Total aset Rp450.000</span><button class="budget" id="budget" aria-label="Buka rincian pengeluaran"></button></div></div></header><div class="toolbar"><div class="clock"><span id="day">Hari 1</span><b id="clock">08:00</b><small id="status">● BUKA</small></div><div class="speeds"><button id="pause" aria-label="Jeda">Ⅱ</button><button data-speed="1" class="active">1×</button><button data-speed="2">2×</button><button data-speed="4">4×</button><button id="sound" aria-label="Suara">♪</button></div></div><div class="levelline" id="levelline"><div class="lvlleft"><b id="lvlnamehud">Lv. 1 · Warkop Gang Kopi</b><small id="lvldesc">Progres ke level berikutnya</small></div><div class="lvlright"><span id="lvlpct">0%</span></div><div class="xpbar"><i id="xpfill" style="width:0%"></i></div><small id="xplabel">0 / 0 syarat</small></div><div class="scene"><canvas id="world" width="480" height="300" aria-label="Simulasi warkop dengan pelanggan berjalan dan duduk"></canvas><div class="tag"><span id="leveltag">LV. 1</span><b id="shopname">Warkop Gang Kopi</b></div><div class="tag tagright"><span>REPUTASI</span><b id="rating">★ 3,5</b><span id="popularity">Pop. 12</span></div><div id="sideleft" class="dock sideleft"><button class="dockbtn gold" data-quick="goal">🎯<span>Misi</span></button><button class="dockbtn" data-quick="build">🏗️<span>Bangun</span></button><button class="dockbtn" data-quick="menu">☕<span>Menu</span></button><button class="dockbtn" data-quick="staff">🧑‍🍳<span>Tim</span></button><button class="dockbtn" data-quick="settings">☰<span>Lainnya</span></button></div><div id="sideright" class="dock sideright"><button class="dockbtn" data-quick="reviews">⭐<span>Ulasan</span><em id="badgeReviews" class="badge hidden">0</em></button><button class="dockbtn" data-quick="inbox">📰<span>Kabar</span><em id="badgeInbox" class="badge hidden">0</em></button><button class="dockbtn" data-quick="social">📱<span>Sosmed</span></button><button class="dockbtn" data-quick="business">💰<span>Keuangan</span></button><button class="dockbtn blue" data-quick="city">🌍<span>Jaringan</span></button></div><div id="daynote" role="status" hidden></div><div id="toast" class="toast"></div></div><div class="metrics"><div class="metric"><span>PELANGGAN</span><b id="customers">0 / 4</b></div><div class="metric"><span>TERJUAL</span><b id="sold">0</b></div><div class="metric"><span>LABA HARI INI</span><b id="profit" class="positive">Rp0</b></div><div class="metric"><span>ANTREAN</span><b id="queue">0</b></div></div><div class="goal" id="goalclick" role="button" tabindex="0"><div class="star">★</div><div class="goaltext"><b id="goalname">Layani 8 pelanggan</b><div class="bar"><i id="goalbar" style="width:0%"></i></div><small id="goalprogress">0 / 8</small></div><div class="goalreward" id="reward">+Rp35.000</div></div><nav class="nav" id="nav"></nav><div class="extras" id="extras"><button data-extra="lab">⚗ Racik</button><button data-extra="social">☏ WarkopNet</button><button data-extra="city">▦ Kota</button></div><div class="footerline"><div class="tip" id="tip">Pelanggan datang otomatis. Atur menu, tambah kursi, dan kembangkan warkop.</div><button id="settings">☷ Opsi</button></div></main><div class="shade" id="shade"><section class="panel" role="dialog" aria-modal="true" aria-label="Menu permainan"><div class="panelhead"><button id="panelback30" class="pback30" aria-label="Kembali" hidden>←</button><h2 id="paneltitle"></h2><button id="close" class="close" aria-label="Tutup">×</button></div><div id="panelbody"></div></section></div><input id="importfile" type="file" accept="application/json,.json" hidden>
+</script><div id="jw-gate"><div class="jw-card"><div style="font-size:52px">☕</div><small>CHAOTIC LONER STUDIO · EDISI NUSANTARA</small><h1>Juragan Warkop</h1><p id="jw-message" role="status">Memuat akun…</p><button id="jw-login" hidden>Masuk dengan Google</button><button id="jw-retry" hidden>Coba lagi</button><button id="jw-switch" hidden>Ganti akun</button><small>v3.2 · Diamond simulasi</small></div></div><div id="jw-account" hidden><b id="jw-user"></b><span id="jw-status" role="status">Cloud…</span><button id="jw-save">Simpan</button><button id="jw-backup">Cadangan</button><button id="ownerAccess" hidden>🛠 Admin Diamond</button><button id="jw-logout">Keluar</button><small>v3.2</small></div><aside id="jw-update" hidden><b id="jw-update-title"></b><p id="jw-update-notes"></p><button id="jw-update-now">↻ Simpan &amp; perbarui</button><button id="jw-update-later">Nanti</button></aside><aside id="jw-conflict" hidden><b>🔄 Sesi aktif di perangkat lain</b><p>Progres baru terdeteksi dari perangkat lain. Muat progres terbaru dari cloud, atau ambil alih sesi di perangkat ini.</p><button id="jw-conflict-reload">↻ Lanjutkan dari Cloud</button><button id="jw-conflict-takeover" style="background:#b45309">⚡ Ambil Alih di Sini</button><button id="jw-conflict-backup" style="background:#52665f">⤓ Cadangan</button></aside><dialog id="ownerDialog" aria-labelledby="ownerTitle"><small>AKUN PENGUJI</small><h2 id="ownerTitle">💎 Diamond tes</h2><p id="ownerBalance"></p><div class="moregrid"><button data-grant="1000">+1.000</button><button data-grant="10000">+10.000</button><button data-grant="100000">+100.000</button></div><p role="status" id="ownerResult"></p><button id="ownerFeedback">💌 Baca saran pemain</button><div id="ownerFeedbackRows" aria-live="polite"></div><button id="ownerClose">Kembali ke kedai</button></dialog><main id="app"><header><div class="brand"><div class="brandmark"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 13h16v9q0 5-8 5t-8-5zM22 15h3q5 0 3 5-1 2-6 2M4 28h23M11 9q-3-3 0-6M17 9q-3-3 0-6"/></svg></div><div><div class="eyebrow">Management · v3.2</div><strong>Juragan Warkop</strong></div></div><div class="money"><div class="money-top"><div class="money-cash"><small>KAS USAHA</small><b id="cash">Rp450.000</b></div><button id="gem" class="headgem" aria-label="Toko Diamond">💎 30</button></div><div class="money-sub"><span id="valuation13" class="asset13">🏦 Total aset Rp450.000</span><button class="budget" id="budget" aria-label="Buka rincian pengeluaran"></button></div></div></header><div class="toolbar"><div class="clock"><span id="day">Hari 1</span><b id="clock">08:00</b><small id="status">● BUKA</small></div><div class="speeds"><button id="pause" aria-label="Jeda">Ⅱ</button><button data-speed="1" class="active">1×</button><button data-speed="2">2×</button><button data-speed="4">4×</button><button id="sound" aria-label="Suara">♪</button></div></div><div class="levelline" id="levelline"><div class="lvlleft"><b id="lvlnamehud">Lv. 1 · Warkop Gang Kopi</b><small id="lvldesc">Progres ke level berikutnya</small></div><div class="lvlright"><span id="lvlpct">0%</span></div><div class="xpbar"><i id="xpfill" style="width:0%"></i></div><small id="xplabel">0 / 0 syarat</small></div><div class="scene"><canvas id="world" width="480" height="300" aria-label="Simulasi warkop dengan pelanggan berjalan dan duduk"></canvas><div class="tag"><span id="leveltag">LV. 1</span><b id="shopname">Warkop Gang Kopi</b></div><div class="tag tagright"><span>REPUTASI</span><b id="rating">★ 3,5</b><span id="popularity">Pop. 12</span></div><div id="sideleft" class="dock sideleft"><button class="dockbtn gold" data-quick="goal">🎯<span>Misi</span></button><button class="dockbtn" data-quick="build">🏗️<span>Bangun</span></button><button class="dockbtn" data-quick="menu">☕<span>Menu</span></button><button class="dockbtn" data-quick="staff">🧑‍🍳<span>Tim</span></button><button class="dockbtn" data-quick="settings">☰<span>Lainnya</span></button></div><div id="sideright" class="dock sideright"><button class="dockbtn" data-quick="reviews">⭐<span>Ulasan</span><em id="badgeReviews" class="badge hidden">0</em></button><button class="dockbtn" data-quick="inbox">📰<span>Kabar</span><em id="badgeInbox" class="badge hidden">0</em></button><button class="dockbtn" data-quick="social">📱<span>Sosmed</span></button><button class="dockbtn" data-quick="business">💰<span>Keuangan</span></button><button class="dockbtn blue" data-quick="city">🌍<span>Jaringan</span></button></div><div id="daynote" role="status" hidden></div><div id="toast" class="toast"></div></div><div class="metrics"><div class="metric"><span>PELANGGAN</span><b id="customers">0 / 4</b></div><div class="metric"><span>TERJUAL</span><b id="sold">0</b></div><div class="metric"><span>LABA HARI INI</span><b id="profit" class="positive">Rp0</b></div><div class="metric"><span>ANTREAN</span><b id="queue">0</b></div></div><div class="goal" id="goalclick" role="button" tabindex="0"><div class="star">★</div><div class="goaltext"><b id="goalname">Layani 8 pelanggan</b><div class="bar"><i id="goalbar" style="width:0%"></i></div><small id="goalprogress">0 / 8</small></div><div class="goalreward" id="reward">+Rp35.000</div></div><nav class="nav" id="nav"></nav><div class="extras" id="extras"><button data-extra="lab">⚗ Racik</button><button data-extra="social">☏ WarkopNet</button><button data-extra="city">▦ Kota</button></div><div class="footerline"><div class="tip" id="tip">Pelanggan datang otomatis. Atur menu, tambah kursi, dan kembangkan warkop.</div><button id="settings">☷ Opsi</button></div></main><div class="shade" id="shade"><section class="panel" role="dialog" aria-modal="true" aria-label="Menu permainan"><div class="panelhead"><button id="panelback30" class="pback30" aria-label="Kembali" hidden>←</button><h2 id="paneltitle"></h2><button id="close" class="close" aria-label="Tutup">×</button></div><div id="panelbody"></div></section></div><input id="importfile" type="file" accept="application/json,.json" hidden>
 <script>
 'use strict';
 window.startJuragan=function(initial,onSave){
@@ -730,8 +758,8 @@ let awayMode=false,forceSave13=false,catchTarget=0,showWelcome=false,awaySaveAt=
 const TYPES=[{name:'Anak kos',budget:8500,pat:18,dwell:8,kind:'classic',color:'#5687a8',hair:'#43352e',say:['Es teh satu, password Wi-Fi?','Tanggal tua, Bang.']},{name:'Ojol',budget:11000,pat:10,dwell:5,kind:'classic',color:'#37864e',hair:'#263e34',say:['Kopi dulu, order nanti.','Yang cepat ya, Bos!']},{name:'Pak Ronda',budget:12500,pat:22,dwell:13,kind:'food',color:'#a67945',hair:'#85867c',say:['Dulu harga kopi seribu.','Nanti saya ceritakan sejarahnya.']},{name:'Mbak Shift',budget:18000,pat:14,dwell:6,kind:'food',color:'#a66a88',hair:'#46333a',say:['Meeting lagi, ampun.','Bungkus satu buat kantor.']},{name:'Mas Kuota',budget:6500,pat:25,dwell:22,kind:'classic',color:'#7963a0',hair:'#332d3e',wifi:true,say:['Satu es teh, enam jam ya.','Colokan di mana, Bang?']},{name:'Kak Filter',budget:23000,pat:17,dwell:12,kind:'kalcer',color:'#d3a15e',hair:'#523d36',say:['Tunggu, foto dulu.','Ini vibes-nya hidden gem.']},{name:'Cak Nanggung',budget:14000,pat:16,dwell:10,kind:'food',color:'#c36a50',hair:'#3f3930',say:['Nanggung, tambah gorengan.','Utang? Bercanda, Bos.']},{name:'Bang Review',budget:26000,pat:20,dwell:12,kind:'kalcer',color:'#568f91',hair:'#453e38',say:['Guys, ini kopinya berkarakter.','Ada aftertaste tanggal tua.']}];
 const SLOTS=[{x:218,y:102},{x:282,y:102},{x:346,y:102},{x:218,y:159},{x:282,y:159},{x:346,y:159},{x:410,y:102},{x:410,y:159},{x:218,y:216},{x:282,y:216},{x:346,y:216},{x:410,y:216}];
 const LEVELS=[null,{name:'Warkop Gang Kopi',slots:[0,3,1,4],staff:1,op:12000,rate:1,desc:'Terpal, bangku plastik, kopi sachet'},{name:'Warkop Langganan',slots:[0,3,1,4,2,5],staff:2,op:22000,rate:1.17,desc:'Kapasitas hingga 12 kursi · menu aren/V60 · trafik dasar +17% · 7 posisi tim'},{name:'Kedai Kopi Kalcer',slots:[0,3,1,4,2,5,6,7],staff:3,op:38000,rate:1.40,desc:'Hingga 16 kursi · pelanggan premium · trafik dasar +40% · mesin espresso/AC terbuka'},{name:'Roastery Nusantara',slots:[0,3,1,4,2,5,6,7,8,9,10,11],staff:4,op:62000,rate:1.65,desc:'Hingga 24 kursi · menu biji kopi · trafik dasar +65% · biaya bahan minuman −16%'}];
-const UPGRADES={2:{cost:180000,tables:3,sold:25,rating:3.5,pop:18,staff:1,fac:['fan'],menus:4},3:{cost:420000,tables:6,sold:115,rating:3.8,pop:42,staff:3,fac:['wifi','decor'],menus:6},4:{cost:950000,tables:8,sold:300,rating:4.1,pop:68,staff:5,fac:['ac','espresso'],menus:9}};
-const FAC={wifi:{name:'Wi-Fi',cost:350000,op:4500,desc:'Menarik WFC & mahasiswa; meja lebih lama penuh',lv:1},fan:{name:'Kipas angin',cost:250000,op:2500,desc:'Pelanggan lebih nyaman',lv:1},tv:{name:'TV nobar',cost:1450000,op:4000,desc:'Membuka promosi nobar',lv:1},decor:{name:'Tanaman & dekorasi',cost:450000,op:0,desc:'Rating dan daya tarik visual',lv:1},ac:{name:'AC',cost:2800000,op:9500,desc:'Kenyamanan premium, listrik naik',lv:3},espresso:{name:'Mesin espresso',cost:4500000,op:6000,desc:'Seduh lebih cepat, espresso & latte',lv:3},qris:{name:'QRIS',cost:50000,op:0,desc:'Pembayaran lebih praktis; reputasi naik',lv:1}};
+const UPGRADES={2:{cost:180000,tables:3,sold:25,rating:3.5,pop:18,staff:1,fac:['fan'],menus:4},3:{cost:420000,tables:5,sold:115,rating:3.8,pop:42,staff:3,fac:['wifi','decor'],menus:6},4:{cost:950000,tables:7,sold:300,rating:4.1,pop:68,staff:5,fac:['tv'],menus:9}};
+const FAC={wifi:{name:'Wi-Fi',cost:350000,op:4500,desc:'Menarik WFC & mahasiswa; meja lebih lama penuh',lv:2},fan:{name:'Kipas angin',cost:250000,op:2500,desc:'Pelanggan lebih nyaman',lv:1},tv:{name:'TV nobar',cost:1450000,op:4000,desc:'Membuka promosi nobar',lv:3},decor:{name:'Tanaman & dekorasi',cost:450000,op:0,desc:'Rating dan daya tarik visual',lv:2},ac:{name:'AC',cost:2800000,op:9500,desc:'Kenyamanan premium, listrik naik',lv:4},espresso:{name:'Mesin espresso',cost:4500000,op:6000,desc:'Seduh lebih cepat, espresso & latte',lv:5},qris:{name:'QRIS',cost:50000,op:0,desc:'Pembayaran lebih praktis; reputasi naik',lv:1}};
 const PROMOS=[{id:'leaf',name:'Cetak 1.000 brosur A6',cost:124000,pop:16,duration:85,desc:'1.000 lembar untuk dibagikan di sekitar kedai'}, {id:'social',name:'Status WA warga',cost:0,pop:9,duration:42,desc:'Potensi viral; bisa flop'}, {id:'discount',name:'Diskon tanggal tua',cost:18000,pop:8,duration:40,desc:'Harga −15% selama promo'}, {id:'nobar',name:'Nobar bola',cost:30000,pop:11,duration:55,desc:'Butuh TV · meja lebih lama penuh',fac:'tv'}, {id:'delivery',name:'Promo ojol',cost:25000,pop:8,duration:50,desc:'Pesanan bungkus · komisi 18%'}, {id:'creator',name:'Iklan radius kedai',cost:50000,pop:17,duration:60,desc:'Anggaran satu kampanye simulasi',lv:2}, {id:'community',name:'Acara komunitas',cost:45000,pop:12,duration:48,desc:'Reputasi +0,12 · pelanggan lebih lama',lv:2}];
 const LOANS=[{id:'bank',name:'Bank Ceria Asia',principal:500000,fee:50000,days:14,level:2,credit:65},{id:'kur',name:'Bank Roti Indonesia',principal:1000000,fee:80000,days:25,level:3,credit:75},{id:'online',name:'Dana Moneter Warung',principal:250000,fee:75000,days:5,level:1,credit:0}];
 const INVEST=[{id:'deposit',name:'Deposito',amount:200000,term:7,rate:.035,desc:'Terkunci 7 hari · hasil +3,5% simulasi'}, {id:'fund',name:'Reksa Dana Ramu Rasa',amount:150000,desc:'Nilai berubah tiap hari · bisa dicairkan'}, {id:'stock',name:'Saham Kopi Nusantara',amount:250000,desc:'Volatil · bisa untung atau rugi'}];
@@ -1518,7 +1546,7 @@ renderPanel=function(){
  const page=pages[panel];if(page){title(page[0]);$('close').classList.toggle('hidden',panel==='crisis');$('panelbody').innerHTML=page[1]();return}
  before10();if(panel==='build')showModels();
  if(panel==='summary')$('panelbody').insertAdjacentHTML('beforeend',btn('goto:business','📊 Lihat rincian keuangan'));
- if(panel==='staff')$('panelbody').insertAdjacentHTML('afterbegin',skillCard()+advisorCard());
+ if(panel==='staff')$('panelbody').insertAdjacentHTML('afterbegin',skillCard());
  if(panel==='premium')$('panelbody').insertAdjacentHTML('afterbegin','<article class="paper10"><h3>💎 Tukar Diamond ke kas</h3><p>1 Diamond = Rp1.000 uang game · saldo '+S.diamond+' Diamond</p><label for="exchange10">Jumlah Diamond</label><input class="field" id="exchange10" inputmode="numeric" type="number" min="1" max="'+S.diamond+'" step="1" value="1">'+btn('exchange','Tukar ke kas kedai',S.diamond<1,'primary')+'</article>');
  if(panel==='promo')$('panelbody').insertAdjacentHTML('afterbegin','<div class="nav10">'+btn('goto:social','📱 Sosmed')+btn('goto:endorse','🤝 Pilih endorser',!S.socialAccount)+'</div>');
  if(panel==='lab'){title('🧪 Racik menu');for(const el of $('panelbody').querySelectorAll('[data-act^="ing:"]'))el.textContent=ingredientIcon[el.dataset.act.slice(4)]+' '+el.textContent;}
@@ -1750,11 +1778,11 @@ function rolloverDaily(){
  clearTimeout(dayNoteTimer);dayNoteTimer=setTimeout(()=>el.hidden=true,7000);
 }
 function rewardLevel(cost){
- if([4,8,15,25,40,55].includes(S.level))announce13('level','Harga untuk '+stageName(S.level),.05);const reward=Math.min(250000,Math.max(1000,Math.round(cost*.08/1000)*1000));cashEntry(reward,'Hadiah naik level');S.levelPrize={level:S.level,reward};note('Bonus renovasi '+rup(reward));if(!awayMode&&S.cash>=0)openPanel('levelprize');else S.unseenPrize14=true;
+ if([4,8,15,25,40,55].includes(S.level))announce13('level','Harga untuk '+stageName(S.level),.05);const reward=Math.max(25000,Math.round(cost*.12/5000)*5000);cashEntry(reward,'Hadiah naik level');S.levelPrize={level:S.level,reward};note('Bonus renovasi '+rup(reward));if(!awayMode&&S.cash>=0)openPanel('levelprize');else S.unseenPrize14=true;
 }
 function prizePanel(){
  const prize=S.levelPrize||{level:S.level,reward:0},req=checks();
- return '<article class="report12"><header><small>🏆 RENOVASI SELESAI</small><h3>Lv. '+prize.level+' · '+esc(stageName(prize.level))+'</h3></header><div class="detail12">'+moneyChip(prize.reward,'Hadiah kas ')+(S.level>=5?' <span class="fineprint plus">💎 +'+Math.min(25,5+S.level)+'</span>':'')+(req.length?'<h4>Target Lv. '+(S.level+1)+' · '+esc(stageName(S.level+1))+'</h4><div class="nextreq">'+req.map(([ok,name,progress])=>'<div class="req '+(ok?'ok':'')+'"><span>'+(ok?'✓ ':'○ ')+esc(name)+'</span><b>'+esc(progress)+'</b></div>').join('')+'</div>':'<h4>🌠 Legenda Nusantara</h4>'+jump('legacy','Masuk Hall of Fame'))+'</div></article>'+btn('goto:build','🏗 Lihat renovasi',false,'primary full');
+ return '<article class="report12"><header><small>🏆 RENOVASI SELESAI</small><h3>Lv. '+prize.level+' · '+esc(stageName(prize.level))+'</h3></header><div class="detail12">'+moneyChip(prize.reward,'Hadiah kas ')+(req.length?'<h4>Target Lv. '+(S.level+1)+' · '+esc(stageName(S.level+1))+'</h4><div class="nextreq">'+req.map(([ok,name,progress])=>'<div class="req '+(ok?'ok':'')+'"><span>'+(ok?'✓ ':'○ ')+esc(name)+'</span><b>'+esc(progress)+'</b></div>').join('')+'</div>':'<h4>🌠 Legenda Nusantara</h4>'+jump('legacy','Masuk Hall of Fame'))+'</div></article>'+btn('goto:build','🏗 Lihat renovasi',false,'primary full');
 }
 function newsClock(){return (S.day-1)*1440+Math.floor(S.minute)}
 function expireNews(){return expireReal()}
@@ -2066,7 +2094,7 @@ function finishProjects(now){
  for(const j of complete){
   if(j.key==='rank'){
    if(j.target!==S.level+1)continue;
-   S.level=j.target;syncRankBase();pop(5);S.diamond+=5;if(S.level>=5){feed('@wargakopi','Naik kelas! '+stageName(S.level))}
+   S.level=j.target;syncRankBase();pop(5);if(S.level>=5){feed('@wargakopi','Naik kelas! '+stageName(S.level))}
    if(!S.route&&S.level>=3)S.route='kalcer';resetCamera();note('Renovasi selesai · '+stageName(S.level));rewardLevel(j.cost);
   }else if(j.key.startsWith('site-')){
    const site=cs().sites[j.type];if(site&&site.tier===j.target-1){site.tier=j.target;note(j.label+' dibuka');toast(j.label+' dibuka')}
@@ -2794,7 +2822,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-brea
  if(b.hasAttribute('data-hours12')){const open=+$('open12').value,close=+$('close12').value;if(close-open<4){toast('Pilih minimal 4 jam buka.');return}S.nextHours={open,close};save();toast('Mulai besok · '+open+'.00–'+close+'.00');return}
  const due=S.investments.filter(i=>i.id===b.dataset.break12&&!isPledged(i)&&S.day<i.maturity);if(!due.length)return;const cash=due.reduce((s,i)=>s+i.value,0),fee=due.reduce((s,i)=>s+Math.ceil(i.amount*.02),0);if(!await window.askJW('Cairkan seluruh deposito yang belum jatuh tempo pada tenor ini? Denda '+rup(fee)+'. Kas diterima '+rup(cash-fee)+'.'))return;if(due.some(i=>!S.investments.includes(i)||isPledged(i)||S.day>=i.maturity)||due.reduce((n,i)=>n+i.value,0)!==cash){toast('Posisi berubah. Periksa nilai terbaru.');return}cashEntry(cash,'Pencairan modal');cashEntry(-fee,'Denda pencairan deposito');trackYield(due[0].name,-fee);S.investToday-=fee;S.investLifetime-=fee;S.financeNet+=cash-fee;S.investments=S.investments.filter(i=>!due.includes(i));save();renderPanel();updateHUD()
 });
-function releaseNotes(force=false){const k=key+':notes3.1';try{if(!force&&localStorage.getItem(k))return}catch{}const d=document.createElement('dialog');d.className='notes12';d.innerHTML='<small>JURAGAN WARKOP · V3.1</small><h2>Apa yang baru di v3.1?</h2><ul><li>✨ <b>HUD Atas Rapi</b> — Kas, Total Aset, Biaya Harian &amp; ikon Diamond SVG tidak lagi tumpang tindih.</li><li>👥 <b>14 Komunitas &amp; 25 Pelanggan Berkostum</b> — Daya beli bertingkat (hingga 4–5 item/kunjungan), syarat iklan/followers, notifikasi komunitas baru, &amp; kostum unik (termasuk Influencer nyentrik!).</li><li>⚡ <b>Menu Manajemen Cepat</b> — Toko, Promosi, Pinjaman, Stok &amp; Tenant langsung di luar menu Lainnya.</li><li>🏆 <b>Popup Visual Baru</b> — Trofi emas besar &amp; lencana Diamond yang lebih meriah.</li><li>🧑‍🍳 <b>Target Tim Seimbang</b> — Target kru naik hingga 11+ staf agar semua jabatan berperan penting.</li><li>🏛 <b>Arsitektur Kafe Nyata</b> — 7 gaya arsitektur langsung mengubah seluruh bangunan kafe di peta.</li><li>🛍 <b>Teras Tenant Nyambung</b> — 6 kios tenant menempel di sayap kafe; pelanggan mampir jajan &amp; memberi komisi!</li></ul><button class="primary full">Mantap, lanjut kelola kedai!</button>';d.querySelector('button').onclick=()=>{try{localStorage.setItem(k,'1')}catch{}d.close()};d.onclose=()=>d.remove();document.body.append(d);d.showModal()}
+function releaseNotes(force=false){const k=key+':notes3.1';try{if(!force&&localStorage.getItem(k))return}catch{}const d=document.createElement('dialog');d.className='notes12';d.innerHTML='<small>JURAGAN WARKOP · V3.1</small><h2>Apa yang baru di v3.2?</h2><ul><li>✨ <b>HUD Atas Rapi</b> — Kas, Total Aset, Biaya Harian &amp; ikon Diamond SVG tidak lagi tumpang tindih.</li><li>👥 <b>14 Komunitas &amp; 25 Pelanggan Berkostum</b> — Daya beli bertingkat (hingga 4–5 item/kunjungan), syarat iklan/followers, notifikasi komunitas baru, &amp; kostum unik (termasuk Influencer nyentrik!).</li><li>⚡ <b>Menu Manajemen Cepat</b> — Toko, Promosi, Pinjaman, Stok &amp; Tenant langsung di luar menu Lainnya.</li><li>🏆 <b>Popup Visual Baru</b> — Trofi emas besar &amp; lencana Diamond yang lebih meriah.</li><li>🧑‍🍳 <b>Target Tim Seimbang</b> — Target kru naik hingga 11+ staf agar semua jabatan berperan penting.</li><li>🏛 <b>Arsitektur Kafe Nyata</b> — 7 gaya arsitektur langsung mengubah seluruh bangunan kafe di peta.</li><li>🛍 <b>Teras Tenant Nyambung</b> — 6 kios tenant menempel di sayap kafe; pelanggan mampir jajan &amp; memberi komisi!</li></ul><button class="primary full">Mantap, lanjut kelola kedai!</button>';d.querySelector('button').onclick=()=>{try{localStorage.setItem(k,'1')}catch{}d.close()};d.onclose=()=>d.remove();document.body.append(d);d.showModal()}
 const baseHUD12=updateHUD;updateHUD=function(){baseHUD12();const b=document.querySelector('[data-quick="inbox"]');b?.classList.toggle('urgentDock',S.inbox.some(n=>!n.responded&&EVENTS[n.eventIndex]?.ownerOnly))};
 function watchLocalBuild(){
  if(!/^https?:$/.test(location.protocol))return;
@@ -5605,7 +5633,7 @@ function layoutHud18() {
  const subTop = tbBottom + 8;
  if (lvl) lvl.style.setProperty('top', subTop + 'px', 'important');
  if (mb) mb.style.setProperty('top', subTop + 'px', 'important');
- for (const id of ['jw-viral-banner', 'jw-night-pill', 'jw-dayclose-toast']) {
+ for (const id of ['jw-viral-banner', 'jw-night-pill', 'jw-dayclose-toast', 'workerchip31']) {
   const el = $(id);
   if (el) el.style.setProperty('top', subTop + 'px', 'important');
  }
@@ -7175,7 +7203,7 @@ renderPanel = function() {
 
 
 // ============================================================================
-// JURAGAN WARKOP v3.1 — ALL 21 POLISH & CONTENT UPGRADES!
+// JURAGAN WARKOP v3.2 — ALL 21 POLISH & CONTENT UPGRADES!
 // ============================================================================
 
 // --- 1. AUTO-STRIP SPACES ON SOCIAL USERNAME INPUT ---
@@ -7279,15 +7307,15 @@ startProject = function(key, label, cost, seconds, target, type = null) {
 
 // Add Worker HUD indicator pill (`👷 0/3`) right in the toolbar!
 function ensureWorkerPill31() {
- const tb = document.querySelector('#app>.toolbar');
- if (!tb || $('workerchip31')) return;
+ const app = $('app');
+ if (!app || $('workerchip31')) return;
  const wb = document.createElement('button');
  wb.id = 'workerchip31';
- wb.className = 'hudchip17';
+ wb.className = 'workerpill32';
  wb.title = 'Pekerja Pembangunan (sibuk / total)';
  wb.onclick = () => openPanel('build');
- const cb = $('cleanchip17');
- if (cb) cb.after(wb); else tb.append(wb);
+ app.append(wb);
+ if (typeof layoutHud18 === 'function') layoutHud18();
 }
 ensureWorkerPill31();
 
@@ -7548,7 +7576,7 @@ function staffFaceSVG31(name, role) {
   + '</svg>';
 }
 
-// --- MASTER v3.1 PANEL & BADGE ENHANCEMENTS ---
+// --- MASTER v3.2 PANEL & BADGE ENHANCEMENTS ---
 const renderPanelBefore31 = renderPanel;
 renderPanel = function() {
  renderPanelBefore31();
@@ -7610,7 +7638,7 @@ renderPanel = function() {
     + '<button type="button" class="' + (staffSubTab30 === 'hours' ? 'active' : '') + '" data-stafftab30="hours">🕙 Jam Buka</button>';
   }
 
-  // Hide legacy mixed sections when in our clean v3.1 tabs
+  // Hide legacy mixed sections when in our clean v3.2 tabs
   if (['manage', 'recruit', 'status'].includes(staffSubTab30)) {
    for (const ch of [...el.children]) {
     if (ch !== oldTabs) ch.hidden = true;
@@ -7686,7 +7714,7 @@ renderPanel = function() {
  }
 };
 
-// Event handlers for v3.1: Direct hire (including HRD & Cleaner!), Audio toggles, Safe Reset!
+// Event handlers for v3.2: Direct hire (including HRD & Cleaner!), Audio toggles, Safe Reset!
 document.addEventListener('click', async e => {
  const hb = e.target.closest('[data-hire31]');
  if (hb && !hb.disabled) {
@@ -7759,6 +7787,554 @@ updateHUD = function() {
   if (mb.textContent !== mTxt) mb.textContent = mTxt;
  }
 };
+
+
+// ============================================================================
+// JURAGAN WARKOP v3.2 — ECONOMY, TEAM SCALING, ACCORDION & KABAR UPGRADES!
+// ============================================================================
+(function initJuraganV32() {
+
+ // -------------------------------------------------------------------------
+ // #10. STRICT TABLE CAP PER LEVEL & ALIGNED LEVEL-UP REQUIREMENTS
+ // No more buying 12 tables at Lv. 6 when Lv. 7 only requires 10!
+ // -------------------------------------------------------------------------
+ const FULL_SLOTS_32 = [0, 3, 1, 4, 2, 5, 6, 7, 8, 9, 10, 11];
+ function tableCapForLevel32(lv) {
+  if (lv <= 1) return 3;
+  if (lv === 2) return 5;
+  if (lv === 3) return 7;
+  if (lv === 4) return 8;
+  if (lv === 5) return 9;
+  if (lv === 6) return 10;
+  if (lv === 7) return 11;
+  return 12;
+ }
+ function syncLevelSlots32() {
+  for (let lv = 1; lv < LEVELS.length; lv++) {
+   if (!LEVELS[lv]) continue;
+   LEVELS[lv].slots = FULL_SLOTS_32.slice(0, tableCapForLevel32(lv));
+  }
+ }
+ syncLevelSlots32();
+
+ // Override empireChecks so table & facility targets match exact level unlocks!
+ const empireBefore32 = empireChecks;
+ empireChecks = function(u) {
+  const out = empireBefore32(u);
+  const next = S.level + 1;
+  const targetTables = tableCapForLevel32(next - 1);
+  // Update 'Meja terpasang' target to exact monotonic cap for this level
+  for (let i = 0; i < out.length; i++) {
+   if (out[i][1] === 'Meja terpasang') {
+    out[i] = [S.tables.length >= targetTables, 'Meja terpasang', S.tables.length + ' / ' + targetTables];
+   }
+  }
+  // Remove premature facility requirements that don't match aligned unlock levels
+  const alignedFac = [
+   [5, 'ac', 'Pasang AC kedai'],
+   [6, 'espresso', 'Pasang Mesin Espresso'],
+   [7, 'camera13', 'Pasang CCTV Keamanan Malam']
+  ];
+  const filtered = out.filter(row => {
+   const lbl = row[1];
+   if (lbl === 'Pasang AC kedai' && next < 5) return false;
+   if (lbl === 'Pasang Mesin Espresso' && next < 6) return false;
+   if (lbl === 'Pasang CCTV Keamanan Malam' && next < 7) return false;
+   return true;
+  });
+  const seen = new Set(filtered.map(x => x[1]));
+  for (const [lvReq, key, label] of alignedFac) {
+   if (next >= lvReq && !S[key] && !seen.has(label)) {
+    filtered.splice(Math.max(1, filtered.length - 2), 0, [!!S[key], label, S[key] ? '✓ Terpasang' : 'Belum terpasang']);
+    seen.add(label);
+   }
+  }
+  return filtered;
+ };
+
+ // -------------------------------------------------------------------------
+ // #1. TEAM BONUS, LIBURAN & PELATIHAN SCALE WITH ACTIVE STAFF COUNT!
+ // Transparent per-person pricing (e.g. Rp65.000 x 10 staf = Rp650.000)
+ // -------------------------------------------------------------------------
+ const TRAIN_RATES_32 = {
+  tr1: { per: 45000,  name: 'Briefing Pagi & SOP Cepat',           xp: 8,   desc: 'Merapikan alur kerja dasar seluruh tim · +8 XP/Skill' },
+  tr2: { per: 140000, name: 'Workshop Latte Art & Kalibrasi',      xp: 18,  desc: 'Teknik seduh presisi & kecepatan racik · +18 XP/Skill' },
+  tr3: { per: 320000, name: 'Pelatihan Hospitality Bintang 5',     xp: 32,  desc: 'Pelayanan tamu VIP & manajemen antrean · +32 XP/Skill' },
+  tr4: { per: 750000, name: 'Sertifikasi Barista & Shift Lead',    xp: 55,  desc: 'Standar kafe profesional & efisiensi tim · +55 XP/Skill' },
+  tr5: { per: 1850000,name: 'Masterclass Akademi Kopi Global',     xp: 100, desc: 'Pelatihan elit internasional untuk seluruh kru · +100 XP/Skill' }
+ };
+ const BONUS_RATES_32 = {
+  bn1: { per: 65000,  name: 'Traktir Makan Malam Bareng',          loy: 12,  desc: 'Makan bareng habis tutup kedai · +12% Loyalitas semua staf' },
+  bn2: { per: 150000, name: 'Bonus Tunai Apresiasi',               loy: 22,  desc: 'Amplop bonus apresiasi · +22% Loyalitas semua staf' },
+  bn3: { per: 420000, name: 'Outbound & Villa Puncak',             loy: 38,  desc: 'Refreshing tim akhir pekan · +38% Loyalitas semua staf' },
+  bn4: { per: 1650000,name: 'Liburan Tim ke Bali (3H2M)',          loy: 65,  desc: 'Healing bareng di pantai · +65% Loyalitas semua staf' },
+  bn5: { per: 4500000,name: 'Company Trip ke Jepang + THR!',       loy: 100, desc: 'Apresiasi sultan · Loyalitas seluruh tim langsung 100%!' }
+ };
+ function teamActionCost32(perPerson, staffCount) {
+  const n = Math.max(1, staffCount || 0);
+  const lvFactor = 1 + Math.max(0, S.level - 4) * 0.04;
+  return Math.round((perPerson * n * lvFactor) / 5000) * 5000;
+ }
+ // Keep MASS_TRAININGS_30 / MASS_BONUSES_30 synced on demand
+ function syncTeamCosts32() {
+  const n = Math.max(1, ensureStaffStats30().length);
+  for (const t of MASS_TRAININGS_30) {
+   const r = TRAIN_RATES_32[t.id];
+   if (r) { t.per = r.per; t.cost = teamActionCost32(r.per, n); }
+  }
+  for (const b of MASS_BONUSES_30) {
+   const r = BONUS_RATES_32[b.id];
+   if (r) { b.per = r.per; b.cost = teamActionCost32(r.per, n); }
+  }
+ }
+
+ // -------------------------------------------------------------------------
+ // #7. EVENT EXPENSES SCALE WITH CAFE LEVEL & CASH!
+ // -------------------------------------------------------------------------
+ function eventCostScale32() {
+  const lv = Math.max(1, S.level || 1);
+  const cash = Math.max(0, S.cash || 0);
+  const lvMult = 1 + Math.max(0, lv - 1) * 0.50 + Math.pow(Math.max(0, lv - 3), 1.4) * 0.22;
+  const cashMult = 1 + Math.min(28, Math.floor(cash / 2000000) * 0.55);
+  return Math.min(65, Math.max(1, Math.max(lvMult, (lvMult + cashMult) * 0.62)));
+ }
+ function scaledEventCost32(baseCost) {
+  if (!baseCost || baseCost <= 0) return 0;
+  const raw = baseCost * eventCostScale32();
+  const step = raw >= 500000 ? 10000 : raw >= 100000 ? 5000 : 1000;
+  return Math.max(baseCost, Math.round(raw / step) * step);
+ }
+ function scaledEventGain32(baseGain) {
+  if (!baseGain || baseGain <= 0) return 0;
+  const mult = 1 + Math.max(0, (S.level || 1) - 1) * 0.40;
+  const raw = baseGain * mult;
+  const step = raw >= 100000 ? 5000 : 1000;
+  return Math.max(baseGain, Math.round(raw / step) * step);
+ }
+ function scaledOptDesc32(o) {
+  let d = String(o.d || '');
+  if (o.cost > 0) {
+   const sc = scaledEventCost32(o.cost);
+   if (/[−-]Rp[\d.]+/.test(d)) d = d.replace(/[−-]Rp[\d.]+/, '−' + rup(sc));
+   else d = '−' + rup(sc) + (d ? ' · ' + d : '');
+  }
+  if (o.gain > 0) {
+   const sg = scaledEventGain32(o.gain);
+   if (/\+Rp[\d.]+/.test(d)) d = d.replace(/\+Rp[\d.]+/, '+' + rup(sg));
+  }
+  return d;
+ }
+
+ // Override answerNews to charge scaled event cost & award scaled gain!
+ answerNews = function(n, j) {
+  const ev = EVENTS[n?.eventIndex], o = ev?.opts[j];
+  if (!o || n.responded || n.expiresAt <= realClock()) return;
+  const cost = scaledEventCost32(o.cost || 0);
+  const gain = scaledEventGain32(o.gain || 0);
+  if (cost > 0 && !spend(cost, 'Biaya kejadian')) return;
+  S.extra += cost;
+  if (gain > 0) { cashEntry(gain, 'Pendapatan kejadian'); S.revenue += gain; }
+  adjustRating(o.rating || 0);
+  S.promo += o.promo || 0;
+  S.fast = o.fast || S.fast;
+  S.slow = o.slow || S.slow;
+  S.supply += o.supply || 0;
+  S.discount = Math.max(S.discount, o.discount || 0);
+  S.delivery = Math.max(S.delivery, o.delivery || 0);
+  pop(o.pop || 0);
+  if (S.socialAccount) S.followers = Math.max(0, S.followers + Math.round((o.pop || 0) * 3 + (o.rating || 0) * 15));
+  const desc = scaledOptDesc32(o);
+  n.responded = true; n.read = true; n.response = (o.speech || o.t) + ' · ' + desc;
+  if (n.eventIndex === S.pendingEvent) S.pendingEvent = null;
+  note(n.title + ' · ' + o.t);
+  toast(desc);
+ };
+
+ // -------------------------------------------------------------------------
+ // #8. REALISTIC KATALOG PELANGGAN PROMO & JAMUAN PRICING!
+ // -------------------------------------------------------------------------
+ const REALISTIC_TREAT_32 = {
+  campus: 150000, driver: 140000, warga: 180000, pelajar: 135000, lari: 220000,
+  kantor: 480000, ibu_arisan: 550000, gowes: 620000, asn: 680000, digital: 750000, musisi: 900000,
+  kreatif: 1650000, fotografer: 1950000, turis: 2600000, influencer: 3800000,
+  eksekutif: 8500000, qgrader: 12500000, sultan: 32000000
+ };
+ for (const [k, cost] of Object.entries(REALISTIC_TREAT_32)) {
+  if (circles[k]) circles[k].treatCost = cost;
+ }
+ function circleTreatPrice32(g, channel) {
+  const base = g.treatCost || 150000;
+  const lvScale = 1 + Math.max(0, (S.level || 1) - 1) * 0.10;
+  const mult = channel === 'social' ? 0.45 : 1.0;
+  const raw = base * lvScale * mult;
+  const step = raw >= 500000 ? 10000 : 5000;
+  return Math.max(75000, Math.round(raw / step) * step);
+ }
+
+ communityPanel = function(channel) {
+  scanCommunityUnlocks();
+  const posting = channel === 'social', active = S.circleAd && S.circleAd.end >= S.day;
+  const entries = Object.entries(circles);
+  const unlockedCount = entries.filter(([k]) => isCircleUnlocked(k)).length;
+  return '<section class="paper10"><h3>👥 Katalog Komunitas Pelanggan (' + unlockedCount + '/' + entries.length + ' terbuka)</h3>'
+   + '<p>Makin tinggi kelas pelanggan, makin besar daya belinya — dan makin realistis biaya jamuan &amp; promonya! Buka komunitas misterius dengan menaikkan level, followers &amp; iklan.</p>'
+   + (active ? '<div class="fineprint plus" style="margin-bottom:8px">✨ Sorotan aktif: ' + esc(circles[S.circleAd.id]?.name || '') + ' · sampai Hari ' + S.circleAd.end + '</div>' : '')
+   + entries.map(([k, g]) => {
+    const unlocked = isCircleUnlocked(k), l = loyalty(k);
+    const tier = g.tier || 1;
+    const tierLbl = ['', 'Tier 1 · Harian', 'Tier 2 · Menengah', 'Tier 3 · Premium', 'Tier 4 · VIP / Sultan'][tier];
+    const price = circleTreatPrice32(g, channel);
+    if (!unlocked) {
+     const mysteryName = tier >= 4 ? '??? (Pelanggan VIP Rahasia)' : tier === 3 ? '??? (Komunitas Premium)' : g.name;
+     return '<article class="comm-card14 locked">'
+      + '<div class="comm-head14"><div><b>🔒 ' + esc(mysteryName) + '</b></div><span class="comm-tier14 t' + tier + '">' + tierLbl + '</span></div>'
+      + '<div class="comm-meta14"><span>💰 Daya Beli: ' + '★'.repeat(g.power || 1) + '</span><span>🛒 ' + (g.qty ? g.qty[0] + '–' + g.qty[1] : '1') + ' item/kunjungan</span></div>'
+      + '<div class="comm-req14">🔑 Syarat buka: ' + esc(g.reqText || 'Naikkan level & promosi') + '</div>'
+      + '</article>';
+    }
+    return '<article class="comm-card14">'
+     + '<div class="comm-head14"><div><b>' + g.icon + ' ' + esc(g.name) + '</b></div><span class="comm-tier14 t' + tier + '">' + tierLbl + '</span></div>'
+     + '<div class="comm-meta14"><span>💰 Daya Beli: ' + '★'.repeat(g.power || 1) + '</span><span>🛒 ' + (g.qty ? g.qty[0] + '–' + g.qty[1] : '1') + ' item/kunjungan</span>' + (g.tip > 0 ? '<span>✨ Tip +' + Math.round(g.tipMult * 100) + '%</span>' : '') + '</div>'
+     + '<small style="color:#52685f">' + esc(g.taste) + ' · ' + l.sales + ' pembelian · Loyalitas ' + l.xp + '%</small>'
+     + '<progress max="100" value="' + l.xp + '"></progress>'
+     + btn('circle:' + k + ':' + channel, (posting ? '📱 ' : '📣 ') + g.post + ' · ' + rup(price), active || !!(posting && !S.socialAccount) || S.cash < price)
+     + '</article>';
+   }).join('') + '</section>';
+ };
+
+ launchCircle = function(id, ch) {
+  const g = circles[id];
+  if (!g || !['promo', 'social'].includes(ch) || S.circleAd?.end >= S.day) return;
+  if (ch === 'social' && !S.socialAccount) return;
+  const price = circleTreatPrice32(g, ch);
+  if (!spend(price, 'Jamuan & promo · ' + g.name)) return;
+  S.extra += price;
+  const dur = ch === 'social' ? 1 : (g.tier >= 3 ? 3 : 2);
+  S.circleAd = { id, end: S.day + dur };
+  if (ch === 'social') { S.postCount++; S.reach += 150 * (g.tier || 1); }
+  toast('✨ ' + g.name + ' terpikat oleh ' + g.post + '!');
+ };
+
+ // -------------------------------------------------------------------------
+ // #5 & #6. KABAR KEDAI: ASPRI OUTSOURCING (7H Rp3jt / 14H Rp5,5jt) +
+ //          ADMIN SOSMED ENDORSE RISK/REWARD EVENT (VIRAL POSITIF vs JALUR JELEK!)
+ // -------------------------------------------------------------------------
+ const VIRAL_CELEBS_32 = [
+  { name: 'Chef Garpu Emas',          vibe: 'Kuliner viral · 1,8 jt pengikut',       goodProb: 0.72, clueGood: 'Review-nya jujur & audiensnya doyan jajan kopi.', clueBad: 'Kabarnya minggu lalu ribut sama tukang parkir kafe lain.' },
+  { name: 'Mbak Spill Teh Pagi',      vibe: 'Gosip & lifestyle · 2,4 jt pengikut',   goodProb: 0.42, clueGood: 'Lagi sering bahas tempat nongkrong cozy.',         clueBad: 'Hati-hati Bos, dia sering viral jalur drama & spill!' },
+  { name: 'Mas Flexing Jam KW',       vibe: 'Konten sultan · 3,1 jt pengikut',       goodProb: 0.35, clueGood: 'Video terbarunya tembus 4 juta views semalam.',    clueBad: 'Netizen lagi nyari-nyari celah soal jam mewahnya.' },
+  { name: 'Diva Kopi Sachet',         vibe: 'Komedi & musik · 1,2 jt pengikut',      goodProb: 0.78, clueGood: 'Pengikutnya super loyal dan ramah di kolom komen.', clueBad: 'Sempat salah sebut merk sponsor bulan lalu.' },
+  { name: 'Selebgram Drama Parkir',   vibe: 'Trending #1 X/TikTok · 950 rb',         goodProb: 0.28, clueGood: 'Traffic-nya lagi gila-gilaan 24 jam terakhir.',    clueBad: 'MERAH! Baru kemarin viral karena ngamuk di parkiran!' },
+  { name: 'Podcaster Omzet 10 Miliar',vibe: 'Bisnis & UMKM · 1,5 jt pengikut',       goodProb: 0.62, clueGood: 'Banyak pengusaha muda & pebisnis ikut mampir.',    clueBad: 'Sebagian netizen curiga kelas bisnisnya cuma jualan mimpi.' },
+  { name: 'Kakak Review Jujur Pedas', vibe: 'Food vlogger · 2,9 jt pengikut',        goodProb: 0.55, clueGood: 'Kalau cocok rasanya, antrean bisa sampai ujung gang!', clueBad: 'Kalau lagi bad mood, rating kafe bisa dihujat satu video.' },
+  { name: 'Influencer Healing Utang', vibe: 'Travel & kafe estetik · 1,6 jt',        goodProb: 0.48, clueGood: 'Foto kafenya selalu bikin pengunjung penasaran.',   clueBad: 'Lagi ramai rumor belum bayar vendor foto.' }
+ ];
+
+ function maybeSpawnEndorseEvent32() {
+  if (!S.socialAccount || S.gameOver) return;
+  S.inbox ||= [];
+  // Don't spam: max 1 active unanswered endorse event & cooldown 2 days
+  if (S.inbox.some(x => x.type === 'endorse32' && !x.responded)) return;
+  if (S.lastEndorseDay32 && S.day - S.lastEndorseDay32 < 2) return;
+  const hasAdmin = countRole('content') > 0;
+  // Higher chance when Admin Sosmed is hired!
+  if (!hasAdmin && Math.random() > 0.35) return;
+  S.lastEndorseDay32 = S.day;
+  const c = pick(VIRAL_CELEBS_32);
+  const isGood = Math.random() < c.goodProb;
+  const lvScale = 1 + Math.max(0, S.level - 1) * 0.55 + Math.min(18, Math.floor(Math.max(0, S.cash) / 3000000) * 0.6);
+  const bigFee = Math.round((450000 * lvScale) / 10000) * 10000;
+  const safeFee = Math.round((180000 * lvScale) / 10000) * 10000;
+  const adminTip = hasAdmin
+   ? ('💬 Analisis Admin Sosmed: "' + (isGood ? (Math.random() < 0.78 ? c.clueGood : c.clueBad) : (Math.random() < 0.78 ? c.clueBad : c.clueGood)) + '"')
+   : '💡 Rekrut Admin Sosmed di menu Tim agar dapat bocoran analisis sebelum bertaruh endorse!';
+  S.inbox.unshift({
+   id: 'end32_' + S.serial++,
+   type: 'endorse32',
+   ownerOnly: true,
+   day: S.day,
+   expiresAt: realClock() + 360000,
+   title: '📱 Tawaran Endorse Viral: ' + c.name,
+   text: c.name + ' (' + c.vibe + ') sedang trending! Admin Sosmed meminta keputusanmu: berani ambil peluang endorse atau tahan dulu?',
+   celeb: c.name,
+   isGood,
+   bigFee,
+   safeFee,
+   adminTip,
+   read: false,
+   responded: false
+  });
+  S.inbox = trimNews(S.inbox);
+  sumUnread();
+  toast('📱 Admin Sosmed: ' + c.name + ' lagi viral! Cek Kabar Kedai.');
+ }
+
+ const dailyBefore32 = dailyExpansion;
+ dailyExpansion = function() {
+  dailyBefore32();
+  maybeSpawnEndorseEvent32();
+ };
+
+ function aspriOutsourcingBox32() {
+  if (has('aspri13')) {
+   return '<div class="aspri-box32"><b>🗂 Aspri Permanen (Paket Toko)</b><p style="margin:3px 0 0;font-size:12px">✓ Aktif permanen — otomatis menangani kabar receh &amp; menengah tanpa biaya perpanjang.</p></div>';
+  }
+  const active = S.advisorUntil >= S.day;
+  const rem = active ? (S.advisorUntil - S.day + 1) : 0;
+  return '<div class="aspri-box32">'
+   + '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">'
+    + '<b>🗂 Rekrut Aspri Outsourcing</b>'
+    + (active ? '<span class="role-tag31">✓ Aktif · sisa ' + rem + ' hari</span>' : '<span class="role-tag31">Kontrak Sementara</span>')
+   + '</div>'
+   + '<p style="margin:4px 0 0;font-size:12px">Bantu jawab kabar receh &amp; menengah otomatis. (Untuk Aspri permanen tanpa sewa, cek <b>Toko Diamond</b>.)</p>'
+   + '<div class="aspri-opts32">'
+    + '<button type="button" class="primary" data-aspri32="7" ' + (S.cash < 3000000 ? 'disabled' : '') + '>' + (active ? '+7 Hari' : 'Sewa 7 Hari') + ' · Rp3.000.000</button>'
+    + '<button type="button" class="primary" data-aspri32="14" ' + (S.cash < 5500000 ? 'disabled' : '') + '>' + (active ? '+14 Hari' : 'Sewa 14 Hari') + ' · Rp5.500.000</button>'
+   + '</div></div>';
+ }
+
+ // Override newsDesk to render Aspri Outsourcing + Scaled Event Costs + Admin Sosmed Endorse Cards!
+ newsDesk = function() {
+  expireNews();
+  for (const n of S.inbox) {
+   n.read = true;
+   if (n.type === 'event' && n.eventIndex == null) n.eventIndex = EVENTS.findIndex(e => e.title === n.title);
+  }
+  if (S.pendingEvent != null && !S.inbox.some(x => x.eventIndex === S.pendingEvent && !x.responded)) {
+   const ev = EVENTS[S.pendingEvent];
+   S.inbox.unshift({ id: S.serial++ + 'e', eventIndex: S.pendingEvent, expiresAt: realClock() + 300000, day: S.day, title: ev.title, text: ev.text, type: 'event', read: true });
+  }
+  const intro = '<div class="stage"><b>🗞 Kabar Kedai</b><p>' + ((has('aspri13') || S.advisorUntil >= S.day) ? 'Kabar penting &amp; taruhan endorse menunggu keputusanmu. Aspri menangani sisanya.' : 'Pilih tanggapan untuk kejadian kedai. Biaya kejadian menyesuaikan skala &amp; kas usahamu.') + '</p></div>' + aspriOutsourcingBox32();
+
+  const cards = S.inbox.map(n => {
+   if (n.type === 'endorse32') {
+    return '<article class="paper10 endorse-news32">'
+     + '<small>Hari ' + n.day + '</small> '
+     + (!n.responded ? '<span class="fineprint minus" data-expiry="' + esc(n.id) + '">' + expiryLabel(n) + '</span>' : '')
+     + '<small class="fineprint minus">🔴 Keputusan Pemilik · Sosmed</small>'
+     + '<h3>' + esc(n.title) + '</h3>'
+     + '<p>' + esc(n.text) + '</p>'
+     + '<div class="endorse-tip32">' + esc(n.adminTip || '') + '</div>'
+     + (n.responded
+       ? '<blockquote>' + esc(n.response || 'Sudah diputuskan') + '</blockquote>'
+       : '<button class="reply10" data-endorse32="' + esc(n.id) + ':big" ' + (S.cash < n.bigFee ? 'disabled' : '') + '>🔥 Endorse Besar (All-In)<small>−' + rup(n.bigFee) + ' · Potensi ledakan viral besar, tapi risiko backlash tinggi jika jalur jelek!</small></button>'
+       + '<button class="reply10" data-endorse32="' + esc(n.id) + ':safe" ' + (S.cash < n.safeFee ? 'disabled' : '') + '>🎯 Endorse Aman / Riset Dulu<small>−' + rup(n.safeFee) + ' · Kenaikan stabil &amp; risiko drama jauh lebih kecil.</small></button>'
+       + '<button class="reply10" data-endorse32="' + esc(n.id) + ':skip">🛡️ Tolak &amp; Cari Aman<small>Rp0 · Kas aman tanpa risiko skandal netizen.</small></button>')
+     + '</article>';
+   }
+   const ev = EVENTS[n.eventIndex], best = ev && bestOption(ev);
+   return '<article class="paper10"><small>Hari ' + n.day + '</small> '
+    + (ev && !n.responded ? '<span class="fineprint minus" data-expiry="' + esc(n.id) + '">' + expiryLabel(n) + '</span>' : '')
+    + (ev ? '<small class="fineprint ' + (ev.ownerOnly ? 'minus' : '') + '">' + (ev.ownerOnly ? '🔴 Penting · keputusanmu' : isMajor(ev) ? '🟠 Menengah' : '🟢 Receh') + '</small>' : '')
+    + '<h3>' + esc(n.title) + '</h3><p>' + esc(n.text) + '</p>'
+    + (n.responded
+      ? '<blockquote>' + (n.byAdvisor ? '🗂 Aspri · ' : '') + esc(n.response || 'Sudah ditanggapi') + '</blockquote>'
+      : ev ? ev.opts.map((o, i) => {
+         const sc = scaledEventCost32(o.cost || 0);
+         const desc = scaledOptDesc32(o);
+         return '<button class="reply10" data-v10="news:' + esc(n.id) + ':' + i + '" ' + (S.cash < sc ? 'disabled' : '') + '>' + esc(o.speech || o.t) + '<small>' + ((has('aspri13') || S.advisorUntil >= S.day) && best === i ? '✦ Saran aspri · ' : '') + esc(desc) + '</small></button>';
+        }).join('') : '')
+    + '</article>';
+  }).join('');
+
+  return intro + cards + (!S.inbox.length ? '<p class="quiet">Belum ada kabar masuk.</p>' : '');
+ };
+
+ // -------------------------------------------------------------------------
+ // #2, #3, #4, #1 RENDER POLISH:
+ //  - #3: Rename "Overview Staff" -> "Overview"
+ //  - #2: Collapsible Accordion per Role in Status Staff
+ //  - #1: Show exact per-staff x N staf math in Pelatihan & Bonus
+ //  - #4: Tighten gap between Trofi & Pasang peralatan kedai in Misi
+ // -------------------------------------------------------------------------
+ const openRoles32 = new Set();
+ const ROLE_ICONS_32 = {
+  head: '👑', barista: '☕', kasir: '🧾', runner: '🍽️', stock: '📦',
+  parkir: '🛵', tech: '🛠️', content: '📱', satpam: '🛡️', cleaner: '🧹', hrd: '📋'
+ };
+
+ const renderBefore32 = renderPanel;
+ renderPanel = function() {
+  syncLevelSlots32();
+  syncTeamCosts32();
+  renderBefore32();
+  if (awayMode) return;
+  const el = $('panelbody');
+
+  // #4: Tighten Trofi button spacing right next to Pasang peralatan kedai in Misi/Bangun
+  if (panel === 'build') {
+   const trophyBtn = [...el.querySelectorAll('button')].find(b => /🏆/.test(b.textContent) && !/Klaim/i.test(b.textContent));
+   const actWrap = el.querySelector('.build-actions31');
+   if (trophyBtn) {
+    trophyBtn.classList.add('trophy-tight32');
+    if (actWrap) actWrap.before(trophyBtn);
+   }
+  }
+
+  // #1, #2, #3: Staff panel upgrades
+  if (panel === 'staff') {
+   const roster = ensureStaffStats30();
+   const nStaff = roster.length;
+
+   // #3: Rename "Overview Staff" -> "Overview"
+   const ovBtn = el.querySelector('[data-stafftab30="manage"]');
+   if (ovBtn) ovBtn.textContent = '📊 Overview';
+
+   // #1: Refresh Pelatihan & Bonus tabs with transparent per-person x N staf costs!
+   if (staffSubTab30 === 'train') {
+    const oldSec = [...el.querySelectorAll('section.paper10')].find(s => /Pelatihan Massal/i.test(s.textContent));
+    if (oldSec) {
+     oldSec.innerHTML = '<h3>🎓 Pelatihan Massal Tim (' + nStaff + ' staf)</h3>'
+      + '<p>Biaya dihitung sesuai jumlah anggota tim aktif — makin besar tim, makin realistis anggarannya.</p>'
+      + MASS_TRAININGS_30.map(t => {
+       const tot = teamActionCost32(t.per || t.cost, nStaff);
+       const perLbl = nStaff > 0 ? (rup(t.per || t.cost) + '/staf × ' + nStaff + ' orang') : 'Belum ada staf';
+       return '<article class="item"><b>🎓 ' + esc(t.name) + '</b><small>' + esc(t.desc) + ' · <i>' + perLbl + '</i></small>'
+        + '<button type="button" class="primary" data-masstrain30="' + t.id + '" ' + (!nStaff || S.cash < tot ? 'disabled' : '') + '>Latih Tim · ' + rup(tot) + '</button></article>';
+      }).join('');
+    }
+   } else if (staffSubTab30 === 'bonus') {
+    const oldSec = [...el.querySelectorAll('section.paper10')].find(s => /Bonus & Liburan/i.test(s.textContent));
+    if (oldSec) {
+     oldSec.innerHTML = '<h3>🏖 Bonus &amp; Liburan Tim (' + nStaff + ' staf)</h3>'
+      + '<p>Biaya menyesuaikan jumlah kru aktif (' + nStaff + ' orang) agar lebih realistis. Menaikkan loyalitas semua staf.</p>'
+      + MASS_BONUSES_30.map(b => {
+       const tot = teamActionCost32(b.per || b.cost, nStaff);
+       const perLbl = nStaff > 0 ? (rup(b.per || b.cost) + '/staf × ' + nStaff + ' orang') : 'Belum ada staf';
+       return '<article class="item"><b>🏖 ' + esc(b.name) + '</b><small>' + esc(b.desc) + ' · <i>' + perLbl + '</i></small>'
+        + '<button type="button" class="primary" data-massbonus30="' + b.id + '" ' + (!nStaff || S.cash < tot ? 'disabled' : '') + '>Beri Apresiasi · ' + rup(tot) + '</button></article>';
+      }).join('');
+    }
+   } else if (staffSubTab30 === 'status') {
+    // #2: Replace flat role boxes with Collapsible Toggle Accordions!
+    for (const bx of [...el.querySelectorAll('.role-box31')]) bx.remove();
+    const allRoleKeys = Object.keys(ROLES);
+    el.insertAdjacentHTML('beforeend',
+     allRoleKeys.map(rk => {
+      const r = ROLES[rk];
+      const icon = ROLE_ICONS_32[rk] || '🧑‍🍳';
+      const members = roster.filter(p => p.role === rk);
+      if (!members.length) {
+       return '<section class="role-box31 vacant"><h4><span>🌑 ' + esc(r.name) + '</span><span class="role-tag31">0 / ' + r.max + ' · Kosong</span></h4>'
+        + '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px"><span>Jabatan ini belum terisi.</span>'
+        + '<button type="button" class="primary" style="min-height:30px!important;padding:4px 10px!important;font-size:11px!important" data-stafftab30="recruit">Rekrut →</button></div></section>';
+      }
+      const isOpen = openRoles32.has(rk);
+      return '<section class="role-box31">'
+       + '<button type="button" class="role-head32" data-roletoggle32="' + esc(rk) + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '">'
+        + '<span><b>' + icon + ' ' + esc(r.name) + '</b></span>'
+        + '<span style="display:inline-flex;align-items:center;gap:6px"><span class="role-tag31">' + members.length + ' / ' + r.max + ' aktif</span><span class="chev32">' + (isOpen ? '▾' : '▸') + '</span></span>'
+       + '</button>'
+       + '<div class="role-body32" ' + (isOpen ? '' : 'hidden') + '>'
+        + members.map(p => {
+         const loy = Math.round(p.loyalty ?? 80), sk = Math.min(100, staffLevel(p) * 2);
+         const lCol = loy >= 60 ? '#16a34a' : loy >= 30 ? '#d97706' : '#dc2626';
+         const pes = Math.round((r.wage || 15000) * 7 * 0.35 / 1000) * 1000;
+         return '<div class="staff-row31">'
+          + '<div class="staff-ava31">' + staffFaceSVG31(p.name, rk) + '</div>'
+          + '<div class="staff-info31">'
+           + '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">'
+            + '<div><b>' + esc(p.name) + '</b> <span class="role-tag31">' + esc(r.name) + '</span></div>'
+            + '<button type="button" class="secondary" style="min-height:26px!important;font-size:10.5px!important;padding:2px 7px!important" data-fire30="' + esc(p.id) + '">Pecat (' + rup(pes) + ')</button>'
+           + '</div>'
+           + '<small>❤️ Loyalitas ' + loy + '%</small><div class="bar30"><i style="width:' + loy + '%;background:' + lCol + '"></i></div>'
+           + '<small>⚡ Skill Lv. ' + staffLevel(p) + ' (' + sk + '%)</small><div class="bar30"><i style="width:' + sk + '%;background:#2563eb"></i></div>'
+          + '</div></div>';
+        }).join('')
+       + '</div></section>';
+     }).join('')
+    );
+   }
+  }
+ };
+
+ // -------------------------------------------------------------------------
+ // CLICK HANDLERS FOR v3.2:
+ //  - Status Staff Role Toggle (#2)
+ //  - Aspri Outsourcing 7H/14H (#5)
+ //  - Admin Sosmed Viral Endorse Decision (#6)
+ // -------------------------------------------------------------------------
+ document.addEventListener('click', e => {
+  // #2: Role toggle accordion
+  const rt = e.target.closest('[data-roletoggle32]');
+  if (rt) {
+   const rk = rt.dataset.roletoggle32;
+   if (openRoles32.has(rk)) openRoles32.delete(rk); else openRoles32.add(rk);
+   renderPanel();
+   return;
+  }
+
+  // #5: Aspri Outsourcing 7 hari (Rp3jt) / 14 hari (Rp5,5jt)
+  const ab = e.target.closest('[data-aspri32]');
+  if (ab && !ab.disabled) {
+   const days = Number(ab.dataset.aspri32);
+   const cost = days === 14 ? 5500000 : 3000000;
+   if (!spend(cost, 'Sewa Aspri Outsourcing ' + days + ' hari')) return;
+   S.extra += cost;
+   S.advisorUntil = Math.max(S.day - 1, S.advisorUntil || 0) + days;
+   autoNews();
+   note('🗂 Aspri Outsourcing disewa ' + days + ' hari (' + rup(cost) + ').');
+   toast('🗂 Aspri Outsourcing aktif sampai Hari ' + S.advisorUntil + '!');
+   save(); renderPanel(); updateHUD();
+   return;
+  }
+
+  // #6: Admin Sosmed Viral Endorse Gamble!
+  const eb = e.target.closest('[data-endorse32]');
+  if (eb && !eb.disabled) {
+   const [id, choice] = eb.dataset.endorse32.split(':');
+   const n = (S.inbox || []).find(x => String(x.id) === id);
+   if (!n || n.responded) return;
+   if (choice === 'skip') {
+    n.responded = true; n.read = true;
+    if (!n.isGood) {
+     adjustRating(0.03);
+     n.response = '🛡️ Tolak · Tepat sekali! Besoknya ' + n.celeb + ' benar-benar kena skandal netizen. Reputasi +0,03!';
+     toast('🛡️ Insting tajam! Kedaimu lolos dari drama viral.');
+    } else {
+     n.response = '🛡️ Tolak · Aman, meski ' + n.celeb + ' sempat ramai dibahas positif.';
+     toast('🛡️ Tawaran endorse dilewati. Kas tetap aman.');
+    }
+   } else if (choice === 'big' || choice === 'safe') {
+    const fee = choice === 'big' ? n.bigFee : n.safeFee;
+    if (!spend(fee, 'Endorse viral · ' + n.celeb)) return;
+    S.extra += fee;
+    n.responded = true; n.read = true;
+    const baseGainFol = Math.max(250, Math.round(S.followers * (choice === 'big' ? 0.12 : 0.05)) + (choice === 'big' ? 850 : 320));
+    if (n.isGood) {
+     const popGain = choice === 'big' ? 22 : 10;
+     const promoGain = choice === 'big' ? 75 : 35;
+     const ratGain = choice === 'big' ? 0.18 : 0.08;
+     S.followers = (S.followers || 0) + baseGainFol;
+     pop(popGain); S.promo += promoGain; adjustRating(ratGain);
+     n.response = '🔥 MELEDAK POSITIF! Konten ' + n.celeb + ' bikin antrean membludak · +' + baseGainFol.toLocaleString('id-ID') + ' followers · Pop +' + popGain + ' · Rating +' + ratGain.toFixed(2);
+     toast('🔥 Endorse ' + n.celeb + ' SUKSES BESAR! +' + baseGainFol.toLocaleString('id-ID') + ' followers!');
+     feed('@' + (S.socialAccount || 'wargakopi'), n.celeb + ' review kedai kita & langsung trending positif!');
+    } else {
+     // Viral jalur jelek!
+     const folDrop = Math.min(S.followers || 0, Math.round(baseGainFol * (choice === 'big' ? 0.65 : 0.2)));
+     const popDrop = choice === 'big' ? -12 : -3;
+     const ratDrop = choice === 'big' ? -0.25 : -0.05;
+     S.followers = Math.max(0, (S.followers || 0) - folDrop);
+     pop(popDrop); adjustRating(ratDrop);
+     n.response = (choice === 'big' ? '💥 BACKLASH VIRAL JALUR JELEK! ' : '⚠️ Drama kecil berhasil diredam tim. ')
+      + n.celeb + ' terseret kontroversi netizen · −' + folDrop.toLocaleString('id-ID') + ' followers · Pop ' + popDrop + ' · Rating ' + ratDrop.toFixed(2);
+     toast(choice === 'big' ? '💥 Waduh! ' + n.celeb + ' viral jalur jelek — kedai kena imbas!' : '⚠️ Ada drama kecil dari ' + n.celeb + ', untung tim siap redam!');
+     feed('@wargakopi', 'Waduh, kolaborasi sama ' + n.celeb + ' malah rame dihujat netizen!');
+    }
+   }
+   note(n.title + ' · ' + choice);
+   save(); renderPanel(); updateHUD();
+   return;
+  }
+ });
+
+ // Ensure scaled team costs are always synced before v3.0 click handlers run
+ document.addEventListener('click', e => {
+  if (e.target.closest('[data-masstrain30],[data-massbonus30]')) syncTeamCosts32();
+ }, true);
+
+})();
 
 // Sanitize any saved NPCs from older/newer versions before bootIdle runs
 if (Array.isArray(S.npcs)) { S.npcs.forEach(n => { if (!TYPES[n.type]) n.type = 0; }); }
