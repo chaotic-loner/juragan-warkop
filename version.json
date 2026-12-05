@@ -1,12 +1,11 @@
 {
-  "version": "3.4",
+  "version": "3.5",
   "changelog": [
-    "Indikator pekerja pembangunan kini tampil sebagai '3/3 tersedia' + dropdown toggle di HUD untuk melihat & mempercepat proyek aktif",
-    "Perbaikan bug tombol 'Buka bulan berikutnya' pada Tutup Buku agar selalu merespons 100%",
-    "Warna pengeluaran merah & pemasukan hijau diterapkan konsisten pada seluruh kartu Kavling",
-    "Menu Kawasan diganti menjadi Kopi Keliling (berevolusi dari Sepeda Kopi -> Motor -> Van -> Kios Mini -> Cabang Kecil Permanen)",
-    "Sistem Kontrak dirombak menjadi penawaran paket otomatis dengan batas waktu + toggle Auto-Terima khusus Manajer Operasional",
-    "Sistem Mood Staf baru (dipengaruhi jam operasional & bonus, memengaruhi kecepatan kerja) + aksi penyegaran dari Head Barista saat mood < 70%",
-    "Jarak meja & perabot dalam kafe diperlega dan seluruh rumah/kios/pohon di dalam blok jalan sekitar kafe dibersihkan agar kafe bebas melebar"
+    "Rebalance ekonomi F&B realistis standar UMK Indonesia (gaji Manajer Operasional Rp480rb/hr, HRD Rp320rb/hr, Barista Rp185rb/hr) seimbang dengan harga menu kafe & daya beli pelanggan",
+    "Tata letak Misi dirapikan (Challenge Era Aktif kini di bawah tombol Piala, Pasang Peralatan & Kontrak) dan istilah 'Ujian' diganti menjadi 'Challenge'",
+    "Target kas di Misi disederhanakan menjadi 'Posisi kas minimal' dengan angka bulat yang jelas",
+    "Perbaikan gaya tombol agar lebih membulat (tidak kotak kaku) dengan wrapping teks yang rapi di layar HP",
+    "Toggle pekerja pembangunan di HUD dibuat ringkas khusus informasi teks ('3/3 tersedia' + daftar proyek aktif) yang otomatis tertutup saat mengetuk area lain",
+    "Konflik pencurian tenant kini punya 3 opsi adil: Polisikan & Putus Kontrak, Balikin Sesuai Nilai & Maafkan, atau Wajib Balikin 2× Lipat"
   ]
 }
