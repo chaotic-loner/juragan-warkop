@@ -1,10 +1,15 @@
 {
-  "version": "2.2",
+  "version": "3.0",
   "changelog": [
-    "Perbaikan total urutan layer isometrik (counter dapur, meja kasir, meja tamu, dinding & karakter tidak lagi saling tembus/salah layer)",
-    "Jalur jalan pelanggan mengikuti lorong terbuka antar baris meja (tidak lagi menabrak meja/counter)",
-    "Pencahayaan malam realistis: luar kafe gelap, dalam kafe tetap hangat & terang selama masih buka/ada tamu, baru gelap setelah semua pulang",
-    "Logika followers diperbaiki: tidak bisa punya followers sebelum membuat akun Sosmed",
-    "Syarat naik level Lv. 5–60 dirombak langsung di empireChecks: setiap level wajib bangun/upgrade meja, tier kursi, kavling, peralatan, tenant & tim"
+    "Kursi menghadap ke meja di kedua sisi (tidak lagi menghadap ke depan semua)",
+    "Tanggal dikotaki terpisah rapi dari jam + lencana 👑 Saudagar berjarak lega",
+    "Perbaikan tombol × pada banner Kafe Viral dan dropdown Keluarga Resep",
+    "Piala berbeda warna per tingkat (Perunggu, Perak, Emas, Platinum) + visual Rak Piala di Prestasi",
+    "Jabatan baru Personalia (HRD), sistem Turnover Staf (bar Loyalitas & Skill + Pesangon PHK)",
+    "5 variasi Pelatihan Massal (Skill) & 5 variasi Bonus/Liburan Tim (Loyalitas)",
+    "Drama tenant nakal beragam (nyolong kas, tambang kripto, kabur tengah malam, spanduk) sesuai loyalitas kemitraan",
+    "Pekerja Pembangunan (maks 3 slot, bisa tambah dengan Diamond)",
+    "Navigasi tombol Kembali (←) & Tutup (×) di semua panel + sub-tab rapi di Tenant/Kavling & Struktur Tim",
+    "Avatar kocak untuk setiap Endorser + kotak Ujian Aktif & CCTV sejajar perabot di Misi/Bangun"
   ]
 }
