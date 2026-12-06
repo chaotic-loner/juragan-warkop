@@ -1,6 +1,7 @@
 {
-  "version": "4.2.1",
+  "version": "4.2.2",
   "changelog": [
+    "Perbaikan posisi meja Rooftop agar tidak menabrak Live Music/Bar/Teropong, penambahan animasi orang & pramusaji berjalan di Lantai 2 dan Rooftop, serta pembelian meja kembali disatukan ke satu tombol Tambah Meja",
     "Perbaikan slot beli meja Lantai 2 (meja 13–18) & Rooftop (meja 19–24) agar benar-benar bisa dibeli dan tampil nyata di lantai masing-masing + tombol langsung Beli Meja Lt. 2 / Rooftop",
     "Tombol pemilih lantai ala The Sims (Lt. 1 | Lt. 2 | ✨ Rooftop) + tangga fisik ke lantai atas, meja/kursi & tamu duduk di tiap lantai, serta 3 fasilitas eksklusif Rooftop (Live Music, Teropong Sunset, Mocktail Bar)",
     "Notifikasi Kabar Urgent diringkas jadi chip kecil '🔴 1 Urgent' di bawah jam sebelah kiri (tidak lagi menumpuk dengan Kafe Viral atau Pekerja)",
