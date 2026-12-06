@@ -1,10 +1,11 @@
 {
-  "version": "3.8",
+  "version": "3.9",
   "changelog": [
-    "Menu kini dikelompokkan rapi dengan toggle lipat per kategori (Kopi & Espresso, Teh & Minuman Segar, Roti & Pastry, Makanan Berat, Camilan)",
-    "Kejadian kemalingan malam kini memunculkan popup darurat berisi nominal kerugian pasti + animasi visual Maling (🥷) menyusup di kafe",
-    "Perbaikan bar Skill & Pelatihan Tim di popup Mutu agar langsung naik tiap kali melakukan Pelatihan Massal",
-    "Penyeimbangan target unit kontrak di Challenge Era (dari 5.000/8.000 menjadi 350–900 unit dengan waktu 5 hari) + setiap kontrak menyumbang 110–320 unit",
-    "Penambahan kembali syarat wajib upgrade level perabot & fasilitas (Meja/Kursi, Espresso, AC, Wi-Fi, Dekorasi, TV) untuk naik level hingga Lv. 60"
+    "Kategori Menu dirapikan menjadi Minuman, Makanan Berat & Makanan Ringan (tanpa duplikasi Roti/Snack)",
+    "Kotak Level di PC diletakkan pas di pojok kiri atas sejajar header agar tidak mepet",
+    "Menghapus 4 kotak bangunan pengganggu di belakang kafe & merapikan seluruh dinding kafe menjadi solid penuh (tanpa rangka/rel melayang)",
+    "Area Tenant kini melebar ke atas dan ke kanan dengan jarak lega sehingga bebas tumpang tindih & tidak lagi menabrak jalan timur",
+    "Klik kavling di peta kini langsung membuka detail kavling tersebut saja (tidak dialihkan ke Tenant) & tombol Tenant di layar utama diganti menjadi Property",
+    "Seluruh kavling (termasuk Sewa Sepeda Pagi) kini tersambung mulus ke jalan utama tanpa jalan buntu mengambang"
   ]
 }
