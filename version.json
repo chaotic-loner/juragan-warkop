@@ -1,6 +1,9 @@
 {
-  "version": "3.7",
+  "version": "3.7.3",
   "changelog": [
+    "Perbaikan krusial bug mentok Level 20 & error panel Misi/Bangun kosong/menampilkan Ulasan (data Level 21–60 dipulihkan sepenuhnya)",
+    "Perbaikan jalur jalan semua staf (Barista, Teknisi, Kang Parkir, Satpam, dll.) agar 100% bebas tembus/berdiri di atas tembok + merapikan pintu WC Tamu",
+    "Perbaikan langsung posisi indikator Pekerja agar selalu berada rapi di bawah tombol Wilayah/Kedai/Perbarui (tidak pernah menumpuk di PC maupun HP)",
     "Animasi pelanggan di kursi kini benar-benar duduk (lutut tertekuk, tidak berdiri) & layering mobil vs pohon diperbaiki",
     "Perbaikan tata letak HUD PC: kotak Wilayah tidak lagi bertabrakan dengan indikator Pekerja dan kotak Level kiri atas lebih rapi di pojok",
     "Kabar Urgent kini selalu tetap berada di paling atas (baik belum maupun sudah dijawab) + tab kategori Kabar (Semua, Urgent, Menengah, Ringan)",
