@@ -1015,7 +1015,7 @@ blockquote.tone-neutral33{background:#f1f5f9!important;border-left:4px solid #64
 </head><body><script>window.presentJW=(heading,message,choices)=>new Promise(resolve=>{const d=document.createElement('dialog');d.className='notice13';const hero=document.createElement('div');hero.className='notice14-hero';const h=document.createElement('h3');h.textContent=heading;hero.append(h);const body=document.createElement('div');body.className='notice14-body';const p=document.createElement('p');p.textContent=message;const acts=document.createElement('div');acts.className='notice14-actions';let answer=false;choices.forEach(([label,value],idx)=>{const b=document.createElement('button');b.className=(idx===choices.length-1&&choices.length>1)||choices.length===1?'primary14':'secondary14';b.textContent=label;b.onclick=()=>{answer=value;d.close()};acts.append(b)});body.append(p,acts);d.append(hero,body);d.onclose=()=>{d.remove();resolve(answer)};document.body.append(d);d.showModal()});
 window.askJW=msg=>window.presentJW('Konfirmasi kedai',msg,[['Batal',false],['Lanjutkan',true]]);
 window.messageJW=msg=>window.presentJW('Pemberitahuan',msg,[['Mengerti',true]]);
-</script><div id="jw-gate"><div class="jw-card"><div style="font-size:52px">☕</div><small>CHAOTIC LONER STUDIO · EDISI NUSANTARA</small><h1>Juragan Warkop</h1><p id="jw-message" role="status">Memuat akun…</p><button id="jw-login" hidden>Masuk dengan Google</button><button id="jw-retry" hidden>Coba lagi</button><button id="jw-switch" hidden>Ganti akun</button><small>v4.2 · Diamond simulasi</small></div></div><div id="jw-account" hidden><b id="jw-user"></b><span id="jw-status" role="status">Cloud…</span><button id="jw-save">Simpan</button><button id="jw-backup">Cadangan</button><button id="ownerAccess" hidden>🛠 Admin Diamond</button><button id="jw-logout">Keluar</button><small>v4.2</small></div><aside id="jw-update" hidden><b id="jw-update-title"></b><p id="jw-update-notes"></p><button id="jw-update-now">↻ Simpan &amp; perbarui</button><button id="jw-update-later">Nanti</button></aside><aside id="jw-conflict" hidden><b>🔄 Sesi aktif di perangkat lain</b><p>Progres baru terdeteksi dari perangkat lain. Muat progres terbaru dari cloud, atau ambil alih sesi di perangkat ini.</p><button id="jw-conflict-reload">↻ Lanjutkan dari Cloud</button><button id="jw-conflict-takeover" style="background:#b45309">⚡ Ambil Alih di Sini</button><button id="jw-conflict-backup" style="background:#52665f">⤓ Cadangan</button></aside><dialog id="ownerDialog" aria-labelledby="ownerTitle"><small>AKUN PENGUJI</small><h2 id="ownerTitle">💎 Diamond tes</h2><p id="ownerBalance"></p><div class="moregrid"><button data-grant="1000">+1.000</button><button data-grant="10000">+10.000</button><button data-grant="100000">+100.000</button></div><p role="status" id="ownerResult"></p><button id="ownerFeedback">💌 Baca saran pemain</button><div id="ownerFeedbackRows" aria-live="polite"></div><button id="ownerClose">Kembali ke kedai</button></dialog><main id="app"><header><div class="brand"><div class="brandmark"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 13h16v9q0 5-8 5t-8-5zM22 15h3q5 0 3 5-1 2-6 2M4 28h23M11 9q-3-3 0-6M17 9q-3-3 0-6"/></svg></div><div><div class="eyebrow">Management · v4.2</div><strong>Juragan Warkop</strong></div></div><div class="money"><div class="money-top"><div class="money-cash"><small>KAS USAHA</small><b id="cash">Rp450.000</b></div><button id="gem" class="headgem" aria-label="Toko Diamond">💎 30</button></div><div class="money-sub"><span id="valuation13" class="asset13">🏦 Total aset Rp450.000</span><button class="budget" id="budget" aria-label="Buka rincian pengeluaran"></button></div></div></header><div class="toolbar"><div class="clock"><span id="day">Hari 1</span><b id="clock">08:00</b><small id="status">● BUKA</small></div><div class="speeds"><button id="pause" aria-label="Jeda">Ⅱ</button><button data-speed="1" class="active">1×</button><button data-speed="2">2×</button><button data-speed="4">4×</button><button id="sound" aria-label="Suara">♪</button></div></div><div class="levelline" id="levelline"><div class="lvlleft"><b id="lvlnamehud">Lv. 1 · Warkop Gang Kopi</b><small id="lvldesc">Progres ke level berikutnya</small></div><div class="lvlright"><span id="lvlpct">0%</span></div><div class="xpbar"><i id="xpfill" style="width:0%"></i></div><small id="xplabel">0 / 0 syarat</small></div><div class="scene"><canvas id="world" width="480" height="300" aria-label="Simulasi warkop dengan pelanggan berjalan dan duduk"></canvas><div class="tag"><span id="leveltag">LV. 1</span><b id="shopname">Warkop Gang Kopi</b></div><div class="tag tagright"><span>REPUTASI</span><b id="rating">★ 3,5</b><span id="popularity">Pop. 12</span></div><div id="sideleft" class="dock sideleft"><button class="dockbtn gold" data-quick="goal">🎯<span>Misi</span></button><button class="dockbtn" data-quick="build">🏗️<span>Bangun</span></button><button class="dockbtn" data-quick="menu">☕<span>Menu</span></button><button class="dockbtn" data-quick="staff">🧑‍🍳<span>Tim</span></button><button class="dockbtn" data-quick="settings">☰<span>Lainnya</span></button></div><div id="sideright" class="dock sideright"><button class="dockbtn" data-quick="reviews">⭐<span>Ulasan</span><em id="badgeReviews" class="badge hidden">0</em></button><button class="dockbtn" data-quick="inbox">📰<span>Kabar</span><em id="badgeInbox" class="badge hidden">0</em></button><button class="dockbtn" data-quick="social">📱<span>Sosmed</span></button><button class="dockbtn" data-quick="business">💰<span>Keuangan</span></button><button class="dockbtn blue" data-quick="city">🌍<span>Jaringan</span></button></div><div id="daynote" role="status" hidden></div><div id="toast" class="toast"></div></div><div class="metrics"><div class="metric"><span>PELANGGAN</span><b id="customers">0 / 4</b></div><div class="metric"><span>TERJUAL</span><b id="sold">0</b></div><div class="metric"><span>LABA HARI INI</span><b id="profit" class="positive">Rp0</b></div><div class="metric"><span>ANTREAN</span><b id="queue">0</b></div></div><div class="goal" id="goalclick" role="button" tabindex="0"><div class="star">★</div><div class="goaltext"><b id="goalname">Layani 8 pelanggan</b><div class="bar"><i id="goalbar" style="width:0%"></i></div><small id="goalprogress">0 / 8</small></div><div class="goalreward" id="reward">+Rp35.000</div></div><nav class="nav" id="nav"></nav><div class="extras" id="extras"><button data-extra="lab">⚗ Racik</button><button data-extra="social">☏ WarkopNet</button><button data-extra="city">▦ Kota</button></div><div class="footerline"><div class="tip" id="tip">Pelanggan datang otomatis. Atur menu, tambah kursi, dan kembangkan warkop.</div><button id="settings">☷ Opsi</button></div></main><div class="shade" id="shade"><section class="panel" role="dialog" aria-modal="true" aria-label="Menu permainan"><div class="panelhead"><button id="panelback30" class="pback30" aria-label="Kembali" hidden>←</button><h2 id="paneltitle"></h2><button id="close" class="close" aria-label="Tutup">×</button></div><div id="panelbody"></div></section></div><input id="importfile" type="file" accept="application/json,.json" hidden>
+</script><div id="jw-gate"><div class="jw-card"><div style="font-size:52px">☕</div><small>CHAOTIC LONER STUDIO · EDISI NUSANTARA</small><h1>Juragan Warkop</h1><p id="jw-message" role="status">Memuat akun…</p><button id="jw-login" hidden>Masuk dengan Google</button><button id="jw-retry" hidden>Coba lagi</button><button id="jw-switch" hidden>Ganti akun</button><small>v4.2.1 · Diamond simulasi</small></div></div><div id="jw-account" hidden><b id="jw-user"></b><span id="jw-status" role="status">Cloud…</span><button id="jw-save">Simpan</button><button id="jw-backup">Cadangan</button><button id="ownerAccess" hidden>🛠 Admin Diamond</button><button id="jw-logout">Keluar</button><small>v4.2.1</small></div><aside id="jw-update" hidden><b id="jw-update-title"></b><p id="jw-update-notes"></p><button id="jw-update-now">↻ Simpan &amp; perbarui</button><button id="jw-update-later">Nanti</button></aside><aside id="jw-conflict" hidden><b>🔄 Sesi aktif di perangkat lain</b><p>Progres baru terdeteksi dari perangkat lain. Muat progres terbaru dari cloud, atau ambil alih sesi di perangkat ini.</p><button id="jw-conflict-reload">↻ Lanjutkan dari Cloud</button><button id="jw-conflict-takeover" style="background:#b45309">⚡ Ambil Alih di Sini</button><button id="jw-conflict-backup" style="background:#52665f">⤓ Cadangan</button></aside><dialog id="ownerDialog" aria-labelledby="ownerTitle"><small>AKUN PENGUJI</small><h2 id="ownerTitle">💎 Diamond tes</h2><p id="ownerBalance"></p><div class="moregrid"><button data-grant="1000">+1.000</button><button data-grant="10000">+10.000</button><button data-grant="100000">+100.000</button></div><p role="status" id="ownerResult"></p><button id="ownerFeedback">💌 Baca saran pemain</button><div id="ownerFeedbackRows" aria-live="polite"></div><button id="ownerClose">Kembali ke kedai</button></dialog><main id="app"><header><div class="brand"><div class="brandmark"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 13h16v9q0 5-8 5t-8-5zM22 15h3q5 0 3 5-1 2-6 2M4 28h23M11 9q-3-3 0-6M17 9q-3-3 0-6"/></svg></div><div><div class="eyebrow">Management · v4.2.1</div><strong>Juragan Warkop</strong></div></div><div class="money"><div class="money-top"><div class="money-cash"><small>KAS USAHA</small><b id="cash">Rp450.000</b></div><button id="gem" class="headgem" aria-label="Toko Diamond">💎 30</button></div><div class="money-sub"><span id="valuation13" class="asset13">🏦 Total aset Rp450.000</span><button class="budget" id="budget" aria-label="Buka rincian pengeluaran"></button></div></div></header><div class="toolbar"><div class="clock"><span id="day">Hari 1</span><b id="clock">08:00</b><small id="status">● BUKA</small></div><div class="speeds"><button id="pause" aria-label="Jeda">Ⅱ</button><button data-speed="1" class="active">1×</button><button data-speed="2">2×</button><button data-speed="4">4×</button><button id="sound" aria-label="Suara">♪</button></div></div><div class="levelline" id="levelline"><div class="lvlleft"><b id="lvlnamehud">Lv. 1 · Warkop Gang Kopi</b><small id="lvldesc">Progres ke level berikutnya</small></div><div class="lvlright"><span id="lvlpct">0%</span></div><div class="xpbar"><i id="xpfill" style="width:0%"></i></div><small id="xplabel">0 / 0 syarat</small></div><div class="scene"><canvas id="world" width="480" height="300" aria-label="Simulasi warkop dengan pelanggan berjalan dan duduk"></canvas><div class="tag"><span id="leveltag">LV. 1</span><b id="shopname">Warkop Gang Kopi</b></div><div class="tag tagright"><span>REPUTASI</span><b id="rating">★ 3,5</b><span id="popularity">Pop. 12</span></div><div id="sideleft" class="dock sideleft"><button class="dockbtn gold" data-quick="goal">🎯<span>Misi</span></button><button class="dockbtn" data-quick="build">🏗️<span>Bangun</span></button><button class="dockbtn" data-quick="menu">☕<span>Menu</span></button><button class="dockbtn" data-quick="staff">🧑‍🍳<span>Tim</span></button><button class="dockbtn" data-quick="settings">☰<span>Lainnya</span></button></div><div id="sideright" class="dock sideright"><button class="dockbtn" data-quick="reviews">⭐<span>Ulasan</span><em id="badgeReviews" class="badge hidden">0</em></button><button class="dockbtn" data-quick="inbox">📰<span>Kabar</span><em id="badgeInbox" class="badge hidden">0</em></button><button class="dockbtn" data-quick="social">📱<span>Sosmed</span></button><button class="dockbtn" data-quick="business">💰<span>Keuangan</span></button><button class="dockbtn blue" data-quick="city">🌍<span>Jaringan</span></button></div><div id="daynote" role="status" hidden></div><div id="toast" class="toast"></div></div><div class="metrics"><div class="metric"><span>PELANGGAN</span><b id="customers">0 / 4</b></div><div class="metric"><span>TERJUAL</span><b id="sold">0</b></div><div class="metric"><span>LABA HARI INI</span><b id="profit" class="positive">Rp0</b></div><div class="metric"><span>ANTREAN</span><b id="queue">0</b></div></div><div class="goal" id="goalclick" role="button" tabindex="0"><div class="star">★</div><div class="goaltext"><b id="goalname">Layani 8 pelanggan</b><div class="bar"><i id="goalbar" style="width:0%"></i></div><small id="goalprogress">0 / 8</small></div><div class="goalreward" id="reward">+Rp35.000</div></div><nav class="nav" id="nav"></nav><div class="extras" id="extras"><button data-extra="lab">⚗ Racik</button><button data-extra="social">☏ WarkopNet</button><button data-extra="city">▦ Kota</button></div><div class="footerline"><div class="tip" id="tip">Pelanggan datang otomatis. Atur menu, tambah kursi, dan kembangkan warkop.</div><button id="settings">☷ Opsi</button></div></main><div class="shade" id="shade"><section class="panel" role="dialog" aria-modal="true" aria-label="Menu permainan"><div class="panelhead"><button id="panelback30" class="pback30" aria-label="Kembali" hidden>←</button><h2 id="paneltitle"></h2><button id="close" class="close" aria-label="Tutup">×</button></div><div id="panelbody"></div></section></div><input id="importfile" type="file" accept="application/json,.json" hidden>
 <script>
 'use strict';
 window.startJuragan=function(initial,onSave){
@@ -2926,7 +2926,7 @@ function renderFixture(f,x,y,t){return;
   if(g==='mast')for(let i=0;i<t;i++)part(.1+i*.34,.3,h-.25,.1,.13,1+t*.14,dark)
  }
 }
-function annex(){ /* removed in v4.2 */ }
+function annex(){ /* removed in v4.2.1 */ }
 function fixtureDesk(){
  const tiers=improvements();return hero60('🧰','Peralatan kedai','Perlengkapan menunjang operasi kedai. Biaya rawat masuk tagihan harian.')+
  '<div class="paper10"><label>Bagian <select id="gear60">'+Object.entries(fixtureNames).map(([k,v])=>'<option value="'+k+'" '+(k===fixtureGroup?'selected':'')+'>'+v+'</option>').join('')+'</select></label>'+'</div>'+
@@ -3095,7 +3095,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-brea
  if(b.hasAttribute('data-hours12')){const open=+$('open12').value,close=+$('close12').value;if(close-open<4){toast('Pilih minimal 4 jam buka.');return}S.nextHours={open,close};save();toast('Mulai besok · '+open+'.00–'+close+'.00');return}
  const due=S.investments.filter(i=>i.id===b.dataset.break12&&!isPledged(i)&&S.day<i.maturity);if(!due.length)return;const cash=due.reduce((s,i)=>s+i.value,0),fee=due.reduce((s,i)=>s+Math.ceil(i.amount*.02),0);if(!await window.askJW('Cairkan seluruh deposito yang belum jatuh tempo pada tenor ini? Denda '+rup(fee)+'. Kas diterima '+rup(cash-fee)+'.'))return;if(due.some(i=>!S.investments.includes(i)||isPledged(i)||S.day>=i.maturity)||due.reduce((n,i)=>n+i.value,0)!==cash){toast('Posisi berubah. Periksa nilai terbaru.');return}cashEntry(cash,'Pencairan modal');cashEntry(-fee,'Denda pencairan deposito');trackYield(due[0].name,-fee);S.investToday-=fee;S.investLifetime-=fee;S.financeNet+=cash-fee;S.investments=S.investments.filter(i=>!due.includes(i));save();renderPanel();updateHUD()
 });
-function releaseNotes(force=false){const k=key+':notes3.1';try{if(!force&&localStorage.getItem(k))return}catch{}const d=document.createElement('dialog');d.className='notes12';d.innerHTML='<small>JURAGAN WARKOP · V3.1</small><h2>Apa yang baru di v4.2?</h2><ul><li>✨ <b>HUD Atas Rapi</b> — Kas, Total Aset, Biaya Harian &amp; ikon Diamond SVG tidak lagi tumpang tindih.</li><li>👥 <b>14 Komunitas &amp; 25 Pelanggan Berkostum</b> — Daya beli bertingkat (hingga 4–5 item/kunjungan), syarat iklan/followers, notifikasi komunitas baru, &amp; kostum unik (termasuk Influencer nyentrik!).</li><li>⚡ <b>Menu Manajemen Cepat</b> — Toko, Promosi, Pinjaman, Stok &amp; Tenant langsung di luar menu Lainnya.</li><li>🏆 <b>Popup Visual Baru</b> — Trofi emas besar &amp; lencana Diamond yang lebih meriah.</li><li>🧑‍🍳 <b>Target Tim Seimbang</b> — Target kru naik hingga 11+ staf agar semua jabatan berperan penting.</li><li>🏛 <b>Arsitektur Kafe Nyata</b> — 7 gaya arsitektur langsung mengubah seluruh bangunan kafe di peta.</li><li>🛍 <b>Teras Tenant Nyambung</b> — 6 kios tenant menempel di sayap kafe; pelanggan mampir jajan &amp; memberi komisi!</li></ul><button class="primary full">Mantap, lanjut kelola kedai!</button>';d.querySelector('button').onclick=()=>{try{localStorage.setItem(k,'1')}catch{}d.close()};d.onclose=()=>d.remove();document.body.append(d);d.showModal()}
+function releaseNotes(force=false){const k=key+':notes3.1';try{if(!force&&localStorage.getItem(k))return}catch{}const d=document.createElement('dialog');d.className='notes12';d.innerHTML='<small>JURAGAN WARKOP · V3.1</small><h2>Apa yang baru di v4.2.1?</h2><ul><li>✨ <b>HUD Atas Rapi</b> — Kas, Total Aset, Biaya Harian &amp; ikon Diamond SVG tidak lagi tumpang tindih.</li><li>👥 <b>14 Komunitas &amp; 25 Pelanggan Berkostum</b> — Daya beli bertingkat (hingga 4–5 item/kunjungan), syarat iklan/followers, notifikasi komunitas baru, &amp; kostum unik (termasuk Influencer nyentrik!).</li><li>⚡ <b>Menu Manajemen Cepat</b> — Toko, Promosi, Pinjaman, Stok &amp; Tenant langsung di luar menu Lainnya.</li><li>🏆 <b>Popup Visual Baru</b> — Trofi emas besar &amp; lencana Diamond yang lebih meriah.</li><li>🧑‍🍳 <b>Target Tim Seimbang</b> — Target kru naik hingga 11+ staf agar semua jabatan berperan penting.</li><li>🏛 <b>Arsitektur Kafe Nyata</b> — 7 gaya arsitektur langsung mengubah seluruh bangunan kafe di peta.</li><li>🛍 <b>Teras Tenant Nyambung</b> — 6 kios tenant menempel di sayap kafe; pelanggan mampir jajan &amp; memberi komisi!</li></ul><button class="primary full">Mantap, lanjut kelola kedai!</button>';d.querySelector('button').onclick=()=>{try{localStorage.setItem(k,'1')}catch{}d.close()};d.onclose=()=>d.remove();document.body.append(d);d.showModal()}
 const baseHUD12=updateHUD;updateHUD=function(){baseHUD12();const b=document.querySelector('[data-quick="inbox"]');b?.classList.toggle('urgentDock',S.inbox.some(n=>!n.responded&&EVENTS[n.eventIndex]?.ownerOnly))};
 function watchLocalBuild(){
  if(!/^https?:$/.test(location.protocol))return;
@@ -3167,7 +3167,7 @@ function architecture(){
  if(idx===5){box(3,-1,z+.5,7,2.5,.35,'#749466');for(let j=0;j<4;j++)leafy(4+j*1.7,3,j)}
  if(idx===6){for(let j=0;j<9;j++)box(3+j,1.65,z-3,.15,.3,2.5,'#874536');paintedSign(8,2,z,'KOPI BOX')}
  }
- /* fixture junkyard removed in v4.2 */
+ /* fixture junkyard removed in v4.2.1 */
  for(const i of S.tenants13||[]){const x=-12-i*4.2;box(x,15,.1,3,2,1.6,'#b79064');box(x-.2,14.8,3,3.4,2.5,.32,['#da865a','#6d9a86','#8a9db2','#d4a45c'][i]);paintedSign(x+1.2,17,3.4,tenantNames[i])}
  if(S.camera13){box(1,7,4,.4,.4,1.2,'#687578');box(1,7.2,5,1.4,.65,.55,'#d4dccf')}
  if(lv>=6){box(-7,4,.8,2,1,2,'#687b78');box(-7.1,3.8,2.8,2.3,1.4,.24,'#ced7c8');box(-8.3,12.6,.8,1.5,.9,1.3,'#dae6de')}
@@ -4034,12 +4034,12 @@ draw = function() {
   }
  }
  ground(0, shopDepth(), 6, 28 - shopDepth(), '#d0b99a');
- /* removed 4 ugly boxes behind cafe in v4.2 */
+ /* removed 4 ugly boxes behind cafe in v4.2.1 */
  for (let i = 0; i < 7; i++) leafy(-24 + i * 11, 29.3, i);
 
  const t = theme(), a = (S.style13 != null && ARCH_STYLES_14[S.style13]) ? ARCH_STYLES_14[S.style13] : null;
  box(0, 0, 5.65, shopWidth(), 1, .4, t.edge);
- /* cleaned stray roof blocks in v4.2 */
+ /* cleaned stray roof blocks in v4.2.1 */
  for (let i = 0; i < 5; i++) box(1 + i * .8, 2.3, 3, .45, .5, 1, i % 2 ? '#eee1a9' : '#ab715a');
  for (let i = 0; i < 5; i++) box(-2 + i * 5, shopDepth() + 1, -.25, 4.7, 2, .22, '#dbc5a8');
  box(9, shopDepth() + 1, .1, .35, .35, 3.5, t.wood);
@@ -4061,7 +4061,7 @@ draw = function() {
   box(0, 8, z + .7, .35, 3.0, 3.6, t.wall); box(0, 13.4, z + .7, .35, Math.max(1, shopDepth() - 13.4), 3.6, t.wall);
   box(1, 2, z + 1, 5, 2, 2, t.wood);
   shopDetail(z, f);
-  for (let i = 0; i < S.tables.length; i++) {
+  for (let i = 0; i < Math.min(12, S.tables.length); i++) {
    if (i % floors !== f) continue;
    let k = Math.floor(i / floors), [x, y] = tableSpot(k), tier = itemTier('tables');
    box(x, y, z + 1, .8, .8, 1.3, '#776044');
@@ -7536,7 +7536,7 @@ renderPanel = function() {
 
 
 // ============================================================================
-// JURAGAN WARKOP v4.2 — ALL 21 POLISH & CONTENT UPGRADES!
+// JURAGAN WARKOP v4.2.1 — ALL 21 POLISH & CONTENT UPGRADES!
 // ============================================================================
 
 // --- 1. AUTO-STRIP SPACES ON SOCIAL USERNAME INPUT ---
@@ -7909,7 +7909,7 @@ function staffFaceSVG31(name, role) {
   + '</svg>';
 }
 
-// --- MASTER v4.2 PANEL & BADGE ENHANCEMENTS ---
+// --- MASTER v4.2.1 PANEL & BADGE ENHANCEMENTS ---
 const renderPanelBefore31 = renderPanel;
 renderPanel = function() {
  renderPanelBefore31();
@@ -7971,7 +7971,7 @@ renderPanel = function() {
     + '<button type="button" class="' + (staffSubTab30 === 'hours' ? 'active' : '') + '" data-stafftab30="hours">🕙 Jam Buka</button>';
   }
 
-  // Hide legacy mixed sections when in our clean v4.2 tabs
+  // Hide legacy mixed sections when in our clean v4.2.1 tabs
   if (['manage', 'recruit', 'status'].includes(staffSubTab30)) {
    for (const ch of [...el.children]) {
     if (ch !== oldTabs) ch.hidden = true;
@@ -8047,7 +8047,7 @@ renderPanel = function() {
  }
 };
 
-// Event handlers for v4.2: Direct hire (including HRD & Cleaner!), Audio toggles, Safe Reset!
+// Event handlers for v4.2.1: Direct hire (including HRD & Cleaner!), Audio toggles, Safe Reset!
 document.addEventListener('click', async e => {
  const hb = e.target.closest('[data-hire31]');
  if (hb && !hb.disabled) {
@@ -8123,7 +8123,7 @@ updateHUD = function() {
 
 
 // ============================================================================
-// JURAGAN WARKOP v4.2 — ECONOMY, TEAM SCALING, ACCORDION & KABAR UPGRADES!
+// JURAGAN WARKOP v4.2.1 — ECONOMY, TEAM SCALING, ACCORDION & KABAR UPGRADES!
 // ============================================================================
 (function initJuraganV32() {
 
@@ -8131,16 +8131,11 @@ updateHUD = function() {
  // #10. STRICT TABLE CAP PER LEVEL & ALIGNED LEVEL-UP REQUIREMENTS
  // No more buying 12 tables at Lv. 6 when Lv. 7 only requires 10!
  // -------------------------------------------------------------------------
- const FULL_SLOTS_32 = [0, 3, 1, 4, 2, 5, 6, 7, 8, 9, 10, 11];
+ const FULL_SLOTS_32 = [0, 3, 1, 4, 2, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23];
  function tableCapForLevel32(lv) {
-  if (lv <= 1) return 3;
-  if (lv === 2) return 5;
-  if (lv === 3) return 7;
-  if (lv === 4) return 8;
-  if (lv === 5) return 9;
-  if (lv === 6) return 10;
-  if (lv === 7) return 11;
-  return 12;
+  const base = lv <= 1 ? 3 : lv === 2 ? 5 : lv === 3 ? 7 : lv === 4 ? 8 : lv === 5 ? 9 : lv === 6 ? 10 : lv === 7 ? 11 : 12;
+  const bonus = (S?.floor2_41 ? 6 : 0) + (S?.rooftop41 ? 6 : 0);
+  return Math.min(24, base + bonus);
  }
  function syncLevelSlots32() {
   for (let lv = 1; lv < LEVELS.length; lv++) {
@@ -8582,7 +8577,7 @@ updateHUD = function() {
  };
 
  // -------------------------------------------------------------------------
- // CLICK HANDLERS FOR v4.2:
+ // CLICK HANDLERS FOR v4.2.1:
  //  - Status Staff Role Toggle (#2)
  //  - Aspri Outsourcing 7H/14H (#5)
  //  - Admin Sosmed Viral Endorse Decision (#6)
@@ -8671,7 +8666,7 @@ updateHUD = function() {
 
 
 // ============================================================================
-// JURAGAN WARKOP v4.2 — IG SOSMED, COLLAPSIBLE MENUS, REAL EXPANDING WING,
+// JURAGAN WARKOP v4.2.1 — IG SOSMED, COLLAPSIBLE MENUS, REAL EXPANDING WING,
 // URGENT NEWS SORTING, EMOTIONAL OUTCOMES, HRD ACTIONS & SHORT HUD CASH!
 // ============================================================================
 (function initJuraganV33() {
@@ -9075,7 +9070,7 @@ updateHUD = function() {
  };
 
  // -------------------------------------------------------------------------
- // CLICK HANDLERS FOR v4.2
+ // CLICK HANDLERS FOR v4.2.1
  // -------------------------------------------------------------------------
  document.addEventListener('click', async e => {
   // #1 & #9: Collapsible accordion toggles
@@ -9177,7 +9172,7 @@ updateHUD = function() {
 
 
 // ============================================================================
-// JURAGAN WARKOP v4.2 — WORKER DROPDOWN (3/3 TERSEDIA), KOPI KELILING,
+// JURAGAN WARKOP v4.2.1 — WORKER DROPDOWN (3/3 TERSEDIA), KOPI KELILING,
 // AUTO-GENERATED TIMED KONTRAK + OPS MANAGER, & STAFF MOOD + HEAD BARISTA!
 // ============================================================================
 (function initJuraganV34() {
@@ -9538,7 +9533,7 @@ updateHUD = function() {
  });
 
  // -------------------------------------------------------------------------
- // RENDER & HUD HOOKS FOR v4.2
+ // RENDER & HUD HOOKS FOR v4.2.1
  // -------------------------------------------------------------------------
  const renderBefore34 = renderPanel;
  renderPanel = function() {
@@ -9630,7 +9625,7 @@ updateHUD = function() {
  };
 
  // -------------------------------------------------------------------------
- // CLICK HANDLERS FOR v4.2
+ // CLICK HANDLERS FOR v4.2.1
  // -------------------------------------------------------------------------
  document.addEventListener('click', e => {
   if (e.target.closest('[data-wdropclose34]')) {
@@ -9721,7 +9716,7 @@ updateHUD = function() {
 
 
 // ============================================================================
-// JURAGAN WARKOP v4.2 — REALISTIC INDONESIAN F&B ECONOMY, CLEAN MISI LAYOUT,
+// JURAGAN WARKOP v4.2.1 — REALISTIC INDONESIAN F&B ECONOMY, CLEAN MISI LAYOUT,
 // ROUND CASH TARGETS, & PURE-INFO WORKER TOGGLE!
 // ============================================================================
 (function initJuraganV35() {
@@ -9881,7 +9876,7 @@ updateHUD = function() {
 
 
 // ============================================================================
-// JURAGAN WARKOP v4.2 — INTERACTIVE MUTU BREAKDOWN POPUP WITH PROGRESS BARS
+// JURAGAN WARKOP v4.2.1 — INTERACTIVE MUTU BREAKDOWN POPUP WITH PROGRESS BARS
 // + REACHABLE 99% QUALITY FORMULA + CHALLENGE ERA CONTRACT SYNC!
 // ============================================================================
 (function initJuraganV36() {
@@ -9980,7 +9975,7 @@ updateHUD = function() {
 
 
 // ============================================================================
-// JURAGAN WARKOP v4.2 — LV 21-60 PROGRESSION FIX, GADAI REDEEM/FORECLOSE,
+// JURAGAN WARKOP v4.2.1 — LV 21-60 PROGRESSION FIX, GADAI REDEEM/FORECLOSE,
 // KABAR CATEGORY FILTERS, BULLETPROOF BAGIKAN, SMOOTH TRAINING BAR & PC HUD!
 // ============================================================================
 (function initJuraganV37() {
@@ -10262,7 +10257,7 @@ updateHUD = function() {
  };
 
  // -------------------------------------------------------------------------
- // CLICK HANDLERS FOR v4.2
+ // CLICK HANDLERS FOR v4.2.1
  // -------------------------------------------------------------------------
  document.addEventListener('click', e => {
   // #6: Kabar category filter tabs
@@ -10310,7 +10305,7 @@ updateHUD = function() {
 
 
 // ============================================================================
-// v4.2: WALL-SAFE STAFF PATHS (ZERO STAFF WALKING THROUGH/ON WALLS!)
+// v4.2.1: WALL-SAFE STAFF PATHS (ZERO STAFF WALKING THROUGH/ON WALLS!)
 // ============================================================================
 (function fixStaffWalls372() {
  staffPaths.barista = [[-6.8, 3.8], [-3.4, 3.8], [-2.2, 4.4], [-4.8, 5.2]];
@@ -10332,7 +10327,7 @@ updateHUD = function() {
 
 
 // ============================================================================
-// JURAGAN WARKOP v4.2 — MENU SUB-CATEGORY TOGGLES, VISUAL THIEF + POPUP,
+// JURAGAN WARKOP v4.2.1 — MENU SUB-CATEGORY TOGGLES, VISUAL THIEF + POPUP,
 // FIXED TRAINING MUTU BAR, FAIR CONTRACT UNITS & FACILITY UPGRADE GATES!
 // ============================================================================
 (function initJuraganV38() {
@@ -10574,7 +10569,7 @@ updateHUD = function() {
 
 
 // ============================================================================
-// JURAGAN WARKOP v4.2 — TENANT COURTYARD SPACING & DIRECT KAVLING INSPECTOR!
+// JURAGAN WARKOP v4.2.1 — TENANT COURTYARD SPACING & DIRECT KAVLING INSPECTOR!
 // ============================================================================
 (function initJuraganV39() {
 
@@ -10665,7 +10660,7 @@ updateHUD = function() {
 
 
 // ============================================================================
-// JURAGAN WARKOP v4.2 — LANTAI 2 & ROOFTOP (48 KURSI), NORTHWARD EXPANSION,
+// JURAGAN WARKOP v4.2.1 — LANTAI 2 & ROOFTOP (48 KURSI), NORTHWARD EXPANSION,
 // CLOSING-TIME DISMISSAL, IG URGENT ALERTS, BOXED KABAR & DYNAMIC DECAY!
 // ============================================================================
 (function initJuraganV41() {
@@ -10890,15 +10885,22 @@ updateHUD = function() {
   // #2: Add Lantai 2 & Rooftop Lounge Expansion Cards inside Bangun & Upgrade (`build`)!
   if (panel === 'build') {
    const f2Cost = 28000000, rtCost = 85000000;
+   const f2Tables = Math.max(0, Math.min(6, S.tables.length - 12));
+   const rtTables = Math.max(0, Math.min(6, S.tables.length - 18));
+   const tCost = tableCost();
    const floorCard = '<section class="paper10" style="border:1.5px solid #1f5e4a">'
-    + '<h3>🏢 Ekspansi Tingkat &amp; Rooftop (' + S.tables.length + ' meja · ' + (S.tables.length * 2) + ' kursi)</h3>'
-    + '<p style="font-size:12px;margin:0 0 8px">Tambah lantai baru untuk membuka kapasitas kursi hingga <b>48 kursi (24 meja)</b>!</p>'
+    + '<h3>🏢 Bangunan Bertingkat &amp; Rooftop (' + S.tables.length + ' meja terpasang)</h3>'
+    + '<p style="font-size:12px;margin:0 0 8px">Bangun lantai baru untuk membuka ruang, lalu <b>beli &amp; pasang meja kursi tambahan</b> di Lantai 2 dan Rooftop.</p>'
     + '<div class="cards">'
-     + '<article class="item"><b>🏢 Bangun Lantai 2 (+6 Meja / +12 Kursi)</b><small>Mezzanine indoor berpagar kaca · syarat Lv. 10</small>'
-      + (S.floor2_41 ? '<span class="pill">✓ Terpasang</span>' : '<span class="cost">' + rup(f2Cost) + '</span><button type="button" class="btn-expense33" data-buyfloor41="f2" ' + (S.level < 10 || S.cash < f2Cost ? 'disabled' : '') + '>' + (S.level < 10 ? '🔒 Lv. 10' : 'Bangun Lantai 2') + '</button>')
+     + '<article class="item"><b>🏢 Lantai 2</b><small>Ruang indoor bertangga · slot hingga 6 meja tambahan (syarat Lv. 10)</small>'
+      + (S.floor2_41
+        ? '<span class="pill">✓ Terbuka · ' + f2Tables + '/6 meja</span>' + (f2Tables < 6 ? '<button type="button" class="btn-expense33" data-act="table" ' + (S.cash < tCost ? 'disabled' : '') + '>+ Beli Meja Lt. 2 · ' + rup(tCost) + '</button>' : '')
+        : '<span class="cost">' + rup(f2Cost) + '</span><button type="button" class="btn-expense33" data-buyfloor41="f2" ' + (S.level < 10 || S.cash < f2Cost ? 'disabled' : '') + '>' + (S.level < 10 ? '🔒 Lv. 10' : 'Bangun Lantai 2') + '</button>')
      + '</article>'
-     + '<article class="item"><b>✨ Bangun Rooftop Lounge (+6 Meja / +12 Kursi)</b><small>Kafe terbuka dengan lampu gantung · syarat Lv. 18 &amp; Lantai 2</small>'
-      + (S.rooftop41 ? '<span class="pill">✓ Terpasang</span>' : '<span class="cost">' + rup(rtCost) + '</span><button type="button" class="btn-expense33" data-buyfloor41="rt" ' + (S.level < 18 || !S.floor2_41 || S.cash < rtCost ? 'disabled' : '') + '>' + (S.level < 18 ? '🔒 Lv. 18' : !S.floor2_41 ? '🔒 Butuh Lantai 2' : 'Bangun Rooftop') + '</button>')
+     + '<article class="item"><b>✨ Rooftop Lounge</b><small>Ruang terbuka atas + fasilitas khusus Rooftop · slot hingga 6 meja tambahan (syarat Lv. 18 &amp; Lt. 2)</small>'
+      + (S.rooftop41
+        ? '<span class="pill">✓ Terbuka · ' + rtTables + '/6 meja</span>' + (rtTables < 6 && f2Tables >= 6 ? '<button type="button" class="btn-expense33" data-act="table" ' + (S.cash < tCost ? 'disabled' : '') + '>+ Beli Meja Rooftop · ' + rup(tCost) + '</button>' : rtTables < 6 ? '<small>Penuhi 6 meja Lt. 2 dulu untuk pasang meja Rooftop.</small>' : '')
+        : '<span class="cost">' + rup(rtCost) + '</span><button type="button" class="btn-expense33" data-buyfloor41="rt" ' + (S.level < 18 || !S.floor2_41 || S.cash < rtCost ? 'disabled' : '') + '>' + (S.level < 18 ? '🔒 Lv. 18' : !S.floor2_41 ? '🔒 Butuh Lantai 2' : 'Bangun Rooftop') + '</button>')
      + '</article>'
     + '</div></section>';
    const accFurn = el.querySelector('.acc-wrap33');
@@ -10908,7 +10910,7 @@ updateHUD = function() {
  };
 
  // -------------------------------------------------------------------------
- // CLICK HANDLERS FOR v4.2:
+ // CLICK HANDLERS FOR v4.2.1:
  //  - #2: Buy Lantai 2 / Rooftop Lounge
  //  - #9: Single "Gadai Aset" Picker Popup in Jaminan Usaha
  // -------------------------------------------------------------------------
@@ -10965,7 +10967,7 @@ updateHUD = function() {
 
 
 // ============================================================================
-// JURAGAN WARKOP v4.2 — THE SIMS FLOOR SWITCHER (LT 1 / LT 2 / ROOFTOP),
+// JURAGAN WARKOP v4.2.1 — THE SIMS FLOOR SWITCHER (LT 1 / LT 2 / ROOFTOP),
 // STAIRCASE, PER-FLOOR TABLES & GUESTS, ROOFTOP FACILITIES & COMPACT URGENT!
 // ============================================================================
 (function initJuraganV42() {

@@ -1,6 +1,7 @@
 {
-  "version": "4.2",
+  "version": "4.2.1",
   "changelog": [
+    "Perbaikan slot beli meja Lantai 2 (meja 13–18) & Rooftop (meja 19–24) agar benar-benar bisa dibeli dan tampil nyata di lantai masing-masing + tombol langsung Beli Meja Lt. 2 / Rooftop",
     "Tombol pemilih lantai ala The Sims (Lt. 1 | Lt. 2 | ✨ Rooftop) + tangga fisik ke lantai atas, meja/kursi & tamu duduk di tiap lantai, serta 3 fasilitas eksklusif Rooftop (Live Music, Teropong Sunset, Mocktail Bar)",
     "Notifikasi Kabar Urgent diringkas jadi chip kecil '🔴 1 Urgent' di bawah jam sebelah kiri (tidak lagi menumpuk dengan Kafe Viral atau Pekerja)",
     "Pilihan jawaban di Kabar Kedai kini tampil sebagai tombol menonjol (elevated button + ikon ▶) sehingga langsung beda dari teks pertanyaan"
