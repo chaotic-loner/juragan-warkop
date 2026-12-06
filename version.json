@@ -1,6 +1,8 @@
 {
-  "version": "3.7.3",
+  "version": "3.7.5",
   "changelog": [
+    "Menghapus tumpukan visual peralatan di belakang dapur agar halaman kafe bersih dan luas (efek & bonus Mutu peralatan tetap aktif)",
+    "Perbaikan total tata letak PC: dock kiri (#sideleft) selalu rapi di bawah kotak Level, dock kanan (#sideright) selalu rapi di bawah pil Pekerja, & Total Aset diringkas (jt/M)",
     "Perbaikan krusial bug mentok Level 20 & error panel Misi/Bangun kosong/menampilkan Ulasan (data Level 21–60 dipulihkan sepenuhnya)",
     "Perbaikan jalur jalan semua staf (Barista, Teknisi, Kang Parkir, Satpam, dll.) agar 100% bebas tembus/berdiri di atas tembok + merapikan pintu WC Tamu",
     "Perbaikan langsung posisi indikator Pekerja agar selalu berada rapi di bawah tombol Wilayah/Kedai/Perbarui (tidak pernah menumpuk di PC maupun HP)",
