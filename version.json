@@ -1,6 +1,7 @@
 {
-  "version": "3.7.5",
+  "version": "3.7.6",
   "changelog": [
+    "Perbaikan bug posisi fixed (offsetParent) pada dock kiri & kanan PC sehingga Racik, Misi, dan Kabar kini 100% turun rapi di bawah kotak Level & Pekerja",
     "Menghapus tumpukan visual peralatan di belakang dapur agar halaman kafe bersih dan luas (efek & bonus Mutu peralatan tetap aktif)",
     "Perbaikan total tata letak PC: dock kiri (#sideleft) selalu rapi di bawah kotak Level, dock kanan (#sideright) selalu rapi di bawah pil Pekerja, & Total Aset diringkas (jt/M)",
     "Perbaikan krusial bug mentok Level 20 & error panel Misi/Bangun kosong/menampilkan Ulasan (data Level 21–60 dipulihkan sepenuhnya)",
