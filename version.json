@@ -1,8 +1,12 @@
 {
-  "version": "3.6",
+  "version": "3.7",
   "changelog": [
-    "Klik indikator '✨ Mutu' di HUD kini membuka popup Panduan & Indikator Mutu lengkap dengan progress bar tiap faktor dan tombol pintas untuk menaikkannya",
-    "Rumus Mutu Produksi diseimbangkan agar bisa mencapai hingga 99% lewat sistem aktif (Reputasi, Peralatan Kebersihan, Pelatihan Tim, Mesin Espresso, Kebersihan Kedai & Kopi Keliling)",
-    "Perbaikan bug: penyelesaian pesanan di menu Kontrak kini otomatis mencatat Mutu Batch Terbaik, Kontrak Selesai & Unit Kontrak ke Challenge Era yang sedang aktif"
+    "Animasi pelanggan di kursi kini benar-benar duduk (lutut tertekuk, tidak berdiri) & layering mobil vs pohon diperbaiki",
+    "Perbaikan tata letak HUD PC: kotak Wilayah tidak lagi bertabrakan dengan indikator Pekerja dan kotak Level kiri atas lebih rapi di pojok",
+    "Kabar Urgent kini selalu tetap berada di paling atas (baik belum maupun sudah dijawab) + tab kategori Kabar (Semua, Urgent, Menengah, Ringan)",
+    "Perbaikan tombol Bagikan di web agar selalu membuka Kartu Kedai lengkap dengan Simpan PNG & Salin Teks",
+    "Perbaikan bug mentok Level 20: syarat Level 21–60 kini 100% selaras dengan sistem aktif (Kontrak, Kopi Keliling, Mutu, Kavling) & hadiah Diamond dibatasi maks +2",
+    "Sistem Gadai Kavling dilengkapi tombol Tebus Gadai, hitung mundur jatuh tempo 14 hari, & penyitaan jika lewat tempo + harga tanah kavling realistis",
+    "Nominal tunggakan/pencurian tenant dinaikkan realistis, kategori Sanitasi & Kebersihan (✨ +Mutu) disinkronkan dengan popup Mutu, dan pelatihan massal langsung menggerakkan bar Skill"
   ]
 }
