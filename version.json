@@ -1,6 +1,9 @@
 {
-  "version": "3.7.6",
+  "version": "3.7.9",
   "changelog": [
+    "Menghapus tombol Ulasan & Pinjaman dari layar utama (Pinjaman tetap di Keuangan) dan memindahkan tombol Ulasan lengkap dengan notifikasinya ke dalam WarkopNet",
+    "Menghapus total sisa tumpukan visual peralatan di belakang dapur (termasuk lantai kremnya) sehingga belakang kafe 100% bersih",
+    "Menghapus tampilan badge +5 Diamond pada banner Naik Level — kini menampilkan Hadiah Kas murni tanpa Diamond",
     "Perbaikan bug posisi fixed (offsetParent) pada dock kiri & kanan PC sehingga Racik, Misi, dan Kabar kini 100% turun rapi di bawah kotak Level & Pekerja",
     "Menghapus tumpukan visual peralatan di belakang dapur agar halaman kafe bersih dan luas (efek & bonus Mutu peralatan tetap aktif)",
     "Perbaikan total tata letak PC: dock kiri (#sideleft) selalu rapi di bawah kotak Level, dock kanan (#sideright) selalu rapi di bawah pil Pekerja, & Total Aset diringkas (jt/M)",
