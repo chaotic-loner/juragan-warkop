@@ -1,21 +1,10 @@
 {
-  "version": "3.7.9",
+  "version": "3.8",
   "changelog": [
-    "Menghapus tombol Ulasan & Pinjaman dari layar utama (Pinjaman tetap di Keuangan) dan memindahkan tombol Ulasan lengkap dengan notifikasinya ke dalam WarkopNet",
-    "Menghapus total sisa tumpukan visual peralatan di belakang dapur (termasuk lantai kremnya) sehingga belakang kafe 100% bersih",
-    "Menghapus tampilan badge +5 Diamond pada banner Naik Level — kini menampilkan Hadiah Kas murni tanpa Diamond",
-    "Perbaikan bug posisi fixed (offsetParent) pada dock kiri & kanan PC sehingga Racik, Misi, dan Kabar kini 100% turun rapi di bawah kotak Level & Pekerja",
-    "Menghapus tumpukan visual peralatan di belakang dapur agar halaman kafe bersih dan luas (efek & bonus Mutu peralatan tetap aktif)",
-    "Perbaikan total tata letak PC: dock kiri (#sideleft) selalu rapi di bawah kotak Level, dock kanan (#sideright) selalu rapi di bawah pil Pekerja, & Total Aset diringkas (jt/M)",
-    "Perbaikan krusial bug mentok Level 20 & error panel Misi/Bangun kosong/menampilkan Ulasan (data Level 21–60 dipulihkan sepenuhnya)",
-    "Perbaikan jalur jalan semua staf (Barista, Teknisi, Kang Parkir, Satpam, dll.) agar 100% bebas tembus/berdiri di atas tembok + merapikan pintu WC Tamu",
-    "Perbaikan langsung posisi indikator Pekerja agar selalu berada rapi di bawah tombol Wilayah/Kedai/Perbarui (tidak pernah menumpuk di PC maupun HP)",
-    "Animasi pelanggan di kursi kini benar-benar duduk (lutut tertekuk, tidak berdiri) & layering mobil vs pohon diperbaiki",
-    "Perbaikan tata letak HUD PC: kotak Wilayah tidak lagi bertabrakan dengan indikator Pekerja dan kotak Level kiri atas lebih rapi di pojok",
-    "Kabar Urgent kini selalu tetap berada di paling atas (baik belum maupun sudah dijawab) + tab kategori Kabar (Semua, Urgent, Menengah, Ringan)",
-    "Perbaikan tombol Bagikan di web agar selalu membuka Kartu Kedai lengkap dengan Simpan PNG & Salin Teks",
-    "Perbaikan bug mentok Level 20: syarat Level 21–60 kini 100% selaras dengan sistem aktif (Kontrak, Kopi Keliling, Mutu, Kavling) & hadiah Diamond dibatasi maks +2",
-    "Sistem Gadai Kavling dilengkapi tombol Tebus Gadai, hitung mundur jatuh tempo 14 hari, & penyitaan jika lewat tempo + harga tanah kavling realistis",
-    "Nominal tunggakan/pencurian tenant dinaikkan realistis, kategori Sanitasi & Kebersihan (✨ +Mutu) disinkronkan dengan popup Mutu, dan pelatihan massal langsung menggerakkan bar Skill"
+    "Menu kini dikelompokkan rapi dengan toggle lipat per kategori (Kopi & Espresso, Teh & Minuman Segar, Roti & Pastry, Makanan Berat, Camilan)",
+    "Kejadian kemalingan malam kini memunculkan popup darurat berisi nominal kerugian pasti + animasi visual Maling (🥷) menyusup di kafe",
+    "Perbaikan bar Skill & Pelatihan Tim di popup Mutu agar langsung naik tiap kali melakukan Pelatihan Massal",
+    "Penyeimbangan target unit kontrak di Challenge Era (dari 5.000/8.000 menjadi 350–900 unit dengan waktu 5 hari) + setiap kontrak menyumbang 110–320 unit",
+    "Penambahan kembali syarat wajib upgrade level perabot & fasilitas (Meja/Kursi, Espresso, AC, Wi-Fi, Dekorasi, TV) untuk naik level hingga Lv. 60"
   ]
 }
