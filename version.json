@@ -1,6 +1,7 @@
 {
-  "version": "3.9",
+  "version": "4.0",
   "changelog": [
+    "Perbaikan total geometri kafe: 12 meja (24 kursi) rapi dalam 4×3 di dalam batas trotoar (tidak maju menabrak jalan), pintu Dapur & WC Tamu terbuka jelas dengan kusen, serta teras Tenant menyatu langsung dengan kafe & ikut terang saat malam",
     "Kategori Menu dirapikan menjadi Minuman, Makanan Berat & Makanan Ringan (tanpa duplikasi Roti/Snack)",
     "Kotak Level di PC diletakkan pas di pojok kiri atas sejajar header agar tidak mepet",
     "Menghapus 4 kotak bangunan pengganggu di belakang kafe & merapikan seluruh dinding kafe menjadi solid penuh (tanpa rangka/rel melayang)",
