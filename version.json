@@ -1,6 +1,7 @@
 {
-  "version": "4.2.5",
+  "version": "4.2.6",
   "changelog": [
+    "Perbaikan tab Menu (Minuman, Makanan Berat, Makanan Ringan) agar seluruh item tampil penuh, badge Misi bulat utuh tidak terpotong, dan penghapusan genteng kafe agar label & Rooftop bersih terbaca",
     "Merapikan badge angka pada tombol Kabar (hapus tanda ! dan bebas terpotong) serta menyembunyikan pil Urgent melayang di PC agar tidak menghalangi tombol Racik",
     "Perbaikan seluruh papan nama & label kanvas (KOPI BOX, GRAND ROASTERY HALL, DAPUR, WC, dll.) menjadi lencana pil kontras tinggi berbingkai emas & menghapus kotak papan gelap yang miring tidak selaras",
     "Perbaikan posisi bar pemilih lantai (Lt. 1 / Lt. 2 / Rooftop) agar selalu naik rapi di atas kotak Renovasi Siap & bar bawah (bebas tumpang tindih di PC maupun HP)",
