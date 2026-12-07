@@ -1,6 +1,9 @@
 {
-  "version": "4.2.2",
+  "version": "4.2.5",
   "changelog": [
+    "Merapikan badge angka pada tombol Kabar (hapus tanda ! dan bebas terpotong) serta menyembunyikan pil Urgent melayang di PC agar tidak menghalangi tombol Racik",
+    "Perbaikan seluruh papan nama & label kanvas (KOPI BOX, GRAND ROASTERY HALL, DAPUR, WC, dll.) menjadi lencana pil kontras tinggi berbingkai emas & menghapus kotak papan gelap yang miring tidak selaras",
+    "Perbaikan posisi bar pemilih lantai (Lt. 1 / Lt. 2 / Rooftop) agar selalu naik rapi di atas kotak Renovasi Siap & bar bawah (bebas tumpang tindih di PC maupun HP)",
     "Perbaikan posisi meja Rooftop agar tidak menabrak Live Music/Bar/Teropong, penambahan animasi orang & pramusaji berjalan di Lantai 2 dan Rooftop, serta pembelian meja kembali disatukan ke satu tombol Tambah Meja",
     "Perbaikan slot beli meja Lantai 2 (meja 13–18) & Rooftop (meja 19–24) agar benar-benar bisa dibeli dan tampil nyata di lantai masing-masing + tombol langsung Beli Meja Lt. 2 / Rooftop",
     "Tombol pemilih lantai ala The Sims (Lt. 1 | Lt. 2 | ✨ Rooftop) + tangga fisik ke lantai atas, meja/kursi & tamu duduk di tiap lantai, serta 3 fasilitas eksklusif Rooftop (Live Music, Teropong Sunset, Mocktail Bar)",
